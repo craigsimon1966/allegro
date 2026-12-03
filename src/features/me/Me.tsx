@@ -106,7 +106,7 @@ export default function Me() {
                 >
                   <span className="font-bold text-green-700 underline">Content review</span>
                   <span className="text-[13px] text-muted">
-                    Approve, edit or flag draft units, questions and curriculum codes
+                    Approve, edit or comment on draft units, questions and curriculum codes
                   </span>
                 </Link>
               </li>

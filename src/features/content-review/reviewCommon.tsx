@@ -101,6 +101,7 @@ const STATUS_STYLE: Record<EffectiveStatus, string> = {
   changed: 'border-warning text-ink',
   flagged: 'border-error text-error',
   approved: 'border-success text-success',
+  approved_minor: 'border-success text-success',
 };
 
 export function StatusMark({ status }: { status: EffectiveStatus }) {

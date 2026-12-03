@@ -102,6 +102,12 @@ describe('status and hash', () => {
     );
     expect(effectiveStatus(item, row({ status: 'approved', approved_hash: hash }))).toBe('changed');
     expect(effectiveStatus(item, row({ status: 'flagged' }))).toBe('flagged');
+    expect(
+      effectiveStatus(
+        item,
+        row({ status: 'approved', edits, approved_hash: hash, minor_changes: true }),
+      ),
+    ).toBe('approved_minor');
   });
 
   it('filters by year (items with no years fit all), state, kind and status', () => {
@@ -117,9 +123,12 @@ describe('status and hash', () => {
     expect(matchesFilter(senior, 'draft', { ...f, years: [], state: 'NSW' })).toBe(true);
     expect(matchesFilter(senior, 'approved', { ...f, years: [], status: 'todo' })).toBe(false);
     expect(matchesFilter(senior, 'changed', { ...f, years: [], status: 'todo' })).toBe(true);
-    expect(progressOf(['approved', 'flagged', 'draft', 'changed'])).toEqual({
-      total: 4,
-      approved: 1,
+    expect(matchesFilter(senior, 'approved_minor', { ...f, years: [], status: 'approved' })).toBe(
+      true,
+    );
+    expect(progressOf(['approved', 'approved_minor', 'flagged', 'draft', 'changed'])).toEqual({
+      total: 5,
+      approved: 2,
       flagged: 1,
       todo: 2,
     });

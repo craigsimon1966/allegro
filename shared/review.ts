@@ -26,6 +26,8 @@ export interface ReviewRow {
   status: ReviewStatus;
   edits: ReviewEdits;
   approved_hash: string | null;
+  /** Approved with minor changes (the reviewer's comment says what). Migration 0006. */
+  minor_changes?: boolean;
   reviewed_by_name: string | null;
   reviewed_at: string | null;
   version: number;
@@ -249,7 +251,10 @@ export function contentHash(content: unknown): string {
   return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
 }
 
-export type EffectiveStatus = ReviewStatus | 'changed';
+export type EffectiveStatus = ReviewStatus | 'approved_minor' | 'changed';
+
+/** Approved either way: no changes, or minor changes noted in a comment. */
+export const isApproved = (s: EffectiveStatus) => s === 'approved' || s === 'approved_minor';
 
 /**
  * Where an item stands. An approval only counts while the content still matches what was
@@ -258,15 +263,15 @@ export type EffectiveStatus = ReviewStatus | 'changed';
 export function effectiveStatus(item: ReviewItem, row: ReviewRow | undefined): EffectiveStatus {
   if (!row) return 'draft';
   if (row.status !== 'approved') return row.status;
-  return row.approved_hash === contentHash(applyEdits(item.base, row.edits))
-    ? 'approved'
-    : 'changed';
+  if (row.approved_hash !== contentHash(applyEdits(item.base, row.edits))) return 'changed';
+  return row.minor_changes ? 'approved_minor' : 'approved';
 }
 
 export const STATUS_LABELS: Record<EffectiveStatus, string> = {
   draft: 'To review',
-  flagged: 'Flagged',
-  approved: 'Approved',
+  flagged: 'Not approved, major changes',
+  approved: 'Approved, no changes',
+  approved_minor: 'Approved, minor changes',
   changed: 'Changed since approval',
 };
 
@@ -286,7 +291,7 @@ export function matchesFilter(item: ReviewItem, status: EffectiveStatus, f: Revi
   if (f.state && item.states && !item.states.includes(f.state)) return false;
   if (f.status === 'todo' && status !== 'draft' && status !== 'changed') return false;
   if (f.status === 'flagged' && status !== 'flagged') return false;
-  if (f.status === 'approved' && status !== 'approved') return false;
+  if (f.status === 'approved' && !isApproved(status)) return false;
   const q = f.search?.trim().toLowerCase();
   if (q && !`${item.title} ${item.id} ${item.area}`.toLowerCase().includes(q)) return false;
   return true;
@@ -300,7 +305,7 @@ export interface Progress {
 }
 
 export function progressOf(statuses: EffectiveStatus[]): Progress {
-  const approved = statuses.filter((s) => s === 'approved').length;
+  const approved = statuses.filter(isApproved).length;
   const flagged = statuses.filter((s) => s === 'flagged').length;
   return { total: statuses.length, approved, flagged, todo: statuses.length - approved - flagged };
 }
