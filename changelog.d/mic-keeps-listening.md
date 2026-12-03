@@ -1,0 +1,1 @@
+- The microphone no longer switches itself off part way through. Safari and Chrome end a listening session on their own after a pause; the app now starts a new one straight away while the microphone is on, so it keeps listening until you tap it off (or after 30 seconds of quiet, or when you leave the page). Words said in quick succession are no longer dropped.
