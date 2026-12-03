@@ -13,7 +13,8 @@ import {
 /** One row of content_review_events (migrations 0005 and 0006). */
 export interface ReviewEvent {
   id: number;
-  item_kind: ReviewKind;
+  /** 'general' is a general comment, not about one item (migration 0008). */
+  item_kind: ReviewKind | 'general';
   item_id: string;
   action: 'approved' | 'approved_minor' | 'flagged' | 'edited' | 'commented' | 'reopened';
   comment: string | null;
@@ -138,22 +139,27 @@ export function buildDigest(input: DigestInput): Digest {
 
   const line = (e: ReviewEvent): Line => {
     const item = byKey.get(`${e.item_kind}:${e.item_id}`);
+    const general = e.item_kind === 'general';
     return {
-      title: shortTitle(item?.title ?? e.item_id),
-      kind: KIND_LABELS[e.item_kind]?.one ?? e.item_kind,
-      link: `${base}/review/${encodeURIComponent(e.item_kind)}/${encodeURIComponent(e.item_id)}`,
+      title: general ? 'General comment' : shortTitle(item?.title ?? e.item_id),
+      kind: general ? 'Not about one item' : (KIND_LABELS[e.item_kind]?.one ?? e.item_kind),
+      link: general
+        ? `${base}/review/general`
+        : `${base}/review/${encodeURIComponent(e.item_kind)}/${encodeURIComponent(e.item_id)}`,
       who: e.actor_name,
       when: sydneyTime(new Date(e.created_at)),
       comment: clip(e.comment),
     };
   };
+  const isGeneral = (e: ReviewEvent) => e.item_kind === 'general';
   const of = (...actions: ReviewEvent['action'][]) =>
-    events.filter((e) => actions.includes(e.action)).map(line);
+    events.filter((e) => !isGeneral(e) && actions.includes(e.action)).map(line);
 
   const sections: Section[] = [
     { heading: 'Not approved or flagged, major changes', lines: of('flagged') },
     { heading: 'Approved, minor changes', lines: of('approved_minor') },
     { heading: 'Approved, no changes', lines: of('approved') },
+    { heading: 'General comments', lines: events.filter(isGeneral).map(line) },
     { heading: 'Comments', lines: of('commented') },
     { heading: 'Edits made', lines: of('edited') },
     { heading: 'Sent back to draft', lines: of('reopened') },
@@ -177,7 +183,9 @@ export function buildDigest(input: DigestInput): Digest {
   const flagged = count('Not approved or flagged, major changes');
   const approved = count('Approved, minor changes') + count('Approved, no changes');
   const commented =
-    count('Comments') + events.filter((e) => e.action !== 'commented' && e.comment?.trim()).length;
+    count('General comments') +
+    count('Comments') +
+    events.filter((e) => e.action !== 'commented' && e.comment?.trim()).length;
   const empty = events.length === 0 && feedback.length === 0;
 
   const headline = [
