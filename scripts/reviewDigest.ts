@@ -13,7 +13,7 @@ import {
 /** One row of content_review_events (migrations 0005 and 0006). */
 export interface ReviewEvent {
   id: number;
-  /** 'general' is a general comment, not about one item (migration 0008). */
+  /** 'general' is a comment on the review as a whole (migration 0008), not on one item. */
   item_kind: ReviewKind | 'general';
   item_id: string;
   action: 'approved' | 'approved_minor' | 'flagged' | 'edited' | 'commented' | 'reopened';
@@ -72,7 +72,7 @@ interface Section {
   lines: Line[];
 }
 
-const COMMENT_MAX = 1500;
+const COMMENT_MAX = 4000;
 
 const sydneyDate = (d: Date) =>
   new Intl.DateTimeFormat('en-AU', {
@@ -106,7 +106,9 @@ export function escapeHtml(s: string): string {
 function clip(s: string | null): string | null {
   const t = s?.trim();
   if (!t) return null;
-  return t.length > COMMENT_MAX ? `${t.slice(0, COMMENT_MAX - 1).trimEnd()}…` : t;
+  return t.length > COMMENT_MAX
+    ? `${t.slice(0, COMMENT_MAX - 1).trimEnd()}… (the full comment is in the app)`
+    : t;
 }
 
 /** Titles can be long questions in Markdown; keep the first line, without maths markup. */
@@ -138,30 +140,34 @@ export function buildDigest(input: DigestInput): Digest {
   const base = appUrl.replace(/\/+$/, '');
 
   const line = (e: ReviewEvent): Line => {
+    if (e.item_kind === 'general')
+      return {
+        title: 'General comment',
+        kind: 'Not about one item',
+        link: `${base}/review/general`,
+        who: e.actor_name,
+        when: sydneyTime(new Date(e.created_at)),
+        comment: clip(e.comment),
+      };
     const item = byKey.get(`${e.item_kind}:${e.item_id}`);
-    const general = e.item_kind === 'general';
     return {
-      title: general ? 'General comment' : shortTitle(item?.title ?? e.item_id),
-      kind: general
-        ? 'Not about one item'
-        : (KIND_LABELS[e.item_kind as ReviewKind]?.one ?? e.item_kind),
-      link: general
-        ? `${base}/review/general`
-        : `${base}/review/${encodeURIComponent(e.item_kind)}/${encodeURIComponent(e.item_id)}`,
+      title: shortTitle(item?.title ?? e.item_id),
+      kind: KIND_LABELS[e.item_kind].one,
+      link: `${base}/review/${encodeURIComponent(e.item_kind)}/${encodeURIComponent(e.item_id)}`,
       who: e.actor_name,
       when: sydneyTime(new Date(e.created_at)),
       comment: clip(e.comment),
     };
   };
-  const isGeneral = (e: ReviewEvent) => e.item_kind === 'general';
+  const general = (e: ReviewEvent) => e.item_kind === 'general';
   const of = (...actions: ReviewEvent['action'][]) =>
-    events.filter((e) => !isGeneral(e) && actions.includes(e.action)).map(line);
+    events.filter((e) => !general(e) && actions.includes(e.action)).map(line);
 
   const sections: Section[] = [
+    { heading: 'General comments', lines: events.filter(general).map(line) },
     { heading: 'Not approved or flagged, major changes', lines: of('flagged') },
     { heading: 'Approved, minor changes', lines: of('approved_minor') },
     { heading: 'Approved, no changes', lines: of('approved') },
-    { heading: 'General comments', lines: events.filter(isGeneral).map(line) },
     { heading: 'Comments', lines: of('commented') },
     { heading: 'Edits made', lines: of('edited') },
     { heading: 'Sent back to draft', lines: of('reopened') },

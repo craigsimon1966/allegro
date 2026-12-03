@@ -1,0 +1,1 @@
+- Daily review summary: general comments (from the review queue's General comments page) now get their own section, and long dictated comments show up to 4,000 characters before pointing to the app.

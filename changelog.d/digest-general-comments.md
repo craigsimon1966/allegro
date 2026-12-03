@@ -1,1 +1,0 @@
-- The daily review summary email lists general comments in their own section, linked to the General comments page.
