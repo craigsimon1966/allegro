@@ -152,8 +152,12 @@ export class ReviewError extends Error {
   }
 }
 
+/** General comments (not about one item) are stored against this kind and id (migration 0008). */
+export const GENERAL = { kind: 'general', id: 'general' } as const;
+export type CommentKind = ReviewKind | typeof GENERAL.kind;
+
 export async function reviewItem(args: {
-  kind: ReviewKind;
+  kind: CommentKind;
   id: string;
   action: ReviewAction;
   version: number;
@@ -187,7 +191,7 @@ export async function reviewItem(args: {
 
 export interface ReviewEvent {
   id: number;
-  item_kind: ReviewKind;
+  item_kind: CommentKind;
   item_id: string;
   action: 'approved' | 'approved_minor' | 'flagged' | 'edited' | 'commented' | 'reopened';
   comment: string | null;
@@ -200,7 +204,7 @@ export interface ReviewEvent {
 const EVENT_COLUMNS =
   'id, item_kind, item_id, action, comment, before_edits, after_edits, actor_name, created_at';
 
-export async function loadItemEvents(kind: ReviewKind, id: string): Promise<ReviewEvent[]> {
+export async function loadItemEvents(kind: CommentKind, id: string): Promise<ReviewEvent[]> {
   if (!supabase) return [];
   const { data } = await supabase
     .from('content_review_events')

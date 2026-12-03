@@ -42,6 +42,9 @@ import {
   useItemsWithStatus,
   useReviewAccess,
   type ItemWithStatus,
+  addSpoken,
+  canSpeak,
+  VOICE_NOTE,
 } from './reviewCommon';
 
 // /review/:kind/:id: one item. Approve, edit or flag it, see who did what and when, and the
@@ -57,14 +60,6 @@ export default function ReviewItemPage() {
   );
 }
 
-/** Safari (iPad, iPhone, Mac) and Chrome can turn speech into text; Firefox can't. */
-const canSpeak =
-  typeof window !== 'undefined' &&
-  ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window);
-
-/** Spoken words go on the end of what is already there. */
-const addSpoken = (prev: string, spoken: string, sep = ' ') =>
-  prev.trim() ? `${prev.replace(/\s+$/, '')}${sep}${spoken}` : spoken;
 const speak =
   (
     path: string,
@@ -571,8 +566,7 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
               )}
               {canSpeak && (
                 <p id="voice-note" className="mt-1.5 text-[15px] text-muted">
-                  Tap the microphone to speak your comment instead of typing it. Tap it again to
-                  stop, then check the words before you save.
+                  {VOICE_NOTE}
                 </p>
               )}
               {problem.length > 0 && (

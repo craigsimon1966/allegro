@@ -1,0 +1,2 @@
+- The review queue has a "General comments" button for feedback that isn't about one item. General comments have their own page with a microphone, are counted in the comment tally (their own row in the progress table) and show in recent activity.
+- The microphone now flashes red while it is listening, everywhere it appears, so it is never left on by mistake. It also stops by itself after 30 seconds of quiet, or when you switch tab or leave the page.

@@ -4,8 +4,10 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { MarginLayout } from '@/components/MarginLayout';
 import { Label, SectionRule } from '@/components/Label';
 import { MathText } from '@/components/MathText';
+import { ButtonLink } from '@/components/Button';
 import {
   loadPilotYears,
+  GENERAL,
   loadCommentCounts,
   loadRecentEvents,
   refreshContentReviews,
@@ -130,7 +132,8 @@ function Queue({ isAdmin }: { isAdmin: boolean }) {
       comments: ofKind.reduce((n, x) => n + commentsOn(x.item.kind, x.item.id), 0),
     };
   });
-  const totalComments = byKind.reduce((n, k) => n + k.comments, 0);
+  const generalComments = commentsOn(GENERAL.kind, GENERAL.id);
+  const totalComments = byKind.reduce((n, k) => n + k.comments, 0) + generalComments;
   const totalMinor = byKind.reduce((n, k) => n + k.minor, 0);
   const pilotYears = pilot?.years.map((y) => y.value) ?? [];
   const usingPilot =
@@ -149,8 +152,11 @@ function Queue({ isAdmin }: { isAdmin: boolean }) {
             Open an item to approve it, edit it or say what needs to change in a comment. Approved
             items lose their Draft label for every teacher straight away.
           </p>
+          <ButtonLink to="/review/general" variant="secondary" className="mt-3">
+            General comments{generalComments ? ` (${generalComments})` : ''}
+          </ButtonLink>
           {isAdmin && (
-            <p className="mt-2">
+            <p className="mt-3">
               <Link className="font-bold text-green-700 underline" to="/review/reviewers">
                 Manage reviewers
               </Link>
@@ -206,6 +212,15 @@ function Queue({ isAdmin }: { isAdmin: boolean }) {
                     <td className="py-1.5 text-right tabular-nums">{k.comments}</td>
                   </tr>
                 ))}
+                <tr className="border-b border-rule">
+                  <td className="py-1.5">
+                    <Link className="font-bold text-green-700 underline" to="/review/general">
+                      General comments
+                    </Link>
+                  </td>
+                  <td className="py-1.5" colSpan={3} />
+                  <td className="py-1.5 text-right tabular-nums">{generalComments}</td>
+                </tr>
               </tbody>
             </table>
           </section>
@@ -385,9 +400,17 @@ function Queue({ isAdmin }: { isAdmin: boolean }) {
                       {e.actor_name} {ACTIONS[e.action]}{' '}
                       <Link
                         className="font-bold text-green-700 underline"
-                        to={`/review/${e.item_kind}/${encodeURIComponent(e.item_id)}`}
+                        to={
+                          e.item_kind === GENERAL.kind
+                            ? '/review/general'
+                            : `/review/${e.item_kind}/${encodeURIComponent(e.item_id)}`
+                        }
                       >
-                        <MathText inline>{it?.item.title ?? e.item_id}</MathText>
+                        {e.item_kind === GENERAL.kind ? (
+                          'General comments'
+                        ) : (
+                          <MathText inline>{it?.item.title ?? e.item_id}</MathText>
+                        )}
                       </Link>
                       <span className="text-muted">, {formatWhen(e.created_at)}</span>
                     </li>
