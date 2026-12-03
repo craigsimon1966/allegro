@@ -30,6 +30,7 @@ const Me = lazy(() => import('@/features/me/Me'));
 const ReviewQueue = lazy(() => import('@/features/content-review/ReviewQueue'));
 const ReviewItemPage = lazy(() => import('@/features/content-review/ReviewItemPage'));
 const Reviewers = lazy(() => import('@/features/content-review/Reviewers'));
+const GeneralComments = lazy(() => import('@/features/content-review/GeneralComments'));
 
 function Loading() {
   return (
@@ -65,6 +66,7 @@ export const routes = [
   { path: '/admin/feedback', element: lazyPage(<AdminFeedback />) },
   { path: '/review', element: lazyPage(<ReviewQueue />) },
   { path: '/review/reviewers', element: lazyPage(<Reviewers />) },
+  { path: '/review/general', element: lazyPage(<GeneralComments />) },
   { path: '/review/:kind/:id', element: lazyPage(<ReviewItemPage />) },
   { path: '*', element: <Placeholder title="Page not found" /> },
 ];

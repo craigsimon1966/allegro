@@ -18,6 +18,18 @@ import {
   type ReviewRow,
 } from '@shared/review';
 
+/** Safari (iPad, iPhone, Mac) and Chrome can turn speech into text; Firefox can't. */
+export const canSpeak =
+  typeof window !== 'undefined' &&
+  ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window);
+
+/** Spoken words go on the end of what is already there. */
+export const addSpoken = (prev: string, spoken: string, sep = ' ') =>
+  prev.trim() ? `${prev.replace(/\s+$/, '')}${sep}${spoken}` : spoken;
+
+export const VOICE_NOTE =
+  'Tap the microphone to speak your comment instead of typing it. It flashes red while it is listening. Tap it again to stop (it also stops after 30 seconds of quiet), then check the words before you save.';
+
 type Access = 'loading' | 'signed_out' | 'denied' | ReviewRole;
 
 export function useReviewAccess(): Access {
