@@ -6,6 +6,7 @@ import { Label, SectionRule } from '@/components/Label';
 import { MathText } from '@/components/MathText';
 import {
   loadPilotYears,
+  loadCommentCounts,
   loadRecentEvents,
   refreshContentReviews,
   type PilotYears,
@@ -37,8 +38,9 @@ import {
 // Filter by kind, year level, state and status; see overall progress and recent activity.
 
 const ACTIONS: Record<ReviewEvent['action'], string> = {
-  approved: 'approved',
-  flagged: 'flagged',
+  approved: 'approved (no changes)',
+  approved_minor: 'approved with minor changes',
+  flagged: 'did not approve (major changes)',
   edited: 'edited',
   commented: 'commented on',
   reopened: 'reopened',
@@ -79,10 +81,12 @@ function Queue({ isAdmin }: { isAdmin: boolean }) {
   const [filter, setFilterState] = useState<ReviewFilter>(() => loadFilter() ?? DEFAULT_FILTER);
   const [pilot, setPilot] = useState<PilotYears | null>(null);
   const [recent, setRecent] = useState<ReviewEvent[]>([]);
+  const [comments, setComments] = useState<Map<string, number>>(new Map());
 
   useEffect(() => {
     void refreshContentReviews();
     void loadRecentEvents(8).then(setRecent);
+    void loadCommentCounts().then(setComments);
     void loadPilotYears().then((p) => {
       setPilot(p);
       // First visit: start with the years (and state) the pilot teachers teach.
@@ -116,10 +120,18 @@ function Queue({ isAdmin }: { isAdmin: boolean }) {
   );
   const overall = progressOf(all.map((x) => x.status));
   const scoped = progressOf(inScope.map((x) => x.status));
-  const byKind = REVIEW_KINDS.map((k) => ({
-    kind: k,
-    ...progressOf(all.filter((x) => x.item.kind === k).map((x) => x.status)),
-  }));
+  const commentsOn = (kind: string, id: string) => comments.get(`${kind}:${id}`) ?? 0;
+  const byKind = REVIEW_KINDS.map((k) => {
+    const ofKind = all.filter((x) => x.item.kind === k);
+    return {
+      kind: k,
+      ...progressOf(ofKind.map((x) => x.status)),
+      minor: ofKind.filter((x) => x.status === 'approved_minor').length,
+      comments: ofKind.reduce((n, x) => n + commentsOn(x.item.kind, x.item.id), 0),
+    };
+  });
+  const totalComments = byKind.reduce((n, k) => n + k.comments, 0);
+  const totalMinor = byKind.reduce((n, k) => n + k.minor, 0);
   const pilotYears = pilot?.years.map((y) => y.value) ?? [];
   const usingPilot =
     pilotYears.length > 0 &&
@@ -134,8 +146,8 @@ function Queue({ isAdmin }: { isAdmin: boolean }) {
           <Label>Content review</Label>
           <h1 className="mt-1 text-[30px] leading-tight">Review queue</h1>
           <p className="mt-2 max-w-prose">
-            Open an item to approve it, edit it or flag it with a comment. Approved items lose their
-            Draft label for every teacher straight away.
+            Open an item to approve it, edit it or say what needs to change in a comment. Approved
+            items lose their Draft label for every teacher straight away.
           </p>
           {isAdmin && (
             <p className="mt-2">
@@ -151,7 +163,9 @@ function Queue({ isAdmin }: { isAdmin: boolean }) {
               <strong>
                 {overall.approved} of {overall.total}
               </strong>{' '}
-              approved, {overall.flagged} flagged, {overall.todo} to review.
+              approved ({totalMinor} with minor changes), {overall.flagged} not approved,{' '}
+              {overall.todo} to review. {totalComments}{' '}
+              {totalComments === 1 ? 'comment' : 'comments'}.
             </p>
             <ProgressBar {...overall} />
             <table className="mt-3 w-full text-left text-[15px]">
@@ -165,10 +179,13 @@ function Queue({ isAdmin }: { isAdmin: boolean }) {
                     Approved
                   </th>
                   <th scope="col" className="py-1.5 text-right">
-                    Flagged
+                    Not approved
                   </th>
                   <th scope="col" className="py-1.5 text-right">
                     To review
+                  </th>
+                  <th scope="col" className="py-1.5 text-right">
+                    Comments
                   </th>
                 </tr>
               </thead>
@@ -178,9 +195,15 @@ function Queue({ isAdmin }: { isAdmin: boolean }) {
                     <td className="py-1.5">{KIND_LABELS[k.kind].many}</td>
                     <td className="py-1.5 text-right tabular-nums">
                       {k.approved} of {k.total}
+                      {k.minor > 0 && (
+                        <span className="block text-[13px] text-muted">
+                          {k.minor} minor changes
+                        </span>
+                      )}
                     </td>
                     <td className="py-1.5 text-right tabular-nums">{k.flagged}</td>
                     <td className="py-1.5 text-right tabular-nums">{k.todo}</td>
+                    <td className="py-1.5 text-right tabular-nums">{k.comments}</td>
                   </tr>
                 ))}
               </tbody>
@@ -216,7 +239,7 @@ function Queue({ isAdmin }: { isAdmin: boolean }) {
                 {(
                   [
                     ['todo', 'To review'],
-                    ['flagged', 'Flagged'],
+                    ['flagged', 'Not approved'],
                     ['approved', 'Approved'],
                     ['all', 'Everything'],
                   ] as const
@@ -305,7 +328,7 @@ function Queue({ isAdmin }: { isAdmin: boolean }) {
             {inScope.length !== all.length && (
               <p className="mt-2 text-[15px] text-muted">
                 In these years and state: {scoped.approved} of {scoped.total} approved,{' '}
-                {scoped.flagged} flagged.
+                {scoped.flagged} not approved.
               </p>
             )}
             <ul className="mt-1" data-testid="review-list">
@@ -320,6 +343,12 @@ function Queue({ isAdmin }: { isAdmin: boolean }) {
                         {KIND_LABELS[item.kind].one}
                       </span>
                       <StatusMark status={status} />
+                      {commentsOn(item.kind, item.id) > 0 && (
+                        <span className="text-[14px] font-bold text-ink">
+                          {commentsOn(item.kind, item.id)}{' '}
+                          {commentsOn(item.kind, item.id) === 1 ? 'comment' : 'comments'}
+                        </span>
+                      )}
                     </span>
                     <span className="mt-1 block text-[17px] font-bold">
                       <MathText inline>{item.title}</MathText>
@@ -328,7 +357,7 @@ function Queue({ isAdmin }: { isAdmin: boolean }) {
                       {item.area}
                       {item.yearLevels.length ? `, ${yearsLabel(item.yearLevels)}` : ', all years'}
                       {row?.reviewed_by_name && row.reviewed_at
-                        ? `. ${status === 'flagged' ? 'Flagged' : 'Reviewed'} by ${row.reviewed_by_name}, ${formatWhen(row.reviewed_at)}`
+                        ? `. Reviewed by ${row.reviewed_by_name}, ${formatWhen(row.reviewed_at)}`
                         : ''}
                     </span>
                   </Link>

@@ -75,7 +75,7 @@ export async function refreshContentReviews(): Promise<ReviewRow[]> {
   const { data, error } = await supabase
     .from('content_reviews')
     .select(
-      'item_kind, item_id, status, edits, approved_hash, reviewed_by_name, reviewed_at, version, updated_at',
+      'item_kind, item_id, status, edits, approved_hash, minor_changes, reviewed_by_name, reviewed_at, version, updated_at',
     );
   if (error || !data) return useReviewStore.getState().rows;
   const rows = data as ReviewRow[];
@@ -105,7 +105,7 @@ export async function loadReviewRole(): Promise<ReviewRole | null> {
   return { isAdmin: Boolean(profile?.is_admin), isReviewer: reviewer === true };
 }
 
-export type ReviewAction = 'approve' | 'flag' | 'edit' | 'comment' | 'reopen';
+export type ReviewAction = 'approve' | 'approve_minor' | 'flag' | 'edit' | 'comment' | 'reopen';
 
 const MESSAGES: Record<string, string> = {
   stale:
@@ -159,7 +159,7 @@ export interface ReviewEvent {
   id: number;
   item_kind: ReviewKind;
   item_id: string;
-  action: 'approved' | 'flagged' | 'edited' | 'commented' | 'reopened';
+  action: 'approved' | 'approved_minor' | 'flagged' | 'edited' | 'commented' | 'reopened';
   comment: string | null;
   before_edits: ReviewEdits | null;
   after_edits: ReviewEdits | null;
@@ -190,6 +190,21 @@ export async function loadRecentEvents(limit = 20): Promise<ReviewEvent[]> {
     .order('created_at', { ascending: false })
     .limit(limit);
   return (data ?? []) as ReviewEvent[];
+}
+
+/** How many comments each item has, keyed "kind:id". Every action with a comment counts. */
+export async function loadCommentCounts(): Promise<Map<string, number>> {
+  const counts = new Map<string, number>();
+  if (!supabase) return counts;
+  const { data } = await supabase
+    .from('content_review_events')
+    .select('item_kind, item_id')
+    .not('comment', 'is', null);
+  for (const e of (data ?? []) as { item_kind: string; item_id: string }[]) {
+    const key = `${e.item_kind}:${e.item_id}`;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return counts;
 }
 
 export interface PilotYears {

@@ -1,0 +1,2 @@
+- The review screen now has three outcomes instead of Approve and Flag: "Approved - no changes", "Approved - minor change/s (see comment)" and "Not approved - major change/s (see comment)". The last two need a comment. Items approved with minor changes show "Approved, minor changes" in the queue, so an approval that came with a comment stands out.
+- The review queue's progress table has a Comments column with a tally for each type and in total, and each item in the list shows how many comments it has.

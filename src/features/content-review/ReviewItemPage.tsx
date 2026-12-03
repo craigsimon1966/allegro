@@ -125,8 +125,8 @@ function ExtraUnitDetail({ unit }: { unit: MicroUnit }) {
         Also in this unit: wrong-answer feedback, parallel questions, misconceptions
       </summary>
       <p className="mt-2 text-[15px] text-muted">
-        These are shown for checking. If one needs changing, flag the unit or add a comment saying
-        what to change.
+        These are shown for checking. If one needs changing, mark the unit as needing changes or add
+        a comment saying what to change.
       </p>
       {qs.map((q, i) => (
         <div key={q.id} className="mt-3">
@@ -173,8 +173,9 @@ function ExtraUnitDetail({ unit }: { unit: MicroUnit }) {
 }
 
 const ACTION_WORDS: Record<ReviewEvent['action'], string> = {
-  approved: 'Approved',
-  flagged: 'Flagged',
+  approved: 'Approved, no changes',
+  approved_minor: 'Approved, minor changes',
+  flagged: 'Not approved, major changes',
   edited: 'Edited',
   commented: 'Commented',
   reopened: 'Reopened',
@@ -310,15 +311,16 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
         action,
         version: row?.version ?? 0,
         comment,
-        hash: action === 'approve' ? contentHash(current) : undefined,
+        hash: action === 'approve' || action === 'approve_minor' ? contentHash(current) : undefined,
         ...extra,
       });
       setComment('');
       setEditing(false);
       setDone(
         {
-          approve: 'Approved.',
-          flag: 'Flagged. Your comment is saved below.',
+          approve: 'Approved, no changes.',
+          approve_minor: 'Approved with minor changes. Your comment is saved below.',
+          flag: 'Not approved, major changes. Your comment is saved below.',
           edit: 'Edits saved. Approve the item when it is ready.',
           comment: 'Comment saved.',
           reopen: 'Back in the queue.',
@@ -371,8 +373,7 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
             <StatusMark status={status} />
             {row?.reviewed_by_name && row.reviewed_at && status !== 'draft' && (
               <span className="text-[15px]">
-                {status === 'flagged' ? 'Flagged' : 'Approved'} by {row.reviewed_by_name},{' '}
-                {formatWhen(row.reviewed_at)}
+                Reviewed by {row.reviewed_by_name}, {formatWhen(row.reviewed_at)}
               </span>
             )}
             {status === 'changed' && (
@@ -407,7 +408,7 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
               </SectionRule>
               <p className="mt-2 text-[15px] text-muted">
                 Check each code matches what this teaches. Codes come from the official lists only,
-                so to change one, flag the item and say which code it should be.
+                so to change one, mark it as needing changes and say which code it should be.
               </p>
               <Codes refs={refs} state={filter.state} />
             </section>
@@ -542,9 +543,7 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
               <SectionRule id="decide-h">Your review</SectionRule>
               <label htmlFor="review-comment" className="mb-1.5 mt-3 block font-bold">
                 Comment{' '}
-                <span className="font-normal text-muted">
-                  (needed to flag, optional to approve)
-                </span>
+                <span className="font-normal text-muted">(needed for minor or major changes)</span>
               </label>
               <div className="flex items-start gap-2">
                 <textarea
@@ -576,12 +575,21 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
               <div className="mt-3 flex flex-wrap gap-3">
                 {status !== 'approved' && (
                   <Button onClick={() => void act('approve')} disabled={busy}>
-                    Approve
+                    Approved - no changes
                   </Button>
                 )}
-                {fields.length > 0 && (
-                  <Button variant="secondary" onClick={startEdit} disabled={busy}>
-                    Edit
+                {(status !== 'approved_minor' || comment.trim()) && (
+                  <Button
+                    onClick={() =>
+                      comment.trim()
+                        ? void act('approve_minor')
+                        : setProblem([
+                            'Write a comment saying what the minor changes are, then approve it.',
+                          ])
+                    }
+                    disabled={busy}
+                  >
+                    Approved - minor change/s (see comment)
                   </Button>
                 )}
                 <Button
@@ -589,12 +597,17 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
                   onClick={() =>
                     comment.trim()
                       ? void act('flag')
-                      : setProblem(['Write a comment saying what needs fixing, then flag it.'])
+                      : setProblem(['Write a comment saying what needs to change, then save it.'])
                   }
                   disabled={busy}
                 >
-                  Flag
+                  Not approved - major change/s (see comment)
                 </Button>
+                {fields.length > 0 && (
+                  <Button variant="secondary" onClick={startEdit} disabled={busy}>
+                    Edit
+                  </Button>
+                )}
                 <Button
                   variant="secondary"
                   onClick={() =>
