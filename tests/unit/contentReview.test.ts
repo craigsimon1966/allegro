@@ -112,7 +112,8 @@ describe('status and hash', () => {
     expect(y8.some((i) => i.id === 'pri-data-01')).toBe(false);
     expect(y8.some((i) => i.yearLevels.length === 0)).toBe(true);
     const senior = items.find((i) => i.id === 'senior.networks')!;
-    expect(matchesFilter(senior, 'draft', { ...f, years: [], state: 'VIC' })).toBe(false);
+    expect(matchesFilter(senior, 'draft', { ...f, years: ['8'], state: 'VIC' })).toBe(false);
+    expect(matchesFilter(senior, 'draft', { ...f, years: [], state: 'VIC' })).toBe(true);
     expect(matchesFilter(senior, 'draft', { ...f, years: [], state: 'NSW' })).toBe(true);
     expect(matchesFilter(senior, 'approved', { ...f, years: [], status: 'todo' })).toBe(false);
     expect(matchesFilter(senior, 'changed', { ...f, years: [], status: 'todo' })).toBe(true);

@@ -118,6 +118,20 @@ Read from the official syllabus PDFs by `scripts/senior-pdf-import.ts` (see deci
 
 Worth a check: the BSSS course document is titled "from 2014"; confirm it is still the current accredited version. SCSA and BSSS Year 12 have no measurement topic, so those teachers see four Year 12 topics.
 
+## VCAA (Victoria)
+
+Read from the official VCE Mathematics Study Design (Units 1 to 4 from 2023, Word version from the VCAA General Mathematics page) by `scripts/senior-pdf-import.ts` (see decisions.d/senior-vic.md). Units 1 and 2 are listed by area of study; Units 3 and 4 by the topic names the study design gives them.
+
+| Topic                 | VCE General Mathematics                                               |
+| --------------------- | --------------------------------------------------------------------- |
+| senior.algebra-linear | U1 AoS 2, AoS 3; U2 AoS 3; U3 Recursion and financial modelling       |
+| senior.financial      | U1 AoS 2; U3 Recursion and financial modelling                        |
+| senior.measurement    | U2 AoS 4                                                              |
+| senior.statistics     | U1 AoS 1; U2 AoS 1; U3 Data analysis                                  |
+| senior.networks       | U1 AoS 4; U2 AoS 2; U4 Matrices; U4 Networks and decision mathematics |
+
+Worth a check: VCE Units 3 and 4 have no measurement topic, so Victorian Year 12 teachers see four topics. The algebra topic in Year 12 rests on recursion (first-order recurrence relations), which a reviewer may prefer to drop.
+
 ## Victoria and WA
 
 Victorian Curriculum 2.0 codes (VCAA) and WA Curriculum entries (SCSA) were added on 27 Nov 2026 from the official Word documents (see docs/vic-wa-curriculum-source.md and decisions.d/vic-wa-curriculum.md). The WA document has no codes, so WA entries are named by year and sub-strand; below, "Y8" means Year 8 and "PP" means Pre-primary. Victorian codes were matched from each unit's AC v9 codes; WA entries were chosen by sub-strand. Both are Draft until a person confirms the match.

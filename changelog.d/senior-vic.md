@@ -1,0 +1,1 @@
+- Plan a lesson now offers Years 11 and 12 for Victorian teachers, using VCE General Mathematics. The 12 topics (Units 1 and 2 areas of study, Units 3 and 4 topics) come from the official VCE Mathematics Study Design, read by `scripts/senior-pdf-import.ts`. Every state and territory now has senior topics.

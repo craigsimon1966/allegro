@@ -482,5 +482,137 @@
       "12"
     ],
     "text": "Networks and decision mathematics (Unit 4)"
+  },
+  {
+    "code": "VCE Unit 1 Area of Study 1",
+    "states": [
+      "VIC"
+    ],
+    "course": "VCE General Mathematics",
+    "years": [
+      "11"
+    ],
+    "text": "Investigating and comparing data distributions (Data analysis, probability and statistics)"
+  },
+  {
+    "code": "VCE Unit 1 Area of Study 2",
+    "states": [
+      "VIC"
+    ],
+    "course": "VCE General Mathematics",
+    "years": [
+      "11"
+    ],
+    "text": "Arithmetic and geometric sequences, first-order linear recurrence relations and financial mathematics (Algebra, number and structure)"
+  },
+  {
+    "code": "VCE Unit 1 Area of Study 3",
+    "states": [
+      "VIC"
+    ],
+    "course": "VCE General Mathematics",
+    "years": [
+      "11"
+    ],
+    "text": "Linear functions, graphs, equations and models (Functions, relations and graphs)"
+  },
+  {
+    "code": "VCE Unit 1 Area of Study 4",
+    "states": [
+      "VIC"
+    ],
+    "course": "VCE General Mathematics",
+    "years": [
+      "11"
+    ],
+    "text": "Matrices (Discrete mathematics)"
+  },
+  {
+    "code": "VCE Unit 2 Area of Study 1",
+    "states": [
+      "VIC"
+    ],
+    "course": "VCE General Mathematics",
+    "years": [
+      "11"
+    ],
+    "text": "Investigating relationships between two numerical variables (Data analysis, probability and statistics)"
+  },
+  {
+    "code": "VCE Unit 2 Area of Study 2",
+    "states": [
+      "VIC"
+    ],
+    "course": "VCE General Mathematics",
+    "years": [
+      "11"
+    ],
+    "text": "Graphs and networks (Discrete mathematics)"
+  },
+  {
+    "code": "VCE Unit 2 Area of Study 3",
+    "states": [
+      "VIC"
+    ],
+    "course": "VCE General Mathematics",
+    "years": [
+      "11"
+    ],
+    "text": "Variation (Functions, relations and graphs)"
+  },
+  {
+    "code": "VCE Unit 2 Area of Study 4",
+    "states": [
+      "VIC"
+    ],
+    "course": "VCE General Mathematics",
+    "years": [
+      "11"
+    ],
+    "text": "Space, measurement and applications of trigonometry (Space and measurement)"
+  },
+  {
+    "code": "VCE Unit 3 Data analysis",
+    "states": [
+      "VIC"
+    ],
+    "course": "VCE General Mathematics",
+    "years": [
+      "12"
+    ],
+    "text": "Data analysis"
+  },
+  {
+    "code": "VCE Unit 3 Recursion and financial modelling",
+    "states": [
+      "VIC"
+    ],
+    "course": "VCE General Mathematics",
+    "years": [
+      "12"
+    ],
+    "text": "Recursion and financial modelling"
+  },
+  {
+    "code": "VCE Unit 4 Matrices",
+    "states": [
+      "VIC"
+    ],
+    "course": "VCE General Mathematics",
+    "years": [
+      "12"
+    ],
+    "text": "Matrices"
+  },
+  {
+    "code": "VCE Unit 4 Networks and decision mathematics",
+    "states": [
+      "VIC"
+    ],
+    "course": "VCE General Mathematics",
+    "years": [
+      "12"
+    ],
+    "text": "Networks and decision mathematics"
   }
 ]

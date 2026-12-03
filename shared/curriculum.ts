@@ -96,6 +96,7 @@ const SENIOR_COURSES: Record<string, string> = {
   QLD: 'QCAA General Mathematics',
   WA: 'SCSA Mathematics Applications ATAR',
   ACT: 'BSSS Mathematical Applications',
+  VIC: 'VCE General Mathematics',
 };
 export function seniorCourseFor(state: string | null | undefined): string | null {
   return SENIOR_COURSES[stateById(state)?.id ?? 'NSW'] ?? null;
