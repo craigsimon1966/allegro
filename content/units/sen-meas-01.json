@@ -30,15 +30,15 @@
   },
   "aitslStandards": [],
   "hook": "Students who know both rules still freeze, because nobody showed them how to choose. The choice depends on what you are given.",
-  "coreIdeaMd": "For a triangle with no right angle:\n\n- Use the **sine rule**, $\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$, when you know a side **and the angle opposite it**, plus one more side or angle.\n- Use the **cosine rule**, $c^2 = a^2 + b^2 - 2ab\\cos C$, when you know **two sides and the angle between them** (to find the third side), or **all three sides** (to find an angle).\n\nA quick test: can you see a matching pair (a side and its opposite angle)? If yes, the sine rule. If not, the cosine rule.",
-  "workedExampleMd": "**Two sides of a triangular garden bed are 7 m and 10 m, with an angle of 52° between them. Find the third side.**\n\n1. Is there a matching pair? No: the 52° angle is between the known sides, not opposite one of them. Use the cosine rule.\n2. $c^2 = 7^2 + 10^2 - 2 \\times 7 \\times 10 \\times \\cos 52°$\n3. $c^2 = 149 - 140 \\times 0.6157 \\approx 62.81$\n4. $c \\approx 7.93$ m.\n\n**Check:** the third side must be shorter than $7 + 10 = 17$ and longer than $10 - 7 = 3$. ✓",
+  "coreIdeaMd": "For a triangle with no right angle, look at what each rule is made of:\n\n- The **sine rule**, $\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$, links **two sides and two angles**.\n- The **cosine rule**, $c^2 = a^2 + b^2 - 2ab\\cos C$, links **three sides and one angle**.\n\nIn each question you will know three of these four and want the fourth. Mark what you know and what you want on the diagram, then pick the rule that uses exactly those.\n\n```visual\n{\"type\": \"triangle\", \"angles\": [70, 45, 65], \"vertices\": [\"A\", \"B\", \"C\"], \"sides\": [\"a\", \"b\", \"c\"]}\n```\n\nA quick test: can you see a matching pair (a side and its opposite angle)? If yes, the sine rule. If not, the cosine rule.",
+  "workedExampleMd": "**Two sides of a triangular garden bed are 7 m and 10 m, with an angle of 52° between them. Find the third side.**\n\n```visual\n{\"type\": \"triangle\", \"angles\": [83.9, 44.1, 52], \"vertices\": [\"A\", \"B\", \"C\"], \"sides\": [\"10 m\", \"7 m\", \"c\"], \"angleLabels\": [\"\", \"\", \"52\\u00b0\"]}\n```\n\n1. What do we know and want? Two sides and the angle between them (we know), and the third side (we want): three sides and one angle, so the cosine rule.\n2. $c^2 = 7^2 + 10^2 - 2 \\times 7 \\times 10 \\times \\cos 52°$\n3. $c^2 = 149 - 140 \\times 0.6157 \\approx 62.81$\n4. $c \\approx 7.93$ m.\n\n**Check:** the third side must be shorter than $7 + 10 = 17$ and longer than $10 - 7 = 3$. ✓",
   "misconceptionIds": [
     "mis-meas-sine-rule-no-pair"
   ],
   "checkItems": [
     {
       "id": "sen-meas-01-q1",
-      "stemMd": "In a triangle you know two sides, 8 m and 11 m, and the angle between them, 38°. Which rule finds the third side?",
+      "stemMd": "In this triangle you know two sides, 8 m and 11 m, and the angle between them, 38°. Which rule finds the third side?\n\n```visual\n{\"type\": \"triangle\", \"angles\": [95.6, 46.4, 38], \"vertices\": [\"A\", \"B\", \"C\"], \"sides\": [\"11 m\", \"8 m\", \"c\"], \"angleLabels\": [\"\", \"\", \"38\\u00b0\"]}\n```",
       "type": "mcq",
       "options": [
         "Cosine rule",
@@ -62,7 +62,7 @@
     },
     {
       "id": "sen-meas-01-q2",
-      "stemMd": "Find the third side of that triangle (sides 8 m and 11 m, angle 38° between them), correct to one decimal place.",
+      "stemMd": "Find the third side, $c$, of the same triangle, correct to one decimal place.\n\n```visual\n{\"type\": \"triangle\", \"angles\": [95.6, 46.4, 38], \"vertices\": [\"A\", \"B\", \"C\"], \"sides\": [\"11 m\", \"8 m\", \"c\"], \"angleLabels\": [\"\", \"\", \"38\\u00b0\"]}\n```",
       "type": "numeric",
       "answer": "6.8",
       "feedbackCorrect": "Right. $c^2 = 64 + 121 - 176\\cos 38° \\approx 46.31$, so $c \\approx 6.8$ m.",

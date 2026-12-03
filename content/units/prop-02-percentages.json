@@ -42,12 +42,11 @@
     ]
   },
   "aitslStandards": [],
-  "hook": "Students who learn percentages as a set of tricks often get stuck on \"what percentage is 18 of 24?\" Proportion makes all three types the same question.",
-  "coreIdeaMd": "**Percent** means \"out of 100\". Every percentage question is a ratio table with 100 in it.\n\n| part | ? |\n|---|---|\n| whole | 100 |\n\nWhether you are finding the part, the whole or the percentage, set up the table and find the missing value.",
-  "workedExampleMd": "**What percentage is 18 of 24?**\n\n| Quantity | Actual | Percent |\n|---|---|---|\n| part | 18 | ? |\n| whole | 24 | 100 |\n\n1. 24 to 100 is multiplying by $\\frac{100}{24}$.\n2. $18 \\times \\frac{100}{24} = 75$\n3. So 18 is **75%** of 24.\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"label\": \"Amount\", \"parts\": [{\"label\": \"6\", \"shaded\": true}, {\"label\": \"6\", \"shaded\": true}, {\"label\": \"6\", \"shaded\": true}, {\"label\": \"6\"}]}, {\"label\": \"Percent\", \"parts\": [{\"label\": \"25%\", \"shaded\": true}, {\"label\": \"25%\", \"shaded\": true}, {\"label\": \"25%\", \"shaded\": true}, {\"label\": \"25%\"}]}], \"total\": \"24 is 100%\"}\n```\n\nThe bar model shows the same thing: 24 in four equal parts of 6, and 18 is three of them.\n\n**Check:** 75% of 24 is $0.75 \\times 24 = 18$. ✓",
+  "hook": "There are three kinds of percentage question: finding a percentage **of** an amount (what is 15% of 60?), finding what percentage one amount **is of** another (what percentage is 18 of 24?), and finding the **whole** from a part (12 is 30% of what?). Students who learn a separate trick for each often can't tell which trick to use. A ratio table makes all three the same question, with a different value missing.",
+  "coreIdeaMd": "**Percent** means \"out of 100\". So every percentage question can be set up as a ratio table in which the whole matches 100%:\n\n| | Amount | Percent |\n|---|---|---|\n| part | ? | ? |\n| whole | ? | 100 |\n\nFill in what you know, and the one missing value is what the question asks for:\n\n- **15% of 60:** the whole is 60 (100%) and the part is 15%. The missing value is the part's amount.\n- **What percentage is 18 of 24:** the whole is 24 (100%) and the part is 18. The missing value is the part's percent.\n- **12 is 30% of what:** the part is 12 (30%). The missing value is the whole.\n\nWhatever you multiply or divide one column by to get from one row to the other, do the same to the other column. The worked example shows this step by step.",
+  "workedExampleMd": "**What percentage is 18 of 24?**\n\n| | Amount | Percent |\n|---|---|---|\n| part | 18 | ? |\n| whole | 24 | 100 |\n\n1. The whole, 24, matches 100%. To scale 24 up to 100, multiply by $\\frac{100}{24}$.\n2. Scale the part the same way: $18 \\times \\frac{100}{24} = 75$.\n3. So 18 is **75%** of 24.\n\nA **bar model** (a rectangle split into equal parts, drawn to scale) shows the same thing. Split 24 into equal parts that 18 also fits into exactly. Parts of 6 work, because 6 is the highest common factor of 18 and 24.\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"label\": \"Amount\", \"parts\": [{\"label\": \"6\", \"shaded\": true}, {\"label\": \"6\", \"shaded\": true}, {\"label\": \"6\", \"shaded\": true}, {\"label\": \"6\"}]}, {\"label\": \"Percent\", \"parts\": [{\"label\": \"25%\", \"shaded\": true}, {\"label\": \"25%\", \"shaded\": true}, {\"label\": \"25%\", \"shaded\": true}, {\"label\": \"25%\"}]}], \"total\": \"24 is 100%\"}\n```\n\n24 is four parts of 6, so each part is $100\\% \\div 4 = 25\\%$. 18 is three of those parts: $3 \\times 25\\% = 75\\%$.\n\n**Check:** go back the other way. 75% of 24 is $24 \\times \\frac{75}{100} = 18$. ✓",
   "misconceptionIds": [
-    "mis-additive-proportion",
-    "mis-percent-up-down"
+    "mis-percent-wrong-way"
   ],
   "checkItems": [
     {
@@ -55,11 +54,18 @@
       "stemMd": "What percentage is 12 of 48?",
       "type": "numeric",
       "answer": "25",
-      "feedbackCorrect": "Yes. $12 \\div 48 = 0.25$, which is 25%.",
-      "feedbackIncorrect": "Set up the table: 12 out of 48 is the same as ? out of 100. $12 \\div 48 = 0.25$, so 25%."
+      "feedbackCorrect": "Yes. The whole, 48, matches 100%. Scale 48 up to 100 by multiplying by $\\frac{100}{48}$, and do the same to the part: $12 \\times \\frac{100}{48} = 25$. So 12 is 25% of 48.",
+      "feedbackIncorrect": "Set up the ratio table: the part 12 matches ?%, and the whole 48 matches 100%. Scale 48 up to 100 by multiplying by $\\frac{100}{48}$, and do the same to the part: $12 \\times \\frac{100}{48} = 25$. So 12 is 25% of 48. (You can also see that 12 is a quarter of 48, so it is a quarter of 100%.)",
+      "wrongAnswers": [
+        {
+          "answer": "400",
+          "misconceptionId": "mis-percent-wrong-way",
+          "feedback": "That divides the whole by the part ($48 \\div 12$). 12 is less than 48, so the answer must be less than 100%. Put the whole, 48, against 100% in the table: $12 \\times \\frac{100}{48} = 25$, so 25%."
+        }
+      ]
     }
   ],
   "tryTomorrow": "Ask students to solve one percentage problem two ways (with a ratio table and with a calculator), then compare.",
-  "reflectPrompt": "Which percentage method were you taught at school? Does it help or get in the way now?",
+  "reflectPrompt": "Of the three kinds of percentage question, which do your students find hardest? How could one ratio table help them see it is the same question as the others?",
   "reviewedBy": null
 }

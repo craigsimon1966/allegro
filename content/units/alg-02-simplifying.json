@@ -39,11 +39,10 @@
   },
   "aitslStandards": [],
   "hook": "$2a + 3b$ cannot be simplified. Students often want to write $5ab$. Knowing why not is the heart of simplifying.",
-  "coreIdeaMd": "**Like terms** have exactly the same pronumeral part. $3x$ and $5x$ are like terms. $3x$ and $5y$ are not, and neither are $x$ and $x^2$.\n\nTo simplify:\n\n1. **Find the like terms.** Underline or colour each group.\n2. **Add or subtract the numbers in front** (the coefficients). The pronumeral stays the same.\n3. **Unlike terms stay separate.** $2a + 3b$ is already as simple as it gets.\n\nA helpful picture: $3x$ is three of the same thing. You can add three bananas and two bananas, but three bananas and two apples stay as they are.",
-  "workedExampleMd": "**Simplify $4x + 3y - x + 2y$.**\n\n1. Like terms: $4x$ and $-x$; $3y$ and $2y$.\n2. $4x - x = 3x$.\n3. $3y + 2y = 5y$.\n4. Answer: $3x + 5y$.\n5. **Check:** put $x = 2$ and $y = 3$ in both (two different values, so you can tell which letter is which). The original gives $8 + 9 - 2 + 6 = 21$, and $6 + 15 = 21$. ✓\n\n**In class:** checking with small numbers shows students for themselves that $2a + 3b$ is not $5ab$.",
+  "coreIdeaMd": "**Like terms** have exactly the same pronumeral part. $3x$ and $5x$ are like terms. $3x$ and $5y$ are not, and neither are $x$ and $x^2$. **Constants** (numbers on their own, such as $3$ and $-5$) are also like terms with each other.\n\nTo simplify:\n\n1. **Find the like terms, with the sign in front of each.** Underline or colour each group. The sign belongs to the term after it, so in $4x + 3y - x$ the like terms are $4x$ and $-x$.\n2. **Add or subtract the numbers in front** (the coefficients). The pronumeral stays the same.\n3. **Unlike terms stay separate.** $2a + 3b$ is already as simple as it gets.\n\nA pronumeral stands for a **number**. $3x + 2x = 5x$ because three lots of a number plus two lots of the same number is five lots of it, whatever the number is. Avoid pictures such as \"three bananas plus two bananas\" (sometimes called fruit salad algebra): they suggest the letter is an object, not a number, and that causes trouble later.",
+  "workedExampleMd": "**Simplify $4x + 3y - x + 2y$.**\n\n1. Find the like terms, each with its sign: $\\hl{4x} + 3y \\hl{- x} + 2y$. The $x$ terms are $\\hl{4x}$ and $\\hl{-x}$ (the minus belongs to the $x$). The $y$ terms are $3y$ and $2y$.\n2. $4x - x = 3x$.\n3. $3y + 2y = 5y$.\n4. Answer: $3x + 5y$.\n5. **Check:** substitute $x = 2$ and $y = 3$ in both (two different values, so you can tell which letter is which). The original gives $8 + 9 - 2 + 6 = 21$, and $6 + 15 = 21$. ✓\n\n**In class:** substituting small numbers shows students for themselves that $2a + 3b$ is not $5ab$.",
   "misconceptionIds": [
-    "mis-conjoining",
-    "mis-brackets-first-term"
+    "mis-conjoining"
   ],
   "checkItems": [
     {
@@ -126,14 +125,14 @@
     },
     {
       "id": "alg-02-q2",
-      "stemMd": "Simplify $3(x + 2) + x$. What is the number in front of $x$ in your answer?",
+      "stemMd": "Simplify $6 + 2k - 9 - 7k$. What is the constant term in your answer?",
       "type": "numeric",
-      "answer": "4",
-      "feedbackCorrect": "Right. $3(x + 2) = 3x + 6$, then $3x + 6 + x = 4x + 6$.",
-      "feedbackIncorrect": "Expand first: $3(x + 2) = 3x + 6$. Then add $x$: $3x + x = 4x$, giving $4x + 6$."
+      "answer": "-3",
+      "feedbackCorrect": "Yes. The constants $6$ and $-9$ are like terms: $6 - 9 = -3$. The $k$ terms give $2k - 7k = -5k$, so the answer is $-5k - 3$.",
+      "feedbackIncorrect": "The constants are like terms too. Take each with its sign: $6$ and $-9$ give $6 - 9 = -3$. The $k$ terms give $2k - 7k = -5k$, so the answer is $-5k - 3$ and the constant term is $-3$."
     }
   ],
-  "tryTomorrow": "When students simplify, ask them to check their answer by putting in small numbers such as 1 and 2.",
-  "reflectPrompt": "Which picture or story would help your students most with like terms?",
+  "tryTomorrow": "When students simplify, ask them to check their answer by substituting small numbers for the pronumerals, such as $x = 2$ and $y = 3$, and to use the word \"substitute\" as they do it.",
+  "reflectPrompt": "When your students simplify, do they treat each pronumeral as a number? What would you ask to find out?",
   "reviewedBy": null
 }

@@ -100,6 +100,12 @@
     }
   }
 
+  /* \hl{...} in maths: like terms or the step being worked on, in the plum accent. */
+  .maths-hl {
+    color: var(--plum-700);
+    font-weight: 700;
+  }
+
   .math-text p + p {
     margin-top: 0.75em;
   }

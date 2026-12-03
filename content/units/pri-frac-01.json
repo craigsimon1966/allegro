@@ -51,28 +51,28 @@
   "aitslStandards": [],
   "hook": "Many students can shade three quarters of a pizza but can't say whether $\\frac{3}{4}$ is more or less than $\\frac{2}{3}$. That gap shows up again in Year 7 algebra.",
   "coreIdeaMd": "A fraction is **one number**, with its own place on the number line, not two numbers stacked up.\n\n- The **denominator** says how many equal parts the whole is cut into. More parts means **smaller** parts.\n- The **numerator** counts how many of those parts you have.\n\nMove students from shapes to **lengths**: bar models and number lines. A number line makes it obvious that $\\frac{5}{4}$ is a real number just past 1.",
-  "workedExampleMd": "**Which is larger, $\\frac{3}{4}$ or $\\frac{2}{3}$?**\n\nDraw two bars the same length. Cut one into 4 equal parts and the other into 3.\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"label\": \"3/4\", \"parts\": [{\"label\": \"1/4\", \"shaded\": true}, {\"label\": \"1/4\", \"shaded\": true}, {\"label\": \"1/4\", \"shaded\": true}, {\"label\": \"1/4\"}]}, {\"label\": \"2/3\", \"parts\": [{\"label\": \"1/3\", \"shaded\": true}, {\"label\": \"1/3\", \"shaded\": true}, {\"label\": \"1/3\"}]}]}\n```\n\n1. Look at what is **missing**: $\\frac{3}{4}$ is one quarter short of a whole, and $\\frac{2}{3}$ is one third short.\n2. A quarter is smaller than a third, so $\\frac{3}{4}$ is closer to 1.\n3. So $\\frac{3}{4} > \\frac{2}{3}$.\n\n**In class:** ask \"how far from one whole?\" before reaching for common denominators.",
+  "workedExampleMd": "**Which is larger, $\\frac{3}{4}$ or $\\frac{2}{3}$?**\n\nDraw two bars the same length. Cut one into 4 equal parts and the other into 3.\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"label\": \"3/4\", \"parts\": [{\"size\": 3, \"label\": \"1/4\", \"shaded\": true}, {\"size\": 3, \"label\": \"1/4\", \"shaded\": true}, {\"size\": 3, \"label\": \"1/4\", \"shaded\": true}, {\"size\": 3, \"label\": \"1/4\"}]}, {\"label\": \"2/3\", \"parts\": [{\"size\": 4, \"label\": \"1/3\", \"shaded\": true}, {\"size\": 4, \"label\": \"1/3\", \"shaded\": true}, {\"size\": 4, \"label\": \"1/3\"}]}]}\n```\n\n1. Look at what is **missing**: $\\frac{3}{4}$ is one quarter short of a whole, and $\\frac{2}{3}$ is one third short.\n2. A quarter is smaller than a third, so $\\frac{3}{4}$ is closer to 1.\n3. So $\\frac{3}{4} > \\frac{2}{3}$.\n\n**In class:** ask \"how far from one whole?\" before reaching for common denominators.",
   "misconceptionIds": [
-    "mis-bigger-denominator"
+    "mis-fraction-gap"
   ],
   "checkItems": [
     {
       "id": "pri-frac-01-q1",
-      "stemMd": "Which is larger, $\\frac{1}{6}$ or $\\frac{1}{4}$?",
+      "stemMd": "Which is larger, $\\frac{5}{6}$ or $\\frac{7}{8}$?",
       "type": "mcq",
       "options": [
-        "$\\frac{1}{6}$",
-        "$\\frac{1}{4}$",
+        "$\\frac{5}{6}$",
+        "$\\frac{7}{8}$",
         "They are the same size"
       ],
-      "answer": "$\\frac{1}{4}$",
-      "feedbackCorrect": "Yes. Cutting the whole into 4 parts gives bigger parts than cutting it into 6.",
-      "feedbackIncorrect": "Picture one bar cut into 6 equal parts and an identical bar cut into 4. The quarters are bigger, so $\\frac{1}{4}$ is larger.",
+      "answer": "$\\frac{7}{8}$",
+      "feedbackCorrect": "Yes. Each is one part short of a whole, but an eighth is smaller than a sixth, so $\\frac{7}{8}$ is closer to 1.",
+      "feedbackIncorrect": "Look at what is missing. $\\frac{5}{6}$ is one sixth short of a whole and $\\frac{7}{8}$ is one eighth short. An eighth is smaller than a sixth, so $\\frac{7}{8}$ is closer to 1 and larger.",
       "wrongAnswers": [
         {
-          "answer": "$\\frac{1}{6}$",
-          "misconceptionId": "mis-bigger-denominator",
-          "feedback": "6 is bigger than 4, but the 6 means more parts, so each part is smaller. Draw two equal bars, one in sixths and one in quarters, and compare one part of each."
+          "answer": "They are the same size",
+          "misconceptionId": "mis-fraction-gap",
+          "feedback": "Each is one piece short of a whole, but the pieces are different sizes. Draw two bars the same length, one in sixths and one in eighths: the missing eighth is smaller than the missing sixth, so $\\frac{7}{8}$ is larger."
         }
       ]
     }

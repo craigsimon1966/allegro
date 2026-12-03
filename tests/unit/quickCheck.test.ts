@@ -8,6 +8,7 @@ import {
   startFlow,
   toAttempt,
   visibleCount,
+  isCorrect,
   wrongFeedback,
 } from '@shared/quickCheck';
 import type { CheckItem, CheckQuestion } from '@shared/types';
@@ -175,3 +176,15 @@ describe('incremental quick check items', () => {
     }
   });
 });
+
+describe('numeric answers with a percent sign', () => {
+  it('accepts 25% and 25 for a percentage answer', () => {
+    const q = item('prop-02-q1');
+    expect(q.type).toBe('numeric');
+    expect(isCorrect(q, '25%')).toBe(true);
+    expect(isCorrect(q, ' 25 % ')).toBe(true);
+    expect(isCorrect(q, '25')).toBe(true);
+    expect(wrongFeedback(q, '400%').misconceptionId).toBe('mis-percent-wrong-way');
+  });
+});
+

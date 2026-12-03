@@ -60,8 +60,8 @@
       "id": "mis-conjoining",
       "topicTag": "algebra.foundations",
       "studentSays": "2a + 3b = 5ab",
-      "whyItHappens": "Students feel an answer should be a single term, as it is in arithmetic, so they combine everything they can see.",
-      "howToRespond": "Substitute small numbers. With a = 1 and b = 2, 2a + 3b = 8 but 5ab = 10. Explain that only like terms can be combined, using a concrete picture such as apples and bananas.",
+      "whyItHappens": "Students feel an answer should be a single term, as it is in arithmetic, and the word \"simplify\" sounds like \"make it as short as possible\", so they combine everything they can see.",
+      "howToRespond": "Substitute small numbers. With a = 1 and b = 2, 2a + 3b = 8 but 5ab = 10. Explain that only like terms can be combined, because each pronumeral stands for its own number. Avoid object pictures such as apples and bananas.",
       "diagnosticQuestion": "Simplify 4x + 2y + x. Then check your answer with x = 1 and y = 2."
     },
     {
@@ -101,7 +101,7 @@
       "topicTag": "number.fractions",
       "studentSays": "1/8 is bigger than 1/5 because 8 is bigger than 5.",
       "whyItHappens": "Students apply whole-number thinking to each part of the fraction, and don't yet see the denominator as the number of equal parts the whole is cut into.",
-      "howToRespond": "Draw two equal bars, one cut into eighths and one into fifths, and compare one part of each. Ask: \"If more people share the same pizza, does each person get more or less?\"",
+      "howToRespond": "Draw two equal bars, one cut into eighths and one into fifths, and compare one part of each. Ask: \"If we cut the pizza into 8 slices instead of 5, is each slice bigger or smaller?\" More slices of the same pizza means each slice is smaller.",
       "diagnosticQuestion": "Which is larger, 1/7 or 1/3? Draw a picture to show why."
     },
     {
@@ -195,10 +195,10 @@
     {
       "id": "mis-square-binomial",
       "topicTag": "algebra.techniques",
-      "studentSays": "(x + 4) squared is x squared plus 16.",
+      "studentSays": "(x + 4)² = x² + 16",
       "whyItHappens": "Students apply the power to each term separately, as if squaring were like multiplying a bracket by a number, and lose the two middle terms.",
       "howToRespond": "Ask them to substitute a value, such as x = 1, into both forms. When they differ, write the square as two brackets and draw the area model to find the missing cells.",
-      "diagnosticQuestion": "Is (x + 3) squared equal to x squared + 9? Test it with x = 2, then expand it."
+      "diagnosticQuestion": "Is (x + 3)² equal to x² + 9? Test it with x = 2, then expand it."
     },
     {
       "id": "mis-exponential-as-linear",
@@ -255,6 +255,22 @@
       "whyItHappens": "Earlier network work focuses on shortest paths, and students carry that over without noticing that in a project every activity must be done.",
       "howToRespond": "Ask whether the project is finished when the shortest path is done. List every path, add the times, and show the longest path still has work left.",
       "diagnosticQuestion": "Two paths take 9 days and 11 days. One activity on the 9-day path is delayed by 1 day. Does the finish time change?"
+    },
+    {
+      "id": "mis-percent-wrong-way",
+      "topicTag": "number.proportional",
+      "studentSays": "What percentage is 18 of 24? 24 ÷ 18 = 1.33, so 133%.",
+      "whyItHappens": "Students divide the bigger number by the smaller one out of habit, or are unsure which amount is the whole. They don't stop to ask whether the answer makes sense.",
+      "howToRespond": "Ask first: is 18 more or less than the whole, 24? Then the answer must be less than 100%. Set up the ratio table with the whole matched to 100% so the part goes in the right place.",
+      "diagnosticQuestion": "What percentage is 14 of 35? Before you work it out, say whether the answer is more or less than 100%."
+    },
+    {
+      "id": "mis-fraction-gap",
+      "topicTag": "number.fractions",
+      "studentSays": "5/6 and 7/8 are the same size, because each is one piece short of a whole.",
+      "whyItHappens": "Students count the missing pieces instead of comparing their size. Counting pieces is whole-number thinking, and it ignores that eighths are smaller than sixths.",
+      "howToRespond": "Draw two bars the same length, one in sixths and one in eighths, and shade all but one part of each. Ask which missing piece is bigger. The fraction with the smaller missing piece is closer to 1, so it is larger.",
+      "diagnosticQuestion": "Which is larger, 2/3 or 4/5? Draw two bars the same length to show why."
     }
   ]
 }
