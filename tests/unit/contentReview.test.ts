@@ -180,3 +180,21 @@ describe('after sign-in', () => {
     expect(takeNext()).toBeNull();
   });
 });
+
+describe('review comments', () => {
+  it('keeps a comment draft per item until it is cleared', async () => {
+    const { loadCommentDraft, saveCommentDraft } = await import('@/lib/contentReview');
+    saveCommentDraft('unit', 'a', 'Half a thought');
+    expect(loadCommentDraft('unit', 'a')).toBe('Half a thought');
+    expect(loadCommentDraft('unit', 'b')).toBe('');
+    saveCommentDraft('unit', 'a', '');
+    expect(loadCommentDraft('unit', 'a')).toBe('');
+  });
+
+  it('explains a comment that is too long, with its length', async () => {
+    const { MAX_COMMENT, commentTooLong } = await import('@/lib/contentReview');
+    expect(MAX_COMMENT).toBe(20000);
+    expect(commentTooLong(20500)).toContain('20,500 characters');
+    expect(commentTooLong(20500)).toContain('still in the box');
+  });
+});

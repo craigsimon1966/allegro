@@ -7,8 +7,11 @@ import { Button } from '@/components/Button';
 import { MathText } from '@/components/MathText';
 import { VoiceInputButton } from '@/components/VoiceInputButton';
 import {
+  loadCommentDraft,
   loadItemEvents,
+  MAX_COMMENT,
   refreshContentReviews,
+  saveCommentDraft,
   reviewItem,
   type ReviewAction,
   type ReviewEvent,
@@ -246,10 +249,12 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
   useEffect(() => {
     void refreshContentReviews();
     setEditing(false);
-    setComment('');
+    setComment(loadCommentDraft(kind, id));
     setProblem([]);
     setDone('');
   }, [kind, id]);
+  // Keep the comment in the browser as it is typed or spoken, so nothing is lost.
+  useEffect(() => saveCommentDraft(kind, id, comment), [kind, id, comment]);
   useEffect(loadEvents, [loadEvents]);
 
   // Prev and next within the queue's filter (status ignored, so the list doesn't shift
@@ -556,6 +561,14 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
                 />
                 <VoiceInputButton onText={(t) => setComment((c) => addSpoken(c, t))} />
               </div>
+              {comment.length > MAX_COMMENT * 0.8 && (
+                <p
+                  className={`mt-1.5 text-[15px] font-bold ${comment.length > MAX_COMMENT ? 'text-error' : 'text-ink'}`}
+                >
+                  {comment.length.toLocaleString('en-AU')} of {MAX_COMMENT.toLocaleString('en-AU')}{' '}
+                  characters
+                </p>
+              )}
               {canSpeak && (
                 <p id="voice-note" className="mt-1.5 text-[15px] text-muted">
                   Tap the microphone to speak your comment instead of typing it. Tap it again to

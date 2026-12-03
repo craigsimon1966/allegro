@@ -105,12 +105,40 @@ export async function loadReviewRole(): Promise<ReviewRole | null> {
   return { isAdmin: Boolean(profile?.is_admin), isReviewer: reviewer === true };
 }
 
+/** Longest comment the database accepts (content_review_events.comment, migration 0007). */
+export const MAX_COMMENT = 20000;
+
+export const commentTooLong = (length: number) =>
+  `Your comment is ${length.toLocaleString('en-AU')} characters, and the most one comment can hold is ${MAX_COMMENT.toLocaleString('en-AU')}. Please shorten it, or save part of it with "Add comment" first. Your words are still in the box.`;
+
+// The comment being written for each item, kept in the browser so a failed save or a reload
+// never loses it. Cleared once the comment is saved.
+const draftKey = (kind: string, id: string) => `allegro-review-draft:${kind}:${id}`;
+
+export function loadCommentDraft(kind: string, id: string): string {
+  try {
+    return localStorage.getItem(draftKey(kind, id)) ?? '';
+  } catch {
+    return '';
+  }
+}
+
+export function saveCommentDraft(kind: string, id: string, text: string): void {
+  try {
+    if (text.trim()) localStorage.setItem(draftKey(kind, id), text);
+    else localStorage.removeItem(draftKey(kind, id));
+  } catch {
+    // No storage (private window): the text stays in the box until the page closes.
+  }
+}
+
 export type ReviewAction = 'approve' | 'approve_minor' | 'flag' | 'edit' | 'comment' | 'reopen';
 
 const MESSAGES: Record<string, string> = {
   stale:
     'Someone else has just reviewed this item. Your screen has been refreshed: please check it and try again.',
   comment_required: 'Please write a comment first.',
+  comment_check: `That comment is longer than one comment can hold (${MAX_COMMENT.toLocaleString('en-AU')} characters). Please shorten it, or save part of it with "Add comment" first. Your words are still in the box.`,
   no_change: 'Nothing has changed, so there is nothing to save.',
   not_reviewer: 'Your account is not set up as a reviewer.',
 };
@@ -134,6 +162,8 @@ export async function reviewItem(args: {
   hash?: string;
 }): Promise<ReviewRow> {
   if (!supabase) throw new ReviewError('offline', 'Reviewing needs the live site.');
+  const length = args.comment?.trim().length ?? 0;
+  if (length > MAX_COMMENT) throw new ReviewError('comment_check', commentTooLong(length));
   const { data, error } = await supabase.rpc('review_item', {
     p_kind: args.kind,
     p_id: args.id,

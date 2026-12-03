@@ -1,0 +1,2 @@
+- Fixed: long review comments (often dictated ones) failed to save with "We couldn't save that. Check your connection and try again." One comment can now hold 20,000 characters instead of 4,000. A counter appears as a comment nears the limit, and a comment that is too long gets a clear message instead of the connection error.
+- The comment being written on the review screen is kept in the browser until it is saved, so a failed save, a reload or moving to another item never loses it.
