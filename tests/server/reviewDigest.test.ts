@@ -66,6 +66,23 @@ describe('daily review summary', () => {
     expect(d.text).toMatch(/Overall: 0 of \d+ items approved/);
   });
 
+  it('lists general comments in their own section, linked to the general comments page', () => {
+    const d = build([
+      ev({
+        item_kind: 'general',
+        item_id: 'general',
+        action: 'commented',
+        comment: 'Units are too long overall',
+      }),
+      ev({ action: 'commented', comment: 'On this unit' }),
+    ]);
+    expect(d.text).toContain('General comments (1)');
+    expect(d.text).toContain('"Units are too long overall"');
+    expect(d.text).toContain('https://app.test/review/general');
+    expect(d.text).toContain('Comments (1)');
+    expect(d.subject).toContain('2 comments');
+  });
+
   it('summarises app feedback without listing error report text', () => {
     const d = build(
       [],
