@@ -162,7 +162,10 @@ describe('POST /api/lesson', () => {
     expect(sa).toContain('SACE General Mathematics');
     expect(sa).toContain('Models for borrowing');
     expect(sa).not.toContain('MST-');
-    expect(curriculumFocus('senior.financial', '12', 'VIC')).toBe('');
+    const vce = curriculumFocus('senior.financial', '12', 'VIC');
+    expect(vce).toContain('VCE General Mathematics');
+    expect(vce).toContain('Recursion and financial modelling');
+    expect(vce).not.toContain('Area of Study');
     // Victoria and WA see their own curriculum's wording for the year.
     const vic = curriculumFocus('algebra.linear', '8', 'VIC');
     expect(vic).toContain('Victorian Curriculum 2.0');
