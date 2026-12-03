@@ -5,6 +5,7 @@ import { MarginLayout } from '@/components/MarginLayout';
 import { Label, SectionRule } from '@/components/Label';
 import { Button } from '@/components/Button';
 import { MathText } from '@/components/MathText';
+import { VoiceInputButton } from '@/components/VoiceInputButton';
 import {
   loadItemEvents,
   refreshContentReviews,
@@ -52,6 +53,23 @@ export default function ReviewItemPage() {
     </ReviewGate>
   );
 }
+
+/** Safari (iPad, iPhone, Mac) and Chrome can turn speech into text; Firefox can't. */
+const canSpeak =
+  typeof window !== 'undefined' &&
+  ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window);
+
+/** Spoken words go on the end of what is already there. */
+const addSpoken = (prev: string, spoken: string, sep = ' ') =>
+  prev.trim() ? `${prev.replace(/\s+$/, '')}${sep}${spoken}` : spoken;
+const speak =
+  (
+    path: string,
+    sep: string,
+    set: (fn: (v: Record<string, string>) => Record<string, string>) => void,
+  ) =>
+  (t: string) =>
+    set((v) => ({ ...v, [path]: addSpoken(v[path] ?? '', t, sep) }));
 
 const toText = (v: unknown, f: EditableField) =>
   f.type === 'lines' ? ((v as string[] | undefined) ?? []).join('\n') : ((v as string) ?? '');
@@ -441,31 +459,37 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
                   <p className="text-[15px] text-muted">
                     Maths goes between dollar signs, for example $y = 2x + 5$. The preview under
                     each box shows how it will look.
+                    {canSpeak && ' Each box has a microphone if you would rather speak than type.'}
                   </p>
                   {fields.map((f, i) => (
                     <div key={f.path}>
                       <label htmlFor={`field-${i}`} className="mb-1.5 block font-bold">
                         {f.label}
                       </label>
-                      {f.type === 'text' ? (
-                        <input
-                          id={`field-${i}`}
-                          value={values[f.path] ?? ''}
-                          onChange={(e) => setValues({ ...values, [f.path]: e.target.value })}
-                          className="h-12 w-full rounded border-2 border-ink bg-field px-3 text-[17px] text-ink"
+                      <div className="flex items-start gap-2">
+                        {f.type === 'text' ? (
+                          <input
+                            id={`field-${i}`}
+                            value={values[f.path] ?? ''}
+                            onChange={(e) => setValues({ ...values, [f.path]: e.target.value })}
+                            className="h-12 w-full rounded border-2 border-ink bg-field px-3 text-[17px] text-ink"
+                          />
+                        ) : (
+                          <textarea
+                            id={`field-${i}`}
+                            value={values[f.path] ?? ''}
+                            rows={Math.min(
+                              14,
+                              Math.max(3, (values[f.path] ?? '').split('\n').length + 1),
+                            )}
+                            onChange={(e) => setValues({ ...values, [f.path]: e.target.value })}
+                            className="w-full rounded border-2 border-ink bg-field px-3 py-2 text-[17px] text-ink"
+                          />
+                        )}
+                        <VoiceInputButton
+                          onText={speak(f.path, f.type === 'lines' ? '\n' : ' ', setValues)}
                         />
-                      ) : (
-                        <textarea
-                          id={`field-${i}`}
-                          value={values[f.path] ?? ''}
-                          rows={Math.min(
-                            14,
-                            Math.max(3, (values[f.path] ?? '').split('\n').length + 1),
-                          )}
-                          onChange={(e) => setValues({ ...values, [f.path]: e.target.value })}
-                          className="w-full rounded border-2 border-ink bg-field px-3 py-2 text-[17px] text-ink"
-                        />
-                      )}
+                      </div>
                       {f.type !== 'text' && (values[f.path] ?? '').includes('$') && (
                         <div className="mt-1 border-l-2 border-plum-500 pl-3 text-[15px]">
                           <MathText>
@@ -482,13 +506,16 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
                       What did you change, and why?{' '}
                       <span className="font-normal text-muted">(optional)</span>
                     </label>
-                    <textarea
-                      id="edit-note"
-                      rows={2}
-                      value={comment}
-                      onChange={(e) => setComment(e.target.value)}
-                      className="w-full rounded border-2 border-ink bg-field px-3 py-2 text-[17px] text-ink"
-                    />
+                    <div className="flex items-start gap-2">
+                      <textarea
+                        id="edit-note"
+                        rows={2}
+                        value={comment}
+                        onChange={(e) => setComment(e.target.value)}
+                        className="w-full rounded border-2 border-ink bg-field px-3 py-2 text-[17px] text-ink"
+                      />
+                      <VoiceInputButton onText={(t) => setComment((c) => addSpoken(c, t))} />
+                    </div>
                   </div>
                   {problem.length > 0 && (
                     <ul role="alert" className="font-bold text-error">
@@ -519,13 +546,23 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
                   (needed to flag, optional to approve)
                 </span>
               </label>
-              <textarea
-                id="review-comment"
-                rows={3}
-                value={comment}
-                onChange={(e) => setComment(e.target.value)}
-                className="w-full rounded border-2 border-ink bg-field px-3 py-2 text-[17px] text-ink"
-              />
+              <div className="flex items-start gap-2">
+                <textarea
+                  id="review-comment"
+                  rows={3}
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                  aria-describedby={canSpeak ? 'voice-note' : undefined}
+                  className="w-full rounded border-2 border-ink bg-field px-3 py-2 text-[17px] text-ink"
+                />
+                <VoiceInputButton onText={(t) => setComment((c) => addSpoken(c, t))} />
+              </div>
+              {canSpeak && (
+                <p id="voice-note" className="mt-1.5 text-[15px] text-muted">
+                  Tap the microphone to speak your comment instead of typing it. Tap it again to
+                  stop, then check the words before you save.
+                </p>
+              )}
               {problem.length > 0 && (
                 <p role="alert" className="mt-2 font-bold text-error">
                   {problem[0]}

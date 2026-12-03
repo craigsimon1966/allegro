@@ -1,0 +1,1 @@
+- Reviewers can speak instead of typing on the review screen. The comment box, the "what did you change" note and every edit box have a microphone button (the same one as Quick Help), which adds the spoken words to the end of the text. It works in Safari on iPad, iPhone and Mac and in Chrome; in browsers without speech-to-text the button and its hint are hidden.
