@@ -142,7 +142,9 @@ export function buildDigest(input: DigestInput): Digest {
     const general = e.item_kind === 'general';
     return {
       title: general ? 'General comment' : shortTitle(item?.title ?? e.item_id),
-      kind: general ? 'Not about one item' : (KIND_LABELS[e.item_kind]?.one ?? e.item_kind),
+      kind: general
+        ? 'Not about one item'
+        : (KIND_LABELS[e.item_kind as ReviewKind]?.one ?? e.item_kind),
       link: general
         ? `${base}/review/general`
         : `${base}/review/${encodeURIComponent(e.item_kind)}/${encodeURIComponent(e.item_id)}`,

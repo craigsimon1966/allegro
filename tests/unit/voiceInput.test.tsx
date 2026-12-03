@@ -14,7 +14,10 @@ class FakeRecognition {
   constructor() {
     FakeRecognition.last = this;
   }
-  start() {}
+  static count = 0;
+  start() {
+    FakeRecognition.count++;
+  }
   stop() {
     this.stopped = true;
     this.onend?.();
@@ -35,6 +38,11 @@ describe('VoiceInputButton', () => {
     fireEvent.click(button);
     expect(button).toHaveAttribute('data-recording', 'true');
     expect(button.className).toContain('mic-recording');
+    // The browser ends the session on its own: it starts again while the mic is on.
+    const first = FakeRecognition.last!;
+    act(() => first.onend?.());
+    expect(FakeRecognition.last).not.toBe(first);
+    expect(button).toHaveAttribute('data-recording', 'true');
     act(() => vi.advanceTimersByTime(SILENCE_STOP_MS + 10));
     expect(FakeRecognition.last?.stopped).toBe(true);
     expect(button).not.toHaveAttribute('data-recording');
