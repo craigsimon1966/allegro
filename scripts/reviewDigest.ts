@@ -13,7 +13,8 @@ import {
 /** One row of content_review_events (migrations 0005 and 0006). */
 export interface ReviewEvent {
   id: number;
-  item_kind: ReviewKind;
+  /** 'general' is a comment on the review as a whole (migration 0008), not on one item. */
+  item_kind: ReviewKind | 'general';
   item_id: string;
   action: 'approved' | 'approved_minor' | 'flagged' | 'edited' | 'commented' | 'reopened';
   comment: string | null;
@@ -71,7 +72,7 @@ interface Section {
   lines: Line[];
 }
 
-const COMMENT_MAX = 1500;
+const COMMENT_MAX = 4000;
 
 const sydneyDate = (d: Date) =>
   new Intl.DateTimeFormat('en-AU', {
@@ -105,7 +106,9 @@ export function escapeHtml(s: string): string {
 function clip(s: string | null): string | null {
   const t = s?.trim();
   if (!t) return null;
-  return t.length > COMMENT_MAX ? `${t.slice(0, COMMENT_MAX - 1).trimEnd()}…` : t;
+  return t.length > COMMENT_MAX
+    ? `${t.slice(0, COMMENT_MAX - 1).trimEnd()}… (the full comment is in the app)`
+    : t;
 }
 
 /** Titles can be long questions in Markdown; keep the first line, without maths markup. */
@@ -137,20 +140,31 @@ export function buildDigest(input: DigestInput): Digest {
   const base = appUrl.replace(/\/+$/, '');
 
   const line = (e: ReviewEvent): Line => {
+    if (e.item_kind === 'general')
+      return {
+        title: 'General comment',
+        kind: 'Not about one item',
+        link: `${base}/review/general`,
+        who: e.actor_name,
+        when: sydneyTime(new Date(e.created_at)),
+        comment: clip(e.comment),
+      };
     const item = byKey.get(`${e.item_kind}:${e.item_id}`);
     return {
       title: shortTitle(item?.title ?? e.item_id),
-      kind: KIND_LABELS[e.item_kind]?.one ?? e.item_kind,
+      kind: KIND_LABELS[e.item_kind].one,
       link: `${base}/review/${encodeURIComponent(e.item_kind)}/${encodeURIComponent(e.item_id)}`,
       who: e.actor_name,
       when: sydneyTime(new Date(e.created_at)),
       comment: clip(e.comment),
     };
   };
+  const general = (e: ReviewEvent) => e.item_kind === 'general';
   const of = (...actions: ReviewEvent['action'][]) =>
-    events.filter((e) => actions.includes(e.action)).map(line);
+    events.filter((e) => !general(e) && actions.includes(e.action)).map(line);
 
   const sections: Section[] = [
+    { heading: 'General comments', lines: events.filter(general).map(line) },
     { heading: 'Not approved or flagged, major changes', lines: of('flagged') },
     { heading: 'Approved, minor changes', lines: of('approved_minor') },
     { heading: 'Approved, no changes', lines: of('approved') },
@@ -177,7 +191,9 @@ export function buildDigest(input: DigestInput): Digest {
   const flagged = count('Not approved or flagged, major changes');
   const approved = count('Approved, minor changes') + count('Approved, no changes');
   const commented =
-    count('Comments') + events.filter((e) => e.action !== 'commented' && e.comment?.trim()).length;
+    count('General comments') +
+    count('Comments') +
+    events.filter((e) => e.action !== 'commented' && e.comment?.trim()).length;
   const empty = events.length === 0 && feedback.length === 0;
 
   const headline = [

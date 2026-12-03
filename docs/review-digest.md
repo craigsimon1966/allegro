@@ -1,6 +1,6 @@
 # Daily review summary email
 
-Each evening a GitHub Actions job (`.github/workflows/review-digest.yml`) emails the admin a summary of the last 24 hours in the content review: items not approved (major changes), approved with minor changes, approved with no changes, comments, edits and items sent back to draft, each with the reviewer, their comment and a link to the item. It also counts the app feedback from teachers (thumbs, surveys, error reports) and lists their written comments. Days with nothing new send no email.
+Each evening a GitHub Actions job (`.github/workflows/review-digest.yml`) emails the admin a summary of the last 24 hours in the content review: items not approved (major changes), approved with minor changes, approved with no changes, general comments (not about one item), comments on items, edits and items sent back to draft, each with the reviewer, their comment and a link to the item. It also counts the app feedback from teachers (thumbs, surveys, error reports) and lists their written comments. Days with nothing new send no email.
 
 When: 07:00 UTC, which is 6 pm in Sydney during daylight saving and 5 pm from April to October.
 
