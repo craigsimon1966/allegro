@@ -20,6 +20,14 @@ import {
 // DIGEST_TO lists addresses, comma separated. Nothing from it ever reaches the browser.
 
 const dryRun = process.argv.includes('--dry-run');
+
+// Until the GitHub secrets are added, the scheduled run warns instead of failing every day.
+if (!process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() && process.env.GITHUB_ACTIONS) {
+  console.log(
+    '::warning::Daily review summary is not set up yet. Add the GitHub secrets in docs/review-digest.md.',
+  );
+  process.exit(0);
+}
 const force = process.argv.includes('--force');
 
 const env = (name: string, fallback?: string) => {
