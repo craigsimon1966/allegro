@@ -30,7 +30,8 @@
     "content:approve": "tsx scripts/content-approve.ts",
     "content:import-review": "tsx scripts/content-import-review.ts",
     "notes:assemble": "tsx scripts/assemble-notes.ts",
-    "curriculum:import": "NODE_USE_ENV_PROXY=1 tsx scripts/curriculum-import.ts"
+    "curriculum:import": "NODE_USE_ENV_PROXY=1 tsx scripts/curriculum-import.ts",
+    "review:digest": "tsx scripts/review-digest.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.13.0",

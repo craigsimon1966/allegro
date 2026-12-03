@@ -1,0 +1,1 @@
+- Daily review summary email: each evening (6 pm Sydney in daylight saving) the admin gets the day's review outcomes, comments and edits, with links to each item, plus a count of app feedback. No email on quiet days. Needs two GitHub secrets, see docs/review-digest.md.

@@ -1,0 +1,35 @@
+name: Daily review summary
+
+# Emails the admin a summary of the last 24 hours of content review activity and app feedback
+# (Craig, 4 Dec 2026). Days with nothing new send nothing. See docs/review-digest.md.
+on:
+  schedule:
+    # 07:00 UTC is 6 pm in Sydney during daylight saving (October to April) and 5 pm otherwise.
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Send even if nothing happened (to test the setup)
+        type: boolean
+        default: false
+
+concurrency:
+  group: review-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run review:digest -- ${{ inputs.force && '--force' || '' }}
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          DIGEST_TO: ${{ vars.DIGEST_TO }}
