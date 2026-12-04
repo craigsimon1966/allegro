@@ -14,10 +14,10 @@ export const BASE_DIAGNOSTICS: readonly DiagnosticItem[] = [...DIAGNOSTICS];
 
 export const itemsForTag = (tag: string) => DIAGNOSTICS.filter((d) => d.topicTag === tag);
 
-/** Numeric answers allow "1.50", "$1.50" and "1.5"; MCQ answers must match the option. */
+/** Numeric answers allow "1.50", "$1.50", "1.5" and "25%"; MCQ answers must match the option. */
 export function isCorrect(item: CheckItem, given: string): boolean {
   if (item.type === 'numeric') {
-    const n = Number(given.replace(/[$,\s]/g, ''));
+    const n = Number(given.replace(/[$,%\s]/g, ''));
     return Number.isFinite(n) && Math.abs(n - Number(item.answer)) < 1e-9;
   }
   return given.trim() === item.answer.trim();

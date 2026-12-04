@@ -38,8 +38,12 @@ export const needsSupport = (o: CheckOutcome) => o === 'needs_support' || o === 
 
 export const normaliseAnswer = (s: string) => s.replace(/[$\s]/g, '').toLowerCase();
 
+/** Numeric answers ignore a trailing % sign (and a typed one), so "25%" and "25" both count. */
+const forCompare = (q: CheckQuestion, s: string) =>
+  q.type === 'numeric' ? normaliseAnswer(s).replace(/%$/, '') : normaliseAnswer(s);
+
 export const isCorrect = (q: CheckQuestion, value: string) =>
-  normaliseAnswer(value) === normaliseAnswer(q.answer);
+  forCompare(q, value) === forCompare(q, q.answer);
 
 /** Feedback for a wrong answer: the targeted entry if there is one, otherwise the general one. */
 export function wrongFeedback(
@@ -47,7 +51,7 @@ export function wrongFeedback(
   value: string,
 ): { text: string; misconceptionId: string | null } {
   const hit = (q.wrongAnswers ?? []).find(
-    (w) => normaliseAnswer(w.answer) === normaliseAnswer(value),
+    (w) => forCompare(q, w.answer) === forCompare(q, value),
   );
   return hit
     ? { text: hit.feedback, misconceptionId: hit.misconceptionId ?? null }

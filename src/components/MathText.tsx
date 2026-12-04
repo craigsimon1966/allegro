@@ -4,7 +4,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import type { Components } from 'react-markdown';
 import { MathVisual } from './MathVisual';
-import { KATEX_MACROS, protectDollars } from '@shared/dollars';
+import { KATEX_MACROS, katexTrust, protectDollars } from '@shared/dollars';
 
 /**
  * Renders Markdown (with tables) and KaTeX maths ($...$ inline, $$...$$ display).
@@ -38,7 +38,13 @@ export function MathText({
       rehypePlugins={[
         [
           rehypeKatex,
-          { output: 'htmlAndMathml', throwOnError: false, macros: { ...KATEX_MACROS } },
+          {
+            output: 'htmlAndMathml',
+            throwOnError: false,
+            macros: { ...KATEX_MACROS },
+            trust: katexTrust,
+            strict: (code: string) => (code === 'htmlExtension' ? 'ignore' : 'warn'),
+          },
         ],
       ]}
       components={

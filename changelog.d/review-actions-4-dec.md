@@ -1,0 +1,9 @@
+- Denise's review comments of 3 and 4 Dec are now in the content. All changed items still need approving again.
+  - **Simplifying expressions:** constants count as like terms, like terms are highlighted with their sign, the fruit salad picture is gone, the expanding misconception is removed, and a new question about the constant term. Try tomorrow now says "substituting".
+  - **Percentages:** the three kinds of percentage question are set out, with the ratio table in the core idea. The scaling step is clearer, the bar model is explained (6 is the HCF), and there is a new misconception (dividing the wrong way). Quick check feedback now uses the ratio table.
+  - **Expanding binomials:** area model diagrams, starting from positive numbers, with no shading and cells filled in step by step. A perfect square example and a diagram in the question.
+  - **Comparing fractions:** bars are drawn to the same length, fractions show with a horizontal bar, and the misconception and question now match the "how far from one" idea.
+  - **Sine and cosine rules:** the core idea is about what each rule links (two sides and two angles, or three sides and one angle), with triangle diagrams in the worked example and questions.
+  - **Starting as a casual teacher:** a scene-setting opening and more on resources and the people to find.
+- Quick check answers such as "25%" are accepted where the answer is 25.
+- New maths drawings: triangles drawn to scale, fraction labels drawn with a horizontal bar, area model cells with their products.

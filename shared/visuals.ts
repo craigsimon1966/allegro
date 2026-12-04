@@ -77,7 +77,24 @@ const AreaModel = z.object({
     .min(1)
     .max(4),
   showProducts: z.boolean().default(true),
+  /** Text for each cell, row by row, e.g. [["x²", "2x"], ["5x", "10"]]. Algebra needs this. */
+  cells: z.array(z.array(label).max(4)).max(4).optional(),
 });
+
+/**
+ * A triangle drawn to scale from its three angles (degrees, summing to 180), so it is always
+ * a true shape. Labels are optional: vertices A, B, C; the side opposite each vertex; and the
+ * angle at each vertex. Use "" to leave one out.
+ */
+const Triangle = z
+  .object({
+    type: z.literal('triangle'),
+    angles: z.tuple([num.positive(), num.positive(), num.positive()]),
+    vertices: z.tuple([label, label, label]).optional(),
+    sides: z.tuple([label, label, label]).optional(),
+    angleLabels: z.tuple([label, label, label]).optional(),
+  })
+  .refine((v) => Math.abs(v.angles[0] + v.angles[1] + v.angles[2] - 180) < 0.01, 'Angles must add to 180');
 
 const TenFrame = z.object({
   type: z.literal('ten_frame'),
@@ -123,6 +140,7 @@ export const VisualSpecSchema = z.union([
   TenFrame,
   Balance,
   Graph,
+  Triangle,
 ]);
 export type VisualSpec = z.infer<typeof VisualSpecSchema>;
 
@@ -168,17 +186,38 @@ const esc = (s: string) =>
 const fmt = (v: number | string) =>
   typeof v === 'number' ? String(Math.round(v * 1000) / 1000).replace('-', '−') : v;
 
-const text = (
-  p: Palette,
-  x: number,
-  y: number,
-  s: number | string,
-  o: { size?: number; anchor?: 'start' | 'middle' | 'end'; fill?: string; bold?: boolean } = {},
-) =>
-  `<text x="${x}" y="${y}" font-family="${p.font}" font-size="${o.size ?? 15}" text-anchor="${o.anchor ?? 'middle'}" fill="${o.fill ?? p.ink}"${o.bold ? ' font-weight="700"' : ''}>${esc(fmt(s))}</text>`;
-
 const line = (p: string, x1: number, y1: number, x2: number, y2: number, w = 1.5, extra = '') =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${p}" stroke-width="${w}"${extra}/>`;
+
+type TextOpts = {
+  size?: number;
+  anchor?: 'start' | 'middle' | 'end';
+  fill?: string;
+  bold?: boolean;
+};
+
+const plainText = (p: Palette, x: number, y: number, s: number | string, o: TextOpts = {}) =>
+  `<text x="${x}" y="${y}" font-family="${p.font}" font-size="${o.size ?? 15}" text-anchor="${o.anchor ?? 'middle'}" fill="${o.fill ?? p.ink}"${o.bold ? ' font-weight="700"' : ''}>${esc(fmt(s))}</text>`;
+
+/** "3/4" on its own is drawn as a stacked fraction with a horizontal bar, as in maths books. */
+export const FRACTION_LABEL = /^([−-]?\d+)\/(\d+)$/;
+
+const text = (p: Palette, x: number, y: number, s: number | string, o: TextOpts = {}) => {
+  const m = typeof s === 'string' ? FRACTION_LABEL.exec(s.trim()) : null;
+  if (!m) return plainText(p, x, y, s, o);
+  const size = (o.size ?? 15) - 2;
+  const w = Math.max(m[1]!.length, m[2]!.length) * size * 0.62 + 4;
+  // Centre of the fraction, whatever the anchor.
+  const cx = o.anchor === 'end' ? x - w / 2 : o.anchor === 'start' ? x + w / 2 : x;
+  const mid = y - 5;
+  const opts = { ...o, size, anchor: 'middle' as const };
+  return (
+    plainText(p, cx, mid - 3, m[1]!, opts) +
+    line(o.fill ?? p.ink, cx - w / 2, mid, cx + w / 2, mid, 1.2) +
+    plainText(p, cx, mid + size + 1, m[2]!, opts)
+  );
+};
+
 
 interface Drawn {
   width: number;
@@ -289,9 +328,11 @@ function areaModel(v: z.infer<typeof AreaModel>, p: Palette): Drawn {
     let x = left;
     v.cols.forEach((c, ci) => {
       out.push(
-        `<rect x="${x}" y="${y}" width="${cw[ci]}" height="${rh[ri]}" fill="${(ri + ci) % 2 ? p.paper : p.fill}" stroke="${p.ink}" stroke-width="1.5"/>`,
+        `<rect x="${x}" y="${y}" width="${cw[ci]}" height="${rh[ri]}" fill="${p.paper}" stroke="${p.ink}" stroke-width="1.5"/>`,
       );
-      if (v.showProducts && typeof r === 'number' && typeof c === 'number')
+      const cell = v.cells?.[ri]?.[ci];
+      if (cell) out.push(text(p, x + cw[ci]! / 2, y + rh[ri]! / 2 + 5, cell, { bold: true }));
+      else if (v.showProducts && typeof r === 'number' && typeof c === 'number')
         out.push(text(p, x + cw[ci]! / 2, y + rh[ri]! / 2 + 5, r * c, { bold: true }));
       if (ri === 0) out.push(text(p, x + cw[ci]! / 2, top - 10, c));
       x += cw[ci]!;
@@ -442,6 +483,58 @@ function graph(v: z.infer<typeof Graph>, p: Palette): Drawn {
   return { width: width + 14, height, body: out.join('') };
 }
 
+function triangle(v: z.infer<typeof Triangle>, p: Palette): Drawn {
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const [A, B, C] = v.angles;
+  // Sides by the sine rule (any scale), then A at the origin and B along the base.
+  const c = Math.sin(rad(C));
+  const b = Math.sin(rad(B));
+  const raw = [
+    { x: 0, y: 0 },
+    { x: c, y: 0 },
+    { x: b * Math.cos(rad(A)), y: b * Math.sin(rad(A)) },
+  ];
+  const minX = Math.min(...raw.map((q) => q.x));
+  const maxX = Math.max(...raw.map((q) => q.x));
+  const maxY = Math.max(...raw.map((q) => q.y));
+  const k = Math.min(340 / (maxX - minX), 200 / maxY);
+  const pad = 50;
+  const pts = raw.map((q) => ({ x: pad + (q.x - minX) * k, y: pad + (maxY - q.y) * k }));
+  const width = (maxX - minX) * k + 2 * pad;
+  const height = maxY * k + 2 * pad;
+  const cx = (pts[0]!.x + pts[1]!.x + pts[2]!.x) / 3;
+  const cy = (pts[0]!.y + pts[1]!.y + pts[2]!.y) / 3;
+  const out = [
+    `<polygon points="${pts.map((q) => `${q.x},${q.y}`).join(' ')}" fill="${p.paper}" stroke="${p.ink}" stroke-width="2"/>`,
+  ];
+  const away = (q: { x: number; y: number }, d: number) => {
+    const dx = q.x - cx;
+    const dy = q.y - cy;
+    const len = Math.hypot(dx, dy) || 1;
+    return { x: q.x + (dx / len) * d, y: q.y + (dy / len) * d };
+  };
+  pts.forEach((q, i) => {
+    const name = (v.vertices ?? ['A', 'B', 'C'])[i];
+    if (name) {
+      const at = away(q, 18);
+      out.push(text(p, at.x, at.y + 5, name, { bold: true }));
+    }
+    const ang = v.angleLabels?.[i];
+    if (ang) {
+      const at = away(q, -30);
+      out.push(text(p, at.x, at.y + 5, ang, { size: 13, fill: p.accent, bold: true }));
+    }
+    const side = v.sides?.[i];
+    if (side) {
+      const q1 = pts[(i + 1) % 3]!;
+      const q2 = pts[(i + 2) % 3]!;
+      const mid = away({ x: (q1.x + q2.x) / 2, y: (q1.y + q2.y) / 2 }, 16);
+      out.push(text(p, mid.x, mid.y + 5, side, { size: 14 }));
+    }
+  });
+  return { width, height, body: out.join('') };
+}
+
 /** A plain description of the diagram, for screen readers and text-only copies. */
 export function describeVisual(v: VisualSpec): string {
   switch (v.type) {
@@ -466,6 +559,15 @@ export function describeVisual(v: VisualSpec): string {
       return `Array of ${v.rows} rows and ${v.cols} columns${v.caption ? `: ${v.caption}` : ''}.`;
     case 'area_model':
       return `Area model: ${v.rows.map(fmt).join(' + ')} by ${v.cols.map(fmt).join(' + ')}.`;
+    case 'triangle': {
+      const names = v.vertices ?? ['A', 'B', 'C'];
+      const bits = names.map((n, i) => {
+        const a = v.angleLabels?.[i];
+        const side = v.sides?.[i];
+        return `${n || `vertex ${i + 1}`}${a ? ` (angle ${a})` : ''}${side ? `, opposite side ${side}` : ''}`;
+      });
+      return `Triangle: ${bits.join('; ')}.`;
+    }
     case 'ten_frame':
       return `Ten frame${v.filled > 10 ? 's' : ''} with ${v.filled} counters.`;
     case 'balance':
@@ -498,7 +600,9 @@ export function visualSvg(
               ? tenFrame(v, p)
               : v.type === 'balance'
                 ? balance(v, p)
-                : graph(v, p);
+                : v.type === 'triangle'
+                  ? triangle(v, p)
+                  : graph(v, p);
   const w = Math.ceil(d.width);
   const h = Math.ceil(d.height);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(describeVisual(v))}">${p.paper !== 'transparent' ? `<rect width="${w}" height="${h}" fill="${p.paper}"/>` : ''}${d.body}</svg>`;

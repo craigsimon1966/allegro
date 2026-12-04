@@ -46,6 +46,7 @@ import {
   canSpeak,
   VOICE_NOTE,
 } from './reviewCommon';
+import { TeacherView } from './TeacherView';
 
 // /review/:kind/:id: one item. Approve, edit or flag it, see who did what and when, and the
 // full edit history. Edits go on top of the file in the repo and need approving again.
@@ -236,6 +237,7 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string[]>([]);
   const [done, setDone] = useState('');
+  const [teacherView, setTeacherView] = useState(false);
 
   const loadEvents = useCallback(() => {
     if (entry) void loadItemEvents(entry.item.kind, entry.item.id).then(setEvents);
@@ -390,14 +392,28 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
           </div>
           {item.kind === 'unit' && (
             <p className="mt-2 text-[15px]">
-              <Link
+              <button
+                type="button"
                 className="font-bold text-green-700 underline"
+                onClick={() => {
+                  setTeacherView(true);
+                  requestAnimationFrame(() =>
+                    document.getElementById('teacher-view')?.scrollIntoView({ block: 'start' }),
+                  );
+                }}
+              >
+                See it as a teacher does
+              </button>{' '}
+              (on this page, above your comment, so the microphone keeps listening) or{' '}
+              <Link
+                className="text-green-700 underline"
                 to={`/learn/${item.id}`}
                 target="_blank"
                 rel="noreferrer"
               >
-                See it as a teacher does (opens in a new tab)
+                open it in a new tab
               </Link>
+              .
             </p>
           )}
 
@@ -541,6 +557,13 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
           {!editing && (
             <section className="mt-8" aria-labelledby="decide-h">
               <SectionRule id="decide-h">Your review</SectionRule>
+              {item.kind === 'unit' && (
+                <TeacherView
+                  unitId={item.id}
+                  open={teacherView}
+                  onToggle={() => setTeacherView((v) => !v)}
+                />
+              )}
               <label htmlFor="review-comment" className="mb-1.5 mt-3 block font-bold">
                 Comment{' '}
                 <span className="font-normal text-muted">(needed for minor or major changes)</span>

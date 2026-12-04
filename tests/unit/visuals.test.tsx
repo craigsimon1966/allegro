@@ -51,16 +51,60 @@ describe('maths visuals', () => {
     let count = 0;
     for (const f of readdirSync(dir)) {
       const text = readFileSync(join(dir, f), 'utf8');
-      const u = JSON.parse(text) as Record<string, unknown>;
-      for (const v of Object.values(u))
+      // Walk every string, including check question stems.
+      const walk = (v: unknown): void => {
         if (typeof v === 'string')
           for (const raw of visualBlocksIn(v)) {
             count++;
             const r = parseVisual(raw);
             if (!r.ok) bad.push(`${f}: ${r.error}`);
           }
+        else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+      };
+      walk(JSON.parse(text));
     }
     expect(bad).toEqual([]);
     expect(count).toBeGreaterThanOrEqual(7);
+  });
+
+  it('draws a triangle to scale with side and angle labels, and rejects angles not summing to 180', () => {
+    const r = parseVisual(
+      '{"type":"triangle","angles":[83.9,44.1,52],"sides":["10 m","7 m","c"],"angleLabels":["","","52°"]}',
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const { svg } = visualSvg(r.spec);
+    expect(svg).toContain('10 m');
+    expect(svg).toContain('52°');
+    expect(svg).toContain('<polygon');
+    expect(describeVisual(r.spec)).toMatch(/triangle/i);
+    expect(parseVisual('{"type":"triangle","angles":[90,60,60]}').ok).toBe(false);
+  });
+
+  it('draws fraction labels stacked, with a horizontal bar', () => {
+    const r = parseVisual(
+      '{"type":"bar_model","bars":[{"label":"3/4","parts":[{"size":3,"label":"1/4","shaded":true},{"size":3,"label":"1/4"}]}]}',
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const { svg } = visualSvg(r.spec);
+    expect(svg).not.toContain('>1/4<');
+    expect(svg).not.toContain('>3/4<');
+    expect(svg).toMatch(/<line[^>]*>/);
+  });
+
+  it('area model shows reviewer-set cell labels, unshaded', () => {
+    const r = parseVisual(
+      '{"type":"area_model","rows":["x","5"],"cols":["x","2"],"cells":[["x²","2x"],["5x","10"]]}',
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const { svg } = visualSvg(r.spec);
+    for (const c of ['x²', '2x', '5x', '10']) expect(svg).toContain(`>${c}<`);
+  });
+
+  it('\\hl highlights terms in maths', () => {
+    const { container } = render(<MathText>{'$\\hl{4x} + 3y \\hl{- x}$'}</MathText>);
+    expect(container.querySelectorAll('.maths-hl').length).toBe(2);
   });
 });

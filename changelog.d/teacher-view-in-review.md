@@ -1,0 +1,2 @@
+- The review screen can show a unit as a teacher sees it on the same page, just above the comment box. The microphone keeps listening while you look at it, because you no longer leave the review screen. The new-tab link is still there, but dictation stops when you switch tabs.
+- The microphone now waits 2 minutes of quiet (was 30 seconds) before it switches itself off, so a reviewer can read the teacher view without it stopping.

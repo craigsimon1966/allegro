@@ -5,7 +5,16 @@
 // dollar sign, and leaves `\$` in words alone (Markdown already reads that as a plain `$`).
 
 /** The macro `\dollar` stands for: KaTeX's own dollar sign. */
-export const KATEX_MACROS = { '\\dollar': '\\$' };
+export const KATEX_MACROS = {
+  '\\dollar': '\\$',
+  // Highlights like terms or the step being worked on (Denise, 4 Dec 2026): \hl{4x} and \hl{-x}.
+  // Drawn in the plum accent and bold through the maths-hl class in index.css.
+  '\\hl': '\\htmlClass{maths-hl}{#1}',
+};
+
+/** KaTeX may only use \htmlClass (for \hl), nothing else that reaches outside the maths. */
+export const katexTrust = (ctx: { command: string; class?: string }) =>
+  ctx.command === '\\htmlClass' && ctx.class === 'maths-hl';
 
 /** Rewrites `\$` inside `$...$` and `$$...$$` as `\dollar{}`. Code is left alone. Idempotent. */
 export function protectDollars(md: string): string {
