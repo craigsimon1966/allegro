@@ -28,7 +28,7 @@ export const addSpoken = (prev: string, spoken: string, sep = ' ') =>
   prev.trim() ? `${prev.replace(/\s+$/, '')}${sep}${spoken}` : spoken;
 
 export const VOICE_NOTE =
-  'Tap the microphone to speak your comment instead of typing it. It flashes red while it is listening. Tap it again to stop (it also stops after 30 seconds of quiet), then check the words before you save.';
+  'Tap the microphone to speak your comment instead of typing it. It flashes red while it is listening. Tap it again to stop (it also stops after 2 minutes of quiet), then check the words before you save.';
 
 type Access = 'loading' | 'signed_out' | 'denied' | ReviewRole;
 

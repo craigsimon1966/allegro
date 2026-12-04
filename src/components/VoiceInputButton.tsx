@@ -30,7 +30,7 @@ function getRecognition(): Ctor | null {
 }
 
 /** Stops listening after this long with no words heard, so a forgotten microphone turns off. */
-export const SILENCE_STOP_MS = 30_000;
+export const SILENCE_STOP_MS = 120_000;
 
 /** Errors that mean the microphone can't be used at all, so restarting would only loop. */
 const FATAL = new Set(['not-allowed', 'service-not-allowed', 'audio-capture']);
