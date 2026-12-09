@@ -67,7 +67,14 @@
       "type": "numeric",
       "answer": "-2",
       "feedbackCorrect": "Right. When $x = 0$, $y = 3 \\times 0 - 2 = -2$.",
-      "feedbackIncorrect": "The line crosses the $y$-axis when $x = 0$. Then $y = 3 \\times 0 - 2 = -2$."
+      "feedbackIncorrect": "The line crosses the $y$-axis when $x = 0$. Then $y = 3 \\times 0 - 2 = -2$.",
+      "wrongAnswers": [
+        {
+          "answer": "3",
+          "misconceptionId": "mis-gradient-intercept-swap",
+          "feedback": "3 is the gradient, the number multiplying $x$. The line crosses the $y$-axis when $x = 0$: $y = 3 \\times 0 - 2 = -2$."
+        }
+      ]
     }
   ],
   "tryTomorrow": "Before students plot anything, have them check that both axes go up in equal steps.",

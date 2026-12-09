@@ -142,12 +142,13 @@ export function checkUnit(u: MicroUnit): RuleIssue[] {
   }
 
   // R10: every misconception the unit lists explains a wrong answer in one of its questions.
+  // PCK units ask the teacher about the error itself, so their questions have no student answers.
   const explained = new Set(
     u.checkItems
       .flatMap((q) => [q, ...(q.parallels ?? [])])
       .flatMap((q) => (q.wrongAnswers ?? []).map((w) => w.misconceptionId)),
   );
-  for (const id of u.misconceptionIds)
+  for (const id of u.domain === 'PCK' ? [] : u.misconceptionIds)
     if (!explained.has(id))
       add('R10', 'misconceptionIds', `${id} is not linked to any wrong answer`);
 

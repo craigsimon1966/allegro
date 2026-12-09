@@ -628,7 +628,8 @@ function triangle(v: z.infer<typeof Triangle>, p: Palette): Drawn {
 }
 
 function ratioTable(v: z.infer<typeof RatioTable>, p: Palette): Drawn {
-  const labelW = 70;
+  // Wide enough for the longer row label at about 9px a character.
+  const labelW = Math.max(50, ...v.rows.map((r) => r.label.length * 9 + 18));
   const cellW = 72;
   const cellH = 38;
   const cols = v.rows[0]!.values.length;

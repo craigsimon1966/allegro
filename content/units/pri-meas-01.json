@@ -55,7 +55,7 @@
   "checkItems": [
     {
       "id": "pri-meas-01-q1",
-      "stemMd": "A rectangle is 5 cm long and 3 cm wide. What is its area in cm²?",
+      "stemMd": "A rectangle is 5 cm long and 3 cm wide. What is its area in cm²?\n\n```visual\n{\"type\": \"array\", \"rows\": 3, \"cols\": 5, \"caption\": \"Each square is 1 cm by 1 cm\"}\n```",
       "type": "numeric",
       "answer": "15",
       "feedbackCorrect": "Yes. 3 rows of 5 squares is $15$ cm².",
@@ -70,6 +70,6 @@
     }
   ],
   "tryTomorrow": "Give groups 24 square tiles and ask them to make as many different rectangles as they can, recording the perimeter of each. Ask what they notice.",
-  "reflectPrompt": "How do your students currently tell area and perimeter apart? Is it a rule, or do they picture something?",
+  "reflectPrompt": "A student says a 5 cm by 3 cm rectangle has an area of 16. What have they counted, and what picture would you draw to show them the difference?",
   "reviewedBy": null
 }

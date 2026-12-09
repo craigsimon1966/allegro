@@ -43,15 +43,15 @@
   },
   "aitslStandards": [],
   "hook": "Most trigonometry errors aren't calculation errors. Students pick the wrong ratio because they labelled the sides wrongly.",
-  "coreIdeaMd": "In a right-angled triangle, label the sides **from the angle you are using**:\n\n- **Hypotenuse:** the longest side, opposite the right angle. It never changes.\n- **Opposite:** the side across from the angle.\n- **Adjacent:** the side next to the angle that is not the hypotenuse.\n\nThen choose the ratio that links the side you know and the side you want: $\\sin = \\frac{O}{H}$, $\\cos = \\frac{A}{H}$, $\\tan = \\frac{O}{A}$.\n\nThe opposite and adjacent sides swap if you use the other acute angle, so always mark the angle first.",
-  "workedExampleMd": "**A ramp makes an angle of 35° with the ground. The ramp is 12 m long. How high does it rise?**\n\n1. Mark the 35° angle. The ramp (12 m) is the hypotenuse; the rise is opposite the angle.\n2. Opposite and hypotenuse means sine: $\\sin 35° = \\frac{h}{12}$.\n3. $h = 12 \\times \\sin 35° \\approx 12 \\times 0.574 \\approx 6.9$ m.\n\n**Check:** the rise must be shorter than the ramp, and 6.9 is less than 12. ✓",
+  "coreIdeaMd": "In a right-angled triangle, label the sides **from the angle you are using**:\n\n- **Hypotenuse:** the longest side, opposite the right angle. It never changes.\n- **Opposite:** the side across from the angle.\n- **Adjacent:** the side next to the angle that is not the hypotenuse.\n\n```visual\n{\"type\": \"triangle\", \"angles\": [90, 35, 55], \"vertices\": [\"\", \"\", \"\"], \"sides\": [\"H\", \"O\", \"A\"], \"angleLabels\": [\"\", \"θ\", \"\"]}\n```\n\nThen choose the ratio that links the side you know and the side you want: $\\sin = \\frac{O}{H}$, $\\cos = \\frac{A}{H}$, $\\tan = \\frac{O}{A}$.\n\nThe opposite and adjacent sides swap if you use the other acute angle, so always mark the angle first.",
+  "workedExampleMd": "**A ramp makes an angle of 35° with the ground. The ramp is 12 m long. How high does it rise?**\n\n```visual\n{\"type\": \"triangle\", \"angles\": [90, 35, 55], \"vertices\": [\"\", \"\", \"\"], \"sides\": [\"12 m\", \"h\", \"\"], \"angleLabels\": [\"\", \"35°\", \"\"]}\n```\n\n1. Mark the 35° angle. The ramp (12 m) is the hypotenuse; the rise is opposite the angle.\n2. Opposite and hypotenuse means sine: $\\sin 35° = \\frac{h}{12}$.\n3. $h = 12 \\times \\sin 35° \\approx 12 \\times 0.574 \\approx 6.9$ m.\n\n**Check:** the rise must be shorter than the ramp, and 6.9 is less than 12. ✓",
   "misconceptionIds": [
     "mis-trig-side-labels"
   ],
   "checkItems": [
     {
       "id": "sec-trig-01-q1",
-      "stemMd": "In a right-angled triangle, an angle is 50°. The side next to it (not the hypotenuse) is 8 m. You want the side opposite the 50° angle. Which ratio do you use?",
+      "stemMd": "In a right-angled triangle, an angle is 50°. The side next to it (not the hypotenuse) is 8 m. You want the side opposite the 50° angle. Which ratio do you use?\n\n```visual\n{\"type\": \"triangle\", \"angles\": [90, 50, 40], \"vertices\": [\"\", \"\", \"\"], \"sides\": [\"\", \"?\", \"8 m\"], \"angleLabels\": [\"\", \"50°\", \"\"], \"rotate\": 150}\n```",
       "type": "mcq",
       "options": [
         "tan",

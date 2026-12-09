@@ -40,8 +40,8 @@
   },
   "aitslStandards": [],
   "hook": "Recipes, map scales, unit prices and speed are all the same idea: two quantities that change together at a fixed rate.",
-  "coreIdeaMd": "Two quantities are in **proportion** when one is always the same multiple of the other.\n\nThe most useful tool is the **unit rate**: how much of one quantity for **one** of the other. Once you have the unit rate, every other question is a multiplication.\n\nA **ratio table** helps students see this: multiply or divide **both rows** by the same number.",
-  "workedExampleMd": "**3 kg of apples cost \\$7.50. How much do 5 kg cost?**\n\n| kg | 3 | 1 | 5 |\n|---|---|---|---|\n| \\$ | 7.50 | 2.50 | 12.50 |\n\n1. Divide both by 3 to get the unit rate: \\$2.50 per kg.\n2. Multiply both by 5: \\$12.50.\n\n**In class:** ask \"what is the price of one kilogram?\" before anything else.",
+  "coreIdeaMd": "Two quantities are in **proportion** when one is always the same multiple of the other.\n\nThe most useful tool is the **unit rate**: how much of one quantity for **one** of the other. Once you have the unit rate, every other question is a multiplication.\n\nA **ratio table** helps students see this. It has one row for each quantity, and each column is a matching pair. Multiply or divide **both rows** by the same number, and write the move above and below:\n\n```visual\n{\"type\": \"ratio_table\", \"rows\": [{\"label\": \"Notebooks\", \"values\": [\"2\", \"1\", \"6\"]}, {\"label\": \"Cost ($)\", \"values\": [\"5\", \"2.50\", \"15\"]}], \"arrows\": [{\"from\": 0, \"to\": 1, \"label\": \"÷2\"}, {\"from\": 1, \"to\": 2, \"label\": \"×6\"}]}\n```",
+  "workedExampleMd": "**3 kg of apples cost \\$7.50. How much do 5 kg cost?**\n\n```visual\n{\"type\": \"ratio_table\", \"rows\": [{\"label\": \"kg\", \"values\": [\"3\", \"1\", \"5\"]}, {\"label\": \"Cost ($)\", \"values\": [\"7.50\", \"2.50\", \"12.50\"]}], \"arrows\": [{\"from\": 0, \"to\": 1, \"label\": \"÷3\"}, {\"from\": 1, \"to\": 2, \"label\": \"×5\"}]}\n```\n\n1. Divide both by 3 to get the unit rate: \\$2.50 per kg.\n2. Multiply both by 5: \\$12.50.\n\n**In class:** ask \"what is the price of one kilogram?\" before anything else.",
   "misconceptionIds": [
     "mis-additive-proportion",
     "mis-unit-rate-order"
@@ -52,11 +52,18 @@
       "stemMd": "4 pens cost \\$6. How much do 10 pens cost (in dollars)?",
       "type": "numeric",
       "answer": "15",
-      "feedbackCorrect": "Right. The unit rate is \\$1.50 per pen, and $10 \\times 1.50 = 15$.",
-      "feedbackIncorrect": "Find one pen first: $6 \\div 4 = 1.50$. Then $10 \\times 1.50 = 15$."
+      "feedbackCorrect": "Right. Divide both rows by 4 to get one pen: \\$1.50. Then multiply both rows by 10: \\$15.",
+      "feedbackIncorrect": "Set up a ratio table with pens 4, 1, 10. Divide both rows by 4: one pen costs \\$1.50. Then multiply both rows by 10: $10 \\times 1.50 = 15$, so \\$15.",
+      "wrongAnswers": [
+        {
+          "answer": "12",
+          "misconceptionId": "mis-additive-proportion",
+          "feedback": "It looks like 6 more pens became \\$6 more. Proportion scales by multiplying, not adding. Divide both rows by 4 to get one pen (\\$1.50), then multiply both rows by 10: \\$15."
+        }
+      ]
     }
   ],
   "tryTomorrow": "Start a lesson with a supermarket unit price label and ask which pack is better value. Let students argue it out.",
-  "reflectPrompt": "Where in your own subject do you already use proportional reasoning without calling it that?",
+  "reflectPrompt": "Do your students find the unit rate first, or jump straight to a multiplier? Which do you want them to try first, and why?",
   "reviewedBy": null
 }

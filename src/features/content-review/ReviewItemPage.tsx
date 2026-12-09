@@ -161,7 +161,7 @@ function ExtraUnitDetail({ unit }: { unit: MicroUnit }) {
                 className="font-bold text-green-700 underline"
                 to={`/review/misconception/${m!.id}`}
               >
-                {m!.studentSays}
+                <MathText inline>{m!.studentSays}</MathText>
               </Link>
             </span>
           ))}
