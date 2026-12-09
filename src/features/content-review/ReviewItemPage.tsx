@@ -5,6 +5,12 @@ import { MarginLayout } from '@/components/MarginLayout';
 import { Label, SectionRule } from '@/components/Label';
 import { Button } from '@/components/Button';
 import { MathText } from '@/components/MathText';
+import {
+  checkMisconception,
+  checkUnit,
+  REVIEW_CHECKLIST,
+  type RuleIssue,
+} from '@shared/contentRules';
 import { VoiceInputButton } from '@/components/VoiceInputButton';
 import {
   loadCommentDraft,
@@ -32,7 +38,7 @@ import {
 import { curriculumRows, yearsLabel, type CurriculumRefs } from '@shared/curriculum';
 import { BASE_MISCONCEPTIONS } from '@shared/catalogue';
 import { STATES } from '@shared/states';
-import type { CheckItem, MicroUnit } from '@shared/types';
+import type { CheckItem, MicroUnit, Misconception } from '@shared/types';
 import {
   DEFAULT_FILTER,
   formatWhen,
@@ -220,6 +226,40 @@ function History({ events, item }: { events: ReviewEvent[]; item: ReviewItem }) 
         );
       })}
     </ol>
+  );
+}
+
+/** The content rules beside the review: what the automatic checks found, then the by-eye questions. */
+function RulesChecklist({ issues }: { issues: RuleIssue[] }) {
+  return (
+    <details className="mt-3 border-t border-rule pt-2">
+      <summary className="cursor-pointer font-bold">
+        Content rules checklist
+        {issues.length > 0 && (
+          <span className="font-normal text-muted">
+            {' '}
+            ({issues.length} automatic {issues.length === 1 ? 'issue' : 'issues'})
+          </span>
+        )}
+      </summary>
+      {issues.length > 0 && (
+        <ul className="mt-2 list-disc pl-5 text-[15px]">
+          {issues.map((i, n) => (
+            <li key={n}>
+              <span className="font-bold">{i.rule}</span> {i.where.split(' ').slice(1).join(' ')}:{' '}
+              {i.message}
+            </li>
+          ))}
+        </ul>
+      )}
+      <ul className="mt-2 list-none pl-0 text-[15px]">
+        {REVIEW_CHECKLIST.map((c) => (
+          <li key={c.rule} className="border-b border-rule py-1">
+            <span className="font-bold">{c.rule}</span> {c.ask}
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
@@ -562,6 +602,15 @@ function ItemScreen({ kind, id }: { kind: string; id: string }) {
                   unitId={item.id}
                   open={teacherView}
                   onToggle={() => setTeacherView((v) => !v)}
+                />
+              )}
+              {(item.kind === 'unit' || item.kind === 'misconception') && (
+                <RulesChecklist
+                  issues={
+                    item.kind === 'unit'
+                      ? checkUnit(current as unknown as MicroUnit)
+                      : checkMisconception(current as unknown as Misconception)
+                  }
                 />
               )}
               <label htmlFor="review-comment" className="mb-1.5 mt-3 block font-bold">

@@ -178,3 +178,43 @@ export function checkMisconception(m: Misconception): RuleIssue[] {
 export function checkAllContent(units: MicroUnit[], misconceptions: Misconception[]): RuleIssue[] {
   return [...units.flatMap(checkUnit), ...misconceptions.flatMap(checkMisconception)];
 }
+
+/** The rules a reviewer checks by eye, as questions, shown beside the review (docs/content-rules.md). */
+export const REVIEW_CHECKLIST: { rule: string; ask: string }[] = [
+  {
+    rule: 'R1',
+    ask: 'Is there a diagram wherever the maths depends on one, in the example and the question?',
+  },
+  {
+    rule: 'R2',
+    ask: 'Do the diagrams look roughly right (angles, longest side opposite the largest angle)?',
+  },
+  {
+    rule: 'R3',
+    ask: 'Are shapes regular only when they need to be, and shown in more than one orientation?',
+  },
+  { rule: 'R4', ask: 'Do number lines and area models show the moves, step by step?' },
+  {
+    rule: 'R5',
+    ask: 'Are ratio and pattern tables annotated (÷3, ×5, +1), without giving a question away?',
+  },
+  { rule: 'R6', ask: 'Is each representation introduced in a sentence before it is used?' },
+  { rule: 'R7', ask: 'Is an idea said in words once, then written in notation from then on?' },
+  { rule: 'R9', ask: 'Do letters always stand for numbers, never objects?' },
+  {
+    rule: 'R10',
+    ask: 'Is each misconception one students genuinely and commonly have, on this exact task?',
+  },
+  {
+    rule: 'R11',
+    ask: 'Do feedback and try tomorrow use only the method the unit teaches (or say what must come first)?',
+  },
+  {
+    rule: 'R12',
+    ask: 'Do the examples start simple and build, and does the question match the last example?',
+  },
+  { rule: 'R13', ask: 'Does every comparison name both things and ask "which"?' },
+  { rule: 'R14', ask: 'Is the language of maths used (substitute, rate of change, part to part)?' },
+  { rule: 'R15', ask: 'Is the reflect prompt about this unit’s idea, not teaching in general?' },
+  { rule: 'R16', ask: 'For a context unit: is there a scene and one concrete resource or person?' },
+];
