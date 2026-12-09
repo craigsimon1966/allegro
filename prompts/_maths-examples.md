@@ -4,7 +4,7 @@ Choosing numbers for worked examples and questions:
 - Avoid numbers that hide the operation: no $2 + 2$ or $2 \times 2$ (same answer either way), no multiplying or dividing by 1, and no $4 \times 4$ where the two 4s mean different things. In a rule such as $y = mx + c$, make $m$ and $c$ different numbers, so students can see which is the rate of change.
 - Avoid points with equal coordinates, such as $(3, 3)$, when the point is meant to show which coordinate comes first.
 - Vary the numbers. Each example and question in a set uses a different rule, equation or answer, and answers should not repeat (not $x = 4$ three times). Don't reuse an example from the reference material word for word.
-- Include negative numbers where they fit the topic and year level (negative gradients, intercepts, answers or table values), and vary the form too: start a table somewhere other than 0, or write the equation the other way round.
+- Include negative numbers where they fit the topic and year level, after the examples with positive numbers (negative gradients, intercepts, answers or table values), and vary the form too: start a table somewhere other than 0, or write the equation the other way round.
 - Check every calculation and every answer after choosing the numbers.
 
 Context or numbers only:

@@ -32,7 +32,7 @@ What each block holds:
 - vocabulary: three to five key terms with plain definitions.
 - explicit_teaching: an "I do" worked example set out step by step, then a "We do" example, with one questioning tip.
 - guided_practice: three paired questions with answers.
-- check_for_understanding: one hinge question with three options where each wrong option matches a specific error, the answer, and what to do if many students choose a wrong option.
+- check_for_understanding: one hinge question with three options where each wrong option matches an error students commonly make on this exact task (use the reviewed misconceptions in the reference material where they fit), the answer, and what to do if many students choose a wrong option.
 - independent_practice: three readiness levels headed **Start here**, **Core** and **Stretch**, with answers.
 - exit_ticket: one or two questions, model answers, and a simple marking guide (three piles: got it, nearly, not yet).
 
@@ -44,6 +44,8 @@ Rules:
 - The class profile is general only. Never invent or mention individual students.
 - If the teacher's "moves to include" are given, work them into the most suitable block.
 - Use the reference material below for the methods and examples; do not contradict it.
+
+{{> _content-rules}}
 
 {{> _maths-examples}}
 
