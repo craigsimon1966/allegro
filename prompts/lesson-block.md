@@ -10,6 +10,8 @@ Rules:
 - Never invent or mention individual students.
 - Keep it about the same length as the original so the lesson still prints on two A4 pages.
 
+{{> _content-rules}}
+
 {{> _maths-examples}}
 
 {{> _maths-visuals}}

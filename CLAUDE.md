@@ -11,6 +11,7 @@ The build order and current status are in docs/PLAN.md. Known contradictions bet
 - Never invent URLs for external resources. Only use content/approved-sources.json.
 - Never put ANTHROPIC_API_KEY or SUPABASE_SERVICE_ROLE_KEY in client code. All AI calls go through functions/api/*.
 - No student personal data is collected or stored.
+- All content follows docs/content-rules.md (approved 10 Dec 2026). The AI version is prompts/_content-rules.md; automatic checks are shared/contentRules.ts.
 - Every content unit you draft has reviewedBy: null. Never set reviewedBy yourself.
 - Colour tokens only from src/styles/tokens.css. Never white text on sage. (A unit test fails on raw hex elsewhere.)
 - Exercise book style: no cards, no rounded corners beyond 2px, structure from ruled lines and the margin.

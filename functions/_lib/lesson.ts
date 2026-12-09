@@ -13,6 +13,7 @@ import {
   curriculumRefsFor,
   groundLesson,
   misconceptionsBlock,
+  misconceptionsFor,
 } from '../../shared/lesson';
 import { UNITS } from '../../shared/catalogue';
 import { tagById } from '../../shared/tags';
@@ -87,10 +88,17 @@ const PII = () =>
 
 /** Reference text for the prompt: the topic's own units (core ideas and worked examples). */
 export function referenceFor(topicTag: string): string {
-  return UNITS.filter((u) => u.tags.includes(topicTag))
+  const units = UNITS.filter((u) => u.tags.includes(topicTag))
     .map((u) => [`## ${u.title}`, u.coreIdeaMd, u.workedExampleMd ?? ''].join('\n\n'))
     .join('\n\n')
     .slice(0, 8000);
+  // Content rule R10: the hinge question's wrong options use reviewed misconceptions, not invented ones.
+  const errors = misconceptionsFor(topicTag).map(
+    (m) => `- A student might say: "${m.studentSays}" (${m.whyItHappens})`,
+  );
+  return errors.length
+    ? `${units}\n\n## Reviewed misconceptions for this topic\n\n${errors.join('\n')}`
+    : units;
 }
 
 /**
