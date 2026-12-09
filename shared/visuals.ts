@@ -93,8 +93,16 @@ const Triangle = z
     vertices: z.tuple([label, label, label]).optional(),
     sides: z.tuple([label, label, label]).optional(),
     angleLabels: z.tuple([label, label, label]).optional(),
+    /** Turn the whole triangle (degrees, anticlockwise), so the base is not always flat. */
+    rotate: num.min(-180).max(180).default(0),
+    /** A dashed perpendicular height from this vertex (0, 1 or 2) to the opposite side. */
+    height: z.number().int().min(0).max(2).optional(),
+    heightLabel: label.optional(),
   })
-  .refine((v) => Math.abs(v.angles[0] + v.angles[1] + v.angles[2] - 180) < 0.01, 'Angles must add to 180');
+  .refine(
+    (v) => Math.abs(v.angles[0] + v.angles[1] + v.angles[2] - 180) < 0.01,
+    'Angles must add to 180',
+  );
 
 const TenFrame = z.object({
   type: z.literal('ten_frame'),
@@ -132,6 +140,29 @@ const Graph = z
     'Axes must be small enough to read',
   );
 
+/**
+ * A ratio table with the moves between columns shown as labelled arrows (÷3, ×5). Each arrow is
+ * drawn above and below the table, because the same move happens to both rows.
+ */
+const RatioTable = z
+  .object({
+    type: z.literal('ratio_table'),
+    rows: z.array(z.object({ label: label, values: z.array(label).min(2).max(6) })).length(2),
+    arrows: z
+      .array(z.object({ from: z.number().int().min(0), to: z.number().int().min(0), label: label }))
+      .max(5)
+      .default([]),
+  })
+  .refine(
+    (v) => v.rows[0]!.values.length === v.rows[1]!.values.length,
+    'Both rows need the same number of values',
+  )
+  .refine(
+    (v) =>
+      v.arrows.every((a) => a.from !== a.to && Math.max(a.from, a.to) < v.rows[0]!.values.length),
+    'Arrows join two different columns',
+  );
+
 export const VisualSpecSchema = z.union([
   BarModel,
   NumberLine,
@@ -141,6 +172,7 @@ export const VisualSpecSchema = z.union([
   Balance,
   Graph,
   Triangle,
+  RatioTable,
 ]);
 export type VisualSpec = z.infer<typeof VisualSpecSchema>;
 
@@ -217,7 +249,6 @@ const text = (p: Palette, x: number, y: number, s: number | string, o: TextOpts 
     plainText(p, cx, mid + size + 1, m[2]!, opts)
   );
 };
-
 
 interface Drawn {
   width: number;
@@ -484,30 +515,91 @@ function graph(v: z.infer<typeof Graph>, p: Palette): Drawn {
 }
 
 function triangle(v: z.infer<typeof Triangle>, p: Palette): Drawn {
+  type Pt = { x: number; y: number };
   const rad = (d: number) => (d * Math.PI) / 180;
   const [A, B, C] = v.angles;
-  // Sides by the sine rule (any scale), then A at the origin and B along the base.
+  // Sides by the sine rule (any scale), A at the origin and B along the base, then turned.
   const c = Math.sin(rad(C));
   const b = Math.sin(rad(B));
-  const raw = [
+  const flat: Pt[] = [
     { x: 0, y: 0 },
     { x: c, y: 0 },
     { x: b * Math.cos(rad(A)), y: b * Math.sin(rad(A)) },
   ];
-  const minX = Math.min(...raw.map((q) => q.x));
-  const maxX = Math.max(...raw.map((q) => q.x));
-  const maxY = Math.max(...raw.map((q) => q.y));
-  const k = Math.min(340 / (maxX - minX), 200 / maxY);
+  const t = rad(v.rotate);
+  const turn = (q: Pt): Pt => ({
+    x: q.x * Math.cos(t) - q.y * Math.sin(t),
+    y: q.x * Math.sin(t) + q.y * Math.cos(t),
+  });
+  const raw = flat.map(turn);
+  // Foot of the height on the line through the other two vertices (it may fall outside the side).
+  let foot: Pt | undefined;
+  if (v.height !== undefined) {
+    const from = raw[v.height]!;
+    const q1 = raw[(v.height + 1) % 3]!;
+    const q2 = raw[(v.height + 2) % 3]!;
+    const dx = q2.x - q1.x;
+    const dy = q2.y - q1.y;
+    const k = ((from.x - q1.x) * dx + (from.y - q1.y) * dy) / (dx * dx + dy * dy);
+    foot = { x: q1.x + k * dx, y: q1.y + k * dy };
+  }
+  const all = foot ? [...raw, foot] : raw;
+  const minX = Math.min(...all.map((q) => q.x));
+  const maxX = Math.max(...all.map((q) => q.x));
+  const minY = Math.min(...all.map((q) => q.y));
+  const maxY = Math.max(...all.map((q) => q.y));
+  const k = Math.min(340 / (maxX - minX || 1), 220 / (maxY - minY || 1));
   const pad = 50;
-  const pts = raw.map((q) => ({ x: pad + (q.x - minX) * k, y: pad + (maxY - q.y) * k }));
+  const map = (q: Pt): Pt => ({ x: pad + (q.x - minX) * k, y: pad + (maxY - q.y) * k });
+  const pts = raw.map(map);
   const width = (maxX - minX) * k + 2 * pad;
-  const height = maxY * k + 2 * pad;
+  const height = (maxY - minY) * k + 2 * pad;
   const cx = (pts[0]!.x + pts[1]!.x + pts[2]!.x) / 3;
   const cy = (pts[0]!.y + pts[1]!.y + pts[2]!.y) / 3;
   const out = [
     `<polygon points="${pts.map((q) => `${q.x},${q.y}`).join(' ')}" fill="${p.paper}" stroke="${p.ink}" stroke-width="2"/>`,
   ];
-  const away = (q: { x: number; y: number }, d: number) => {
+  const unit = (from: Pt, to: Pt): Pt => {
+    const len = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+    return { x: (to.x - from.x) / len, y: (to.y - from.y) / len };
+  };
+  /** A small square in the corner at `at`, between the directions to `u` and `w`. */
+  const square = (at: Pt, u: Pt, w: Pt) => {
+    const s1 = unit(at, u);
+    const s2 = unit(at, w);
+    const r = 12;
+    const a = { x: at.x + s1.x * r, y: at.y + s1.y * r };
+    const m = { x: a.x + s2.x * r, y: a.y + s2.y * r };
+    const d = { x: at.x + s2.x * r, y: at.y + s2.y * r };
+    return `<path d="M${a.x} ${a.y} L${m.x} ${m.y} L${d.x} ${d.y}" fill="none" stroke="${p.ink}" stroke-width="1.5"/>`;
+  };
+  v.angles.forEach((ang, i) => {
+    if (Math.abs(ang - 90) < 0.01) out.push(square(pts[i]!, pts[(i + 1) % 3]!, pts[(i + 2) % 3]!));
+  });
+  if (foot && v.height !== undefined) {
+    const f = map(foot);
+    const top = pts[v.height]!;
+    const q1 = pts[(v.height + 1) % 3]!;
+    const q2 = pts[(v.height + 2) % 3]!;
+    const dash = ' stroke-dasharray="6 5"';
+    out.push(line(p.accent, top.x, top.y, f.x, f.y, 2, dash));
+    // When the foot falls outside the side (an obtuse triangle), extend the side to meet it.
+    const along = (f.x - q1.x) * (q2.x - q1.x) + (f.y - q1.y) * (q2.y - q1.y);
+    const len2 = (q2.x - q1.x) ** 2 + (q2.y - q1.y) ** 2;
+    if (along < 0) out.push(line(p.muted, q1.x, q1.y, f.x, f.y, 1.5, dash));
+    else if (along > len2) out.push(line(p.muted, q2.x, q2.y, f.x, f.y, 1.5, dash));
+    const toSide = along < len2 / 2 ? q2 : q1;
+    out.push(square(f, top, Math.hypot(toSide.x - f.x, toSide.y - f.y) > 1 ? toSide : q1));
+    if (v.heightLabel) {
+      const mx = (top.x + f.x) / 2;
+      const my = (top.y + f.y) / 2;
+      const n = unit(top, f);
+      out.push(
+        text(p, mx - n.y * 22, my + n.x * 22 + 5, v.heightLabel, { size: 14, fill: p.accent }),
+      );
+    }
+  }
+  const away = (q: Pt, d: number) => {
     const dx = q.x - cx;
     const dy = q.y - cy;
     const len = Math.hypot(dx, dy) || 1;
@@ -530,6 +622,58 @@ function triangle(v: z.infer<typeof Triangle>, p: Palette): Drawn {
       const q2 = pts[(i + 2) % 3]!;
       const mid = away({ x: (q1.x + q2.x) / 2, y: (q1.y + q2.y) / 2 }, 16);
       out.push(text(p, mid.x, mid.y + 5, side, { size: 14 }));
+    }
+  });
+  return { width, height, body: out.join('') };
+}
+
+function ratioTable(v: z.infer<typeof RatioTable>, p: Palette): Drawn {
+  const labelW = 70;
+  const cellW = 72;
+  const cellH = 38;
+  const cols = v.rows[0]!.values.length;
+  const levels = new Map<number, number>();
+  // Arrows over the same columns stack, so two moves never draw on top of each other.
+  const level = v.arrows.map((a) => {
+    const key = Math.min(a.from, a.to);
+    const n = levels.get(key) ?? 0;
+    levels.set(key, n + 1);
+    return n;
+  });
+  const arc = 34 + 22 * Math.max(0, ...level);
+  const top = arc + 10;
+  const width = labelW + cols * cellW + 20;
+  const height = top + 2 * cellH + arc + 10;
+  const out: string[] = [];
+  v.rows.forEach((r, ri) => {
+    const y = top + ri * cellH;
+    out.push(text(p, labelW - 10, y + cellH / 2 + 5, r.label, { anchor: 'end', bold: true }));
+    r.values.forEach((val, ci) => {
+      out.push(
+        `<rect x="${labelW + ci * cellW}" y="${y}" width="${cellW}" height="${cellH}" fill="${p.paper}" stroke="${p.ink}" stroke-width="1.5"/>`,
+      );
+      out.push(text(p, labelW + ci * cellW + cellW / 2, y + cellH / 2 + 5, val));
+    });
+  });
+  v.arrows.forEach((a, i) => {
+    const x1 = labelW + a.from * cellW + cellW / 2;
+    const x2 = labelW + a.to * cellW + cellW / 2;
+    const lift = 26 + 22 * level[i]!;
+    const dir = x2 > x1 ? -1 : 1;
+    for (const side of [-1, 1]) {
+      const y = side < 0 ? top - 4 : top + 2 * cellH + 4;
+      const peak = y + side * lift;
+      out.push(
+        `<path d="M${x1} ${y} Q${(x1 + x2) / 2} ${peak + side * 8} ${x2} ${y}" fill="none" stroke="${p.accent}" stroke-width="2"/>`,
+        `<path d="M${x2} ${y} l${dir * 9} ${side * 5} l${-dir * 2} ${-side * 9} z" fill="${p.accent}"/>`,
+      );
+      out.push(
+        text(p, (x1 + x2) / 2, side < 0 ? peak - 2 : peak + 14, a.label, {
+          size: 14,
+          fill: p.accent,
+          bold: true,
+        }),
+      );
     }
   });
   return { width, height, body: out.join('') };
@@ -566,12 +710,22 @@ export function describeVisual(v: VisualSpec): string {
         const side = v.sides?.[i];
         return `${n || `vertex ${i + 1}`}${a ? ` (angle ${a})` : ''}${side ? `, opposite side ${side}` : ''}`;
       });
-      return `Triangle: ${bits.join('; ')}.`;
+      const h =
+        v.height !== undefined
+          ? `; a dashed perpendicular height from ${names[v.height] || `vertex ${v.height + 1}`}${v.heightLabel ? ` (${v.heightLabel})` : ''}`
+          : '';
+      return `Triangle: ${bits.join('; ')}${h}.`;
     }
     case 'ten_frame':
       return `Ten frame${v.filled > 10 ? 's' : ''} with ${v.filled} counters.`;
     case 'balance':
       return `Balance with ${v.left.join(' and ')} on the left and ${v.right.join(' and ')} on the right, level.`;
+    case 'ratio_table':
+      return `Ratio table: ${v.rows
+        .map((r) => `${r.label} ${r.values.join(', ')}`)
+        .join('; ')}${v.arrows
+        .map((a) => `, ${a.label} from column ${a.from + 1} to column ${a.to + 1} in both rows`)
+        .join('')}.`;
     case 'graph':
       return `Graph with x from ${fmt(v.xMin)} to ${fmt(v.xMax)} and y from ${fmt(v.yMin)} to ${fmt(v.yMax)}${v.lines
         .map(
@@ -602,7 +756,9 @@ export function visualSvg(
                 ? balance(v, p)
                 : v.type === 'triangle'
                   ? triangle(v, p)
-                  : graph(v, p);
+                  : v.type === 'ratio_table'
+                    ? ratioTable(v, p)
+                    : graph(v, p);
   const w = Math.ceil(d.width);
   const h = Math.ceil(d.height);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(describeVisual(v))}">${p.paper !== 'transparent' ? `<rect width="${w}" height="${h}" fill="${p.paper}"/>` : ''}${d.body}</svg>`;
