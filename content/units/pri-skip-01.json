@@ -1,0 +1,68 @@
+{
+  "id": "pri-skip-01",
+  "moduleId": "mod-primary",
+  "title": "Counting by tens from any number",
+  "domain": "CK",
+  "tags": ["primary.patterns-groups"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["1", "2"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M1A01", "AC9M2A01"],
+    "nsw": ["MA1-RWN-01"],
+    "vic": ["VC2M1A01", "VC2M2A01"],
+    "wa": ["Year 2 Understanding number"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask a Year 1 or 2 student to start at 6 and count by tens. Many say \"6, 10, 20, 30\". They know the tens chant, so they jump to the nearest ten and carry on. Seeing that adding ten changes only the tens digit fixes it, and sets up mental addition later.",
+  "coreIdeaMd": "**Counting by tens** means adding ten each time. When the count starts at a ten (10, 20, 30), every number ends in 0. When it starts at another number, the **ones digit stays the same** and the **tens digit goes up by one** each time: 6, 16, 26, 36.\n\nA **number line** shows each jump of ten as the same length. Here is counting by tens from 6:\n\n```visual\n{\"type\": \"number_line\", \"min\": 0, \"max\": 40, \"step\": 10, \"points\": [{\"value\": 6, \"label\": \"6\"}, {\"value\": 16, \"label\": \"16\"}, {\"value\": 26, \"label\": \"26\"}, {\"value\": 36, \"label\": \"36\"}], \"jumps\": [{\"from\": 6, \"to\": 16, \"label\": \"+10\"}, {\"from\": 16, \"to\": 26, \"label\": \"+10\"}, {\"from\": 26, \"to\": 36, \"label\": \"+10\"}]}\n```\n\nOn a **hundred chart** (the numbers 1 to 100 in rows of ten), counting by tens is moving straight down a column. That is why the ones digit does not change.\n\nThis is counting **off the decade**. It needs place value: adding a bundle of ten changes the tens, not the loose ones.",
+  "workedExampleMd": "**Start at 7 and count by tens to 47.**\n\n1. Build 7 with 7 loose sticks.\n2. Add one bundle of ten: 1 ten and 7 ones is 17.\n3. Add another bundle: 2 tens and 7 ones is 27.\n4. Keep going: 37, then 47.\n\n```visual\n{\"type\": \"number_line\", \"min\": 0, \"max\": 50, \"step\": 10, \"points\": [{\"value\": 7, \"label\": \"7\"}, {\"value\": 17, \"label\": \"17\"}, {\"value\": 27, \"label\": \"27\"}, {\"value\": 37, \"label\": \"37\"}, {\"value\": 47, \"label\": \"47\"}], \"jumps\": [{\"from\": 7, \"to\": 17, \"label\": \"+10\"}, {\"from\": 17, \"to\": 27, \"label\": \"+10\"}, {\"from\": 27, \"to\": 37, \"label\": \"+10\"}, {\"from\": 37, \"to\": 47, \"label\": \"+10\"}]}\n```\n\n5. The loose sticks stayed at 7 the whole time. Only the number of bundles changed.\n\n**In class:** ask \"what stayed the same?\" after each jump. Students who say \"the 7\" are seeing the pattern.",
+  "misconceptionIds": ["mis-skip-tens-to-decade"],
+  "checkItems": [
+    {
+      "id": "pri-skip-01-q1",
+      "stemMd": "Count by tens: 3, 13, 23, ... What number comes next?",
+      "type": "mcq",
+      "options": ["33", "30", "24"],
+      "answer": "33",
+      "feedbackCorrect": "Yes. Each jump adds one ten and the ones digit stays 3: 3, 13, 23, 33.",
+      "feedbackIncorrect": "Adding ten changes the tens digit and keeps the ones digit. After 23 comes 33.",
+      "wrongAnswers": [
+        {
+          "answer": "30",
+          "misconceptionId": "mis-skip-tens-to-decade",
+          "feedback": "30 is on the chant 10, 20, 30, but this count started at 3, so every number ends in 3. 23 add ten is 33."
+        },
+        {
+          "answer": "24",
+          "feedback": "24 is one more than 23, which is counting by ones. Counting by tens adds a whole ten: 23 add ten is 33."
+        }
+      ]
+    },
+    {
+      "id": "pri-skip-01-q2",
+      "stemMd": "Jo has 5 stickers. She gets 4 strips of 10 stickers. Count on by tens from 5. How many stickers does she have now?",
+      "type": "mcq",
+      "options": ["45", "40", "9"],
+      "answer": "45",
+      "feedbackCorrect": "Yes. Start at 5 and count on four tens: 15, 25, 35, 45.",
+      "feedbackIncorrect": "Start at 5 and add one ten for each strip: 15, 25, 35, 45. The 5 loose stickers are still there, so the total ends in 5.",
+      "wrongAnswers": [
+        {
+          "answer": "40",
+          "misconceptionId": "mis-skip-tens-to-decade",
+          "feedback": "The count jumped to the tens chant (10, 20, 30, 40) and lost the 5 loose stickers. Start at 5 and add a ten each time: 15, 25, 35, 45."
+        },
+        {
+          "answer": "9",
+          "feedback": "That adds 5 and 4, but each strip has 10 stickers, not 1. Count on four tens from 5: 15, 25, 35, 45."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Play \"Tens from anywhere\". Call out a starting number under 10 and have the class count by tens together while one student points to each number on the hundred chart. Change the start each round. Ask a student who slips to 10, 20, 30 to point to the column on the chart.",
+  "reflectPrompt": "When your students count by tens from a number such as 6, do they keep the ones digit or jump to 10, 20, 30? What would a hundred chart show them that the chant does not?",
+  "reviewedBy": null
+}

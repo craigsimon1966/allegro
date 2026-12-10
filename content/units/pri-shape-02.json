@@ -1,0 +1,81 @@
+{
+  "id": "pri-shape-02",
+  "moduleId": "mod-primary",
+  "title": "A turned triangle is still a triangle",
+  "domain": "CK",
+  "tags": ["primary.shape-position"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["F", "1"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9MFSP01", "AC9M1SP01"],
+    "nsw": ["MAE-2DS-01", "MA1-2DS-01"],
+    "vic": ["VC2MFSP01", "VC2M1SP01"],
+    "wa": [
+      "Pre-primary Two-dimensional space and structures",
+      "Year 1 Two-dimensional space and structures"
+    ]
+  },
+  "aitslStandards": [],
+  "hook": "Hold up a paper triangle and turn it so the point is at the bottom. Ask \"what shape is this?\" and some Foundation students will say \"not a triangle\" or \"a diamond\". They know the picture of a triangle, not the rule. The rule is easy to check: 3 straight sides and 3 corners.",
+  "coreIdeaMd": "A shape's name comes from its **properties**, not from how it sits on the page. A **triangle** is any closed shape with 3 straight sides and 3 corners. Turning it, stretching it or flipping it does not change that.\n\nStudents often expect a triangle to have a flat bottom, a point at the top and sides of about the same length. That is only one kind of triangle. All of these are triangles:\n\n```visual\n{\"type\": \"triangle\", \"angles\": [60, 60, 60], \"vertices\": [\"\", \"\", \"\"], \"rotate\": 0}\n```\n\n```visual\n{\"type\": \"triangle\", \"angles\": [25, 35, 120], \"vertices\": [\"\", \"\", \"\"], \"rotate\": 15}\n```\n\n```visual\n{\"type\": \"triangle\", \"angles\": [50, 60, 70], \"vertices\": [\"\", \"\", \"\"], \"rotate\": 180}\n```\n\nTeach the checking routine, not the picture: **count the sides, count the corners, check the sides are straight and the shape is closed.** The same routine works for squares and rectangles: a square turned on its corner is still a square.",
+  "workedExampleMd": "**Is this shape a triangle?**\n\n```visual\n{\"type\": \"triangle\", \"angles\": [30, 40, 110], \"vertices\": [\"\", \"\", \"\"], \"rotate\": -160}\n```\n\n1. Count the sides: 1, 2, 3. There are 3 sides.\n2. Check the sides: they are all straight lines.\n3. Count the corners: 1, 2, 3. There are 3 corners.\n4. Check it is closed: the sides join up with no gaps.\n5. So it is a triangle. It is long and tipped over, but it still has 3 straight sides and 3 corners.\n\n**In class:** have students trace each side with a finger and count aloud, then touch each corner. A student who says \"no\" before counting is judging by the look, so ask them to count first.",
+  "misconceptionIds": ["mis-shape-prototype"],
+  "checkItems": [
+    {
+      "id": "pri-shape-02-q1",
+      "stemMd": "Is this shape a triangle?\n\n```visual\n{\"type\": \"triangle\", \"angles\": [50, 60, 70], \"vertices\": [\"\", \"\", \"\"], \"rotate\": 180}\n```",
+      "type": "mcq",
+      "options": [
+        "Yes, it has 3 straight sides and 3 corners",
+        "No, it is upside down",
+        "No, it has a point at the bottom"
+      ],
+      "answer": "Yes, it has 3 straight sides and 3 corners",
+      "feedbackCorrect": "Yes. It has 3 straight sides and 3 corners, so it is a triangle, whichever way it is turned.",
+      "feedbackIncorrect": "Count the sides and the corners: there are 3 of each, and the sides are straight. Turning a shape does not change its name, so it is a triangle.",
+      "wrongAnswers": [
+        {
+          "answer": "No, it is upside down",
+          "misconceptionId": "mis-shape-prototype",
+          "feedback": "A triangle can point any way. Count the sides and corners: 3 straight sides and 3 corners, so it is a triangle. Turn a paper triangle over in your hand: it stays a triangle the whole time."
+        },
+        {
+          "answer": "No, it has a point at the bottom",
+          "misconceptionId": "mis-shape-prototype",
+          "feedback": "Where the point is does not matter. A triangle is any closed shape with 3 straight sides and 3 corners, and this shape has both."
+        }
+      ]
+    },
+    {
+      "id": "pri-shape-02-q2",
+      "stemMd": "Mia says this shape is not a triangle because it is too thin. Is she right?\n\n```visual\n{\"type\": \"triangle\", \"angles\": [15, 25, 140], \"vertices\": [\"\", \"\", \"\"], \"rotate\": 10}\n```",
+      "type": "mcq",
+      "options": [
+        "No, it has 3 straight sides and 3 corners, so it is a triangle",
+        "Yes, a triangle's sides must all be the same length",
+        "Yes, a triangle must be wide at the bottom"
+      ],
+      "answer": "No, it has 3 straight sides and 3 corners, so it is a triangle",
+      "feedbackCorrect": "Yes. Long, thin triangles are still triangles. The rule is 3 straight sides and 3 corners.",
+      "feedbackIncorrect": "Count the sides and corners: 3 of each, all sides straight. The sides of a triangle can be different lengths, and it can be thin or wide.",
+      "wrongAnswers": [
+        {
+          "answer": "Yes, a triangle's sides must all be the same length",
+          "misconceptionId": "mis-shape-prototype",
+          "feedback": "Some triangles have equal sides, but many do not. This one has 3 straight sides of different lengths and 3 corners, so it is a triangle."
+        },
+        {
+          "answer": "Yes, a triangle must be wide at the bottom",
+          "misconceptionId": "mis-shape-prototype",
+          "feedback": "Thin or wide does not matter. Count the sides and corners: 3 straight sides and 3 corners, so it is a triangle."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Make triangles with 3 straws or pop sticks. Have each student make a different triangle (long, thin, lopsided, tipped over) and place it on the mat. Ask the class: are they all triangles? How do we know? Count sides and corners together for each one.",
+  "reflectPrompt": "When your students name a shape, do they count its sides and corners or go by how it looks? Which triangles in your classroom (posters, blocks, books) always sit the same way?",
+  "reviewedBy": null
+}

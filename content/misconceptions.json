@@ -439,6 +439,46 @@
       "whyItHappens": "Students compare raw marks because higher numbers look better. They don't take into account that the two tests had different means and spreads, so the same mark can mean very different things.",
       "howToRespond": "Ask how each mark compares with the rest of the class. Convert each to a z-score and mark both on one number line of z-scores. A mark 2 standard deviations above the mean is a better result than one 1 standard deviation above it, whatever the raw marks are.",
       "diagnosticQuestion": "Jade scored 80 in a test with mean 74 and standard deviation 3, and 85 in a test with mean 79 and standard deviation 6. In which test did she do better compared with the class?"
+    },
+    {
+      "id": "mis-shape-prototype",
+      "topicTag": "primary.shape-position",
+      "studentSays": "That's not a triangle. It's upside down.",
+      "whyItHappens": "Most pictures young students see show a triangle with a flat base, a point at the top and sides of about equal length. Students learn the picture, not the rule, so a triangle that is turned, long and thin, or lopsided does not look like \"a triangle\" to them. Naming shapes by how they look comes before naming them by their properties.",
+      "howToRespond": "Make a triangle from 3 straws and turn it slowly while students watch. Ask after each turn: how many straight sides? how many corners? Did it stop being a triangle? Then change the straws to make long thin and lopsided triangles, and sort a mix of shapes by counting sides and corners, not by how they look.",
+      "diagnosticQuestion": "Show a long, thin triangle with its point at the bottom. Ask: is this a triangle? How do you know?"
+    },
+    {
+      "id": "mis-skip-tens-to-decade",
+      "topicTag": "primary.patterns-groups",
+      "studentSays": "Start at 6 and count by tens: 6, 10, 20, 30.",
+      "whyItHappens": "Students first learn counting by tens as the chant 10, 20, 30, 40. When they start from another number, they make one jump to the nearest ten and then carry on with the chant they know. They have not yet seen that adding ten changes the tens digit and leaves the ones digit alone.",
+      "howToRespond": "Use a hundred chart and run a finger straight down a column from 6: 6, 16, 26, 36. Ask what stays the same and what changes. Build each number with bundles of ten and loose sticks, adding one bundle at a time, so students see the loose sticks never change.",
+      "diagnosticQuestion": "Start at 8 and count by tens. Say the next four numbers."
+    },
+    {
+      "id": "mis-half-past-next-hour",
+      "topicTag": "primary.measurement",
+      "studentSays": "The short hand is near the 5, so it's half past 5.",
+      "whyItHappens": "At o'clock times the hour hand points straight at the hour, so students learn to read the number the short hand points to. At half past, the hand sits halfway between two numbers, and students pick the one it is heading towards, or the nearer-looking one, instead of the hour it has just passed.",
+      "howToRespond": "Use a geared clock and move it slowly from 4 o'clock to 5 o'clock. Students watch the short hand leave the 4 and see it does not reach the 5 until 5 o'clock. Say \"it has passed 4 but not reached 5, so it is still the 4 o'clock hour\". Stop at half past and ask which hour it has passed.",
+      "diagnosticQuestion": "The minute hand points to the 6. The hour hand is halfway between the 8 and the 9. What time is it?"
+    },
+    {
+      "id": "mis-bigger-is-heavier",
+      "topicTag": "primary.measurement",
+      "studentSays": "The balloon is heavier because it's bigger.",
+      "whyItHappens": "In daily life big things are often heavy (a big bag of shopping, a big dog), so size feels like a quick way to judge mass. Young students compare what they can see, and size is easy to see while mass is not.",
+      "howToRespond": "Let students heft a large balloon and a small tin, one in each hand, and then put them on a balance scale. Ask them to predict first, then test. Talk about which side goes down and why. Repeat with a big sponge and a small rock so they meet more than one surprise.",
+      "diagnosticQuestion": "A big box of tissues and a small apple are on a balance scale. The apple's side goes down. Which is heavier? How do you know?"
+    },
+    {
+      "id": "mis-picture-graph-key",
+      "topicTag": "statistics.data-chance",
+      "studentSays": "The dogs row has 6 pictures, so 6 students chose dogs.",
+      "whyItHappens": "In the earlier years each picture in a picture graph stands for one thing, so counting pictures always gave the answer. When a key says one picture stands for 2 or 5, students skip the key and keep counting pictures. Part pictures make this worse, because a half picture is counted as a whole one or ignored.",
+      "howToRespond": "Before reading any row, have students read the key aloud and say what one picture is worth. Then count the row in that number: 2, 4, 6. Build the graph with real counters first, putting 2 counters under each picture, so the key is something they can see.",
+      "diagnosticQuestion": "In a picture graph each picture stands for 5 books. One row has 3 pictures. How many books is that?"
     }
   ]
 }

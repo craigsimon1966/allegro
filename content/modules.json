@@ -101,7 +101,11 @@
         "pri-data-01",
         "pri-number-02",
         "pri-number-03",
-        "pri-half-01"
+        "pri-half-01",
+        "pri-shape-02",
+        "pri-skip-01",
+        "pri-time-01",
+        "pri-mass-01"
       ]
     },
     {
@@ -121,7 +125,8 @@
         "pri-div-01",
         "pri-chance-02",
         "pri-ops-01",
-        "pri-frac-04"
+        "pri-frac-04",
+        "pri-data-02"
       ]
     },
     {
