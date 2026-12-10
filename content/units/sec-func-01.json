@@ -1,0 +1,65 @@
+{
+  "id": "sec-func-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Function notation: the bracket is the input",
+  "domain": "CK",
+  "tags": ["algebra.non-linear"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": [],
+    "nsw": ["MA5-FNC-P-01"]
+  },
+  "aitslStandards": [],
+  "hook": "Year 10 students meeting $f(x)$ for the first time often treat $f(x + 2)$ as $f(x) + 2$. The notation looks like ordinary brackets. A function machine, with the input in the box, makes the difference clear.",
+  "coreIdeaMd": "A **function** gives exactly one output for each input. **Function notation** names the rule: $f(x) = x^2 - 3$ means \"$f$ squares the input and subtracts 3\".\n\nWhatever is inside the bracket is the **input**, and it replaces every $x$ in the rule:\n\n- $f(4) = 4^2 - 3 = 13$.\n- $f(x + 2) = (x + 2)^2 - 3$, the input $x + 2$ squared.\n- $f(x) + 2 = x^2 - 3 + 2$, the output with 2 added.\n\nThese last two are different, so the bracket matters.",
+  "workedExampleMd": "**For $f(x) = x^2 - 3$, find (a) $f(4)$, (b) $f(x + 2)$, (c) $f(x) + 2$.**\n\n(a) Replace $x$ with 4: $f(4) = 4^2 - 3 = 13$.\n\n(b) Replace $x$ with $(x + 2)$: $f(x + 2) = (x + 2)^2 - 3 = x^2 + 4x + 4 - 3 = x^2 + 4x + 1$.\n\n(c) Add 2 to the output: $f(x) + 2 = x^2 - 3 + 2 = x^2 - 1$.\n\n**Check with $x = 1$:** (b) gives $1 + 4 + 1 = 6$, and $f(3) = 9 - 3 = 6$. (c) gives 0. So $f(x + 2) \\neq f(x) + 2$.\n\n**In class:** write the rule with a box, $f(\\square) = \\square^2 - 3$, and fill each box with the input.",
+  "misconceptionIds": ["mis-fx-plus-shift"],
+  "checkItems": [
+    {
+      "id": "sec-func-01-q1",
+      "stemMd": "If $g(x) = x^2 + 1$, find $g(x + 3)$.",
+      "type": "mcq",
+      "options": ["$x^2 + 6x + 10$", "$x^2 + 4$", "$x^2 + 10$"],
+      "answer": "$x^2 + 6x + 10$",
+      "feedbackCorrect": "Yes. $g(x + 3) = (x + 3)^2 + 1 = x^2 + 6x + 9 + 1 = x^2 + 6x + 10$.",
+      "feedbackIncorrect": "Replace $x$ with $(x + 3)$: $(x + 3)^2 + 1 = x^2 + 6x + 10$.",
+      "wrongAnswers": [
+        {
+          "answer": "$x^2 + 4$",
+          "misconceptionId": "mis-fx-plus-shift",
+          "feedback": "That is $g(x) + 3$. In $g(x + 3)$, the whole input $x + 3$ is squared: $(x + 3)^2 + 1 = x^2 + 6x + 10$."
+        },
+        {
+          "answer": "$x^2 + 10$",
+          "feedback": "$(x + 3)^2$ is not $x^2 + 9$: expanding gives $x^2 + 6x + 9$. So $g(x + 3) = x^2 + 6x + 10$."
+        }
+      ]
+    },
+    {
+      "id": "sec-func-01-q2",
+      "stemMd": "If $f(x) = 2x + 7$ and $f(a) = 15$, find $a$.",
+      "type": "mcq",
+      "options": ["4", "37", "11"],
+      "answer": "4",
+      "feedbackCorrect": "Yes. $2a + 7 = 15$, so $2a = 8$ and $a = 4$.",
+      "feedbackIncorrect": "$f(a) = 15$ means the output is 15: $2a + 7 = 15$, so $a = 4$.",
+      "wrongAnswers": [
+        {
+          "answer": "37",
+          "feedback": "That is $f(15)$, with 15 as the input. Here 15 is the output: solve $2a + 7 = 15$ to get $a = 4$."
+        },
+        {
+          "answer": "11",
+          "feedback": "That adds 7 instead of subtracting it. $2a = 15 - 7 = 8$, so $a = 4$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Play \"function machine\": one student holds a secret rule, classmates give inputs, and the student says the outputs. Then write the rule in function notation and evaluate it at an expression such as $x + 1$.",
+  "reflectPrompt": "Do your students see $f(x)$ as a rule with an input, or as a product? How could a function machine help next lesson?",
+  "reviewedBy": null
+}

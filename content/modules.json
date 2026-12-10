@@ -179,7 +179,11 @@
         "sec-circle-01",
         "sec-algfrac-01",
         "sec-negindex-01",
-        "sec-poly-01"
+        "sec-poly-01",
+        "sec-func-01",
+        "sec-midpoint-01",
+        "sec-shift-01",
+        "sec-obtuse-01"
       ]
     },
     {
@@ -200,7 +204,8 @@
         "sec-sphere-01",
         "sec-pyramid-01",
         "sec-surd-01",
-        "sec-loglaw-01"
+        "sec-loglaw-01",
+        "sec-variation-01"
       ]
     },
     {
