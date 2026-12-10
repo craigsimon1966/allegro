@@ -14,8 +14,13 @@
     {
       "id": "mod-algebra-foundations",
       "title": "Algebraic thinking foundations",
-      "summary": "The equals sign as a balance, collecting like terms and expanding a single bracket.",
-      "unitIds": ["alg-01-equals-sign", "alg-02-simplifying", "alg-03-single-bracket"]
+      "summary": "The equals sign as a balance, collecting like terms, expanding a single bracket and solving two-step equations.",
+      "unitIds": [
+        "alg-01-equals-sign",
+        "alg-02-simplifying",
+        "alg-03-single-bracket",
+        "alg-04-two-step-equations"
+      ]
     },
     {
       "id": "mod-algebra-errors",
@@ -122,8 +127,16 @@
     {
       "id": "mod-years-7-8",
       "title": "Years 7 and 8: number, measurement and data",
-      "summary": "Negative numbers, triangle area and choosing the right average.",
-      "unitIds": ["sec-int-01", "sec-meas-01", "sec-stat-01"]
+      "summary": "Negative numbers, index notation, area, area units, Pythagoras and choosing the right average.",
+      "unitIds": [
+        "sec-int-01",
+        "sec-meas-01",
+        "sec-stat-01",
+        "sec-int-02",
+        "sec-index-01",
+        "sec-meas-02",
+        "sec-pyth-01"
+      ]
     },
     {
       "id": "mod-years-9-10",

@@ -1,0 +1,68 @@
+{
+  "id": "sec-int-02",
+  "moduleId": "mod-years-7-8",
+  "title": "Ordering negative numbers",
+  "domain": "CK",
+  "tags": ["number.integers"],
+  "audience": ["primary", "secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["6", "7"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M6N01", "AC9M7N07"],
+    "nsw": ["MA4-INT-C-01"],
+    "vic": ["VC2M7N08"],
+    "wa": ["Year 6 Understanding number", "Year 7 Understanding number"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask which is larger, $-8$ or $-3$, and many Year 6 and 7 students choose $-8$: 8 is larger than 3. They compare the digits and ignore the sign. A number line, and a thermometer on a cold morning, show that $-8$ is the smaller number.",
+  "coreIdeaMd": "**Integers** are the whole numbers, their negatives and zero. Negative numbers are less than zero.\n\nA **number line** shows their order. It is a line with numbers in order and equal spaces between them. Numbers increase to the right and decrease to the left, so of two numbers, the one further left is smaller. The arrow shows the move from $-3$ to $-8$: 5 steps to the left.\n\n```visual\n{\"type\": \"number_line\", \"min\": -10, \"max\": 4, \"points\": [{\"value\": -8, \"label\": \"−8\"}, {\"value\": -3, \"label\": \"−3\"}], \"jumps\": [{\"from\": -3, \"to\": -8, \"label\": \"−5\"}]}\n```\n\n$-8$ is 5 less than $-3$, so $-8$ is smaller: $-8 < -3$.\n\nSize and distance from zero are different ideas. $-8$ is further from zero than $-3$, but it is smaller. On a thermometer, $-8$ °C is colder than $-3$ °C.",
+  "workedExampleMd": "**Put $-2$, $5$, $-7$, $0$ and $-4$ in order from smallest to largest.**\n\n1. Mark each number on a number line.\n2. Read from left to right. Each jump to the right is to a larger number.\n\n```visual\n{\"type\": \"number_line\", \"min\": -8, \"max\": 6, \"jumps\": [{\"from\": -7, \"to\": -4, \"label\": \"+3\"}, {\"from\": -4, \"to\": -2, \"label\": \"+2\"}, {\"from\": -2, \"to\": 0, \"label\": \"+2\"}, {\"from\": 0, \"to\": 5, \"label\": \"+5\"}]}\n```\n\n3. From smallest to largest: $-7$, $-4$, $-2$, $0$, $5$.\n4. **Check:** $-7 < -4$ because $-7$ is further left, even though 7 is larger than 4.\n\n**In class:** turn the number line upright like a thermometer and ask which temperature is colder. Students who choose the larger digit often correct themselves.",
+  "misconceptionIds": ["mis-negative-bigger-digit"],
+  "checkItems": [
+    {
+      "id": "sec-int-02-q1",
+      "stemMd": "Which is larger, $-6$ or $-2$?",
+      "type": "mcq",
+      "options": ["$-2$", "$-6$", "They are the same size"],
+      "answer": "$-2$",
+      "feedbackCorrect": "Yes. $-2$ is to the right of $-6$ on a number line, so $-2$ is larger: $-6 < -2$.",
+      "feedbackIncorrect": "Mark both numbers on a number line. $-2$ is further right, so it is larger. Moving from $-2$ to $-6$ is 4 steps to the left.",
+      "wrongAnswers": [
+        {
+          "answer": "$-6$",
+          "misconceptionId": "mis-negative-bigger-digit",
+          "feedback": "6 is larger than 2, but $-6$ is further left on the number line, so it is smaller. From $-2$, move 4 steps left to reach $-6$. $-2$ is larger."
+        },
+        {
+          "answer": "They are the same size",
+          "feedback": "They have different distances from zero, and they sit at different places on the number line. $-2$ is to the right of $-6$, so $-2$ is larger."
+        }
+      ]
+    },
+    {
+      "id": "sec-int-02-q2",
+      "stemMd": "At 6 am the temperature at Thredbo was $-9$ °C and in Canberra it was $-6$ °C. Which place was colder?",
+      "type": "mcq",
+      "options": ["Thredbo", "Canberra", "Both were equally cold"],
+      "answer": "Thredbo",
+      "feedbackCorrect": "Yes. $-9$ is less than $-6$, because it is 3 steps further left on a number line, so Thredbo was colder.",
+      "feedbackIncorrect": "Picture a thermometer: $-9$ °C is 3 degrees below $-6$ °C. The smaller temperature is the colder one, so Thredbo was colder.",
+      "wrongAnswers": [
+        {
+          "answer": "Canberra",
+          "misconceptionId": "mis-negative-bigger-digit",
+          "feedback": "6 is less than 9, but $-6$ is greater than $-9$. On a thermometer $-9$ °C is 3 degrees lower than $-6$ °C, so Thredbo was colder."
+        },
+        {
+          "answer": "Both were equally cold",
+          "feedback": "Both temperatures are below zero, but $-9$ °C is 3 degrees lower than $-6$ °C. Thredbo was colder."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Draw a large vertical number line from $-10$ to $10$ beside the board like a thermometer. Give each student a card with an integer and have them stand in order along the wall. Ask students holding $-8$ and $-3$: \"Who is colder? Who is further from zero?\" Have them explain the difference using the words \"less than\" and \"distance from zero\".",
+  "reflectPrompt": "When your students compare two negative numbers, do they look at the digits or at the position on the number line? How would a vertical thermometer help a student who says $-8$ is larger than $-3$?",
+  "reviewedBy": null
+}
