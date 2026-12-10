@@ -1,0 +1,66 @@
+{
+  "id": "sen-fin-02",
+  "moduleId": "mod-senior-general",
+  "title": "Declining balance depreciation: the loss shrinks",
+  "domain": "CK",
+  "tags": ["senior.financial"],
+  "audience": ["secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["12"],
+  "durationMinutes": 7,
+  "format": ["text", "worked_example"],
+  "difficulty": 3,
+  "curriculumRefs": {
+    "ac9": [],
+    "nsw": ["MST-12-S1-03", "MST-12-S2-02"]
+  },
+  "aitslStandards": [],
+  "hook": "A \\$30 000 car depreciates at 15% a year by declining balance. Many Year 12 students find the first year's loss, \\$4500, and repeat it every year. That is straight-line depreciation. Declining balance takes 15% of a smaller value each year, so the loss shrinks.",
+  "coreIdeaMd": "**Depreciation** is the loss in value of an asset, such as a car or a machine, over time. There are two common methods.\n\n- **Straight-line:** the value falls by the same **amount** each year. $S = V_0 - Dn$, where $V_0$ is the starting value, $D$ is the amount lost each year and $n$ is the number of years.\n- **Declining balance:** the value falls by the same **percentage** of its current value each year. Each year the value is multiplied by $1 - r$, so $S = V_0(1 - r)^n$, where $r$ is the rate as a decimal.\n\nA **graph** shows the difference. The horizontal axis is years and the vertical axis is the value in thousands of dollars. Straight-line depreciation at \\$4500 a year is the straight line. Declining balance at 15% a year is the points, which fall by less each year:\n\n```visual\n{\"type\": \"graph\", \"xMin\": 0, \"xMax\": 6, \"yMin\": 0, \"yMax\": 32, \"lines\": [{\"m\": -4.5, \"c\": 30, \"label\": \"straight-line\"}], \"points\": [{\"x\": 0, \"y\": 30}, {\"x\": 1, \"y\": 25.5}, {\"x\": 2, \"y\": 21.67}, {\"x\": 3, \"y\": 18.42}, {\"x\": 4, \"y\": 15.66}, {\"x\": 5, \"y\": 13.31}], \"xLabel\": \"years\", \"yLabel\": \"$1000s\"}\n```\n\nUnder declining balance the value never reaches zero.",
+  "workedExampleMd": "**A car bought for \\$30 000 depreciates at 15% a year by declining balance. Find its value after 3 years.**\n\n1. Each year the value is multiplied by $1 - 0.15 = 0.85$.\n2. $S = V_0(1 - r)^n = 30\\,000 \\times 0.85^3$.\n3. $0.85^3 = 0.614125$, so $S = 30\\,000 \\times 0.614125 = 18\\,423.75$.\n4. The car is worth \\$18 423.75.\n\n**Check with a table:** year 1 loses \\$4500 (value \\$25 500), year 2 loses \\$3825 (value \\$21 675), year 3 loses \\$3251.25 (value \\$18 423.75). Each loss is smaller than the one before.\n\nRepeating the first year's \\$4500 loss gives $30\\,000 - 13\\,500 = 16\\,500$, which is the straight-line answer.\n\n**In class:** ask students to say what the 15% is taken of each year: \"15% of this year's value\".",
+  "misconceptionIds": ["mis-declining-balance-straight"],
+  "checkItems": [
+    {
+      "id": "sen-fin-02-q1",
+      "stemMd": "A laptop bought for \\$2400 depreciates at 20% a year by declining balance. What is its value after 2 years?",
+      "type": "mcq",
+      "options": ["\\$1536", "\\$1440", "\\$960"],
+      "answer": "\\$1536",
+      "feedbackCorrect": "Yes. $S = 2400 \\times 0.8^2 = 2400 \\times 0.64 = 1536$, so \\$1536.",
+      "feedbackIncorrect": "Each year the value is multiplied by $1 - 0.2 = 0.8$. $S = 2400 \\times 0.8^2 = 2400 \\times 0.64 = 1536$, so the laptop is worth \\$1536.",
+      "wrongAnswers": [
+        {
+          "answer": "\\$1440",
+          "misconceptionId": "mis-declining-balance-straight",
+          "feedback": "The first year's loss, \\$480, has been taken off twice. In the second year the 20% is taken of \\$1920, which is \\$384. $S = 2400 \\times 0.8^2 = 1536$, so \\$1536."
+        },
+        {
+          "answer": "\\$960",
+          "feedback": "\\$960 is the total value lost, not the value left. The value after 2 years is $2400 \\times 0.8^2 = 1536$, so \\$1536."
+        }
+      ]
+    },
+    {
+      "id": "sen-fin-02-q2",
+      "stemMd": "A tractor bought for \\$85 000 depreciates at 12% a year by declining balance. Which formula gives its value $S$ after $n$ years?",
+      "type": "mcq",
+      "options": ["$S = 85\\,000(0.88)^n$", "$S = 85\\,000 - 10\\,200n$", "$S = 85\\,000(0.12)^n$"],
+      "answer": "$S = 85\\,000(0.88)^n$",
+      "feedbackCorrect": "Yes. Each year the value is multiplied by $1 - 0.12 = 0.88$, so $S = 85\\,000(0.88)^n$.",
+      "feedbackIncorrect": "Declining balance takes 12% of the current value each year, which leaves 88% of it. So each year multiplies the value by $0.88$: $S = 85\\,000(0.88)^n$.",
+      "wrongAnswers": [
+        {
+          "answer": "$S = 85\\,000 - 10\\,200n$",
+          "misconceptionId": "mis-declining-balance-straight",
+          "feedback": "That takes \\$10 200 (12% of \\$85 000) off every year, which is straight-line depreciation. Declining balance takes 12% of a smaller value each year: $S = 85\\,000(0.88)^n$."
+        },
+        {
+          "answer": "$S = 85\\,000(0.12)^n$",
+          "feedback": "Multiplying by $0.12$ keeps only 12% of the value each year. The tractor keeps 88%, so multiply by $1 - 0.12 = 0.88$: $S = 85\\,000(0.88)^n$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Have pairs build a spreadsheet for a \\$30 000 car over 8 years with two columns: straight-line at \\$4500 a year and declining balance at 15%. Ask them to graph both and describe the difference using the words \"same amount\" and \"same percentage\". Then ask: \"In which year does the straight-line value reach zero? Does the declining balance value ever reach zero?\"",
+  "reflectPrompt": "When your students meet declining balance depreciation, do they take the percentage of the current value or of the starting value? Would a year-by-year table or the graph help a student who repeats the first year's loss more?",
+  "reviewedBy": null
+}

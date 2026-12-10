@@ -1,0 +1,68 @@
+{
+  "id": "sec-prob-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Without replacement: the bag changes",
+  "domain": "CK",
+  "tags": ["statistics.probability"],
+  "audience": ["secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["9", "10"],
+  "durationMinutes": 6,
+  "format": ["text", "worked_example"],
+  "difficulty": 2,
+  "curriculumRefs": {
+    "ac9": ["AC9M9P01"],
+    "nsw": ["MA5-PRO-C-01"],
+    "vic": ["VC2M9P01"],
+    "wa": ["Year 9 Probability and statistics", "Year 10 Probability and statistics"]
+  },
+  "aitslStandards": [],
+  "hook": "Two counters are taken from a bag of 3 red and 2 blue, without putting the first one back. Many Year 9 students find the probability of two reds as $\\frac{3}{5} \\times \\frac{3}{5}$. They multiply correctly, but they forget that the bag has changed after the first counter is taken.",
+  "coreIdeaMd": "A **two-step experiment** has two stages, such as taking one counter from a bag and then another. To find the probability of a result at both steps, multiply the probabilities along the way.\n\n- **With replacement:** the first counter goes back before the second is taken, so the bag is the same for both steps. The steps are **independent**.\n- **Without replacement:** the first counter stays out, so the second step has one fewer counter, and maybe one fewer of that colour. The steps are **dependent**: the second probability depends on what happened first.\n\nFor a bag of 3 red and 2 blue counters, taking two without replacement:\n\n1. First counter red: $\\frac{3}{5}$.\n2. Now 4 counters are left and 2 of them are red, so second counter red: $\\frac{2}{4}$.\n3. Both red: $\\frac{3}{5} \\times \\frac{2}{4} = \\frac{6}{20} = \\frac{3}{10}$.\n\nListing outcomes checks it. There are $5 \\times 4 = 20$ ordered ways to take two different counters, and $3 \\times 2 = 6$ of them are both red.",
+  "workedExampleMd": "**A bag has 4 green and 2 yellow counters. Two are taken out without replacement. Find the probability that both are green.**\n\n1. First counter green: 4 of the 6 counters are green, so $\\frac{4}{6}$.\n2. Picture the bag now: 5 counters are left, and 3 of them are green.\n3. Second counter green: $\\frac{3}{5}$.\n4. Both green: $\\frac{4}{6} \\times \\frac{3}{5} = \\frac{12}{30} = \\frac{2}{5}$.\n\nWith replacement it would be $\\frac{4}{6} \\times \\frac{4}{6} = \\frac{4}{9}$, a little larger, because a green counter is put back each time.\n\n**In class:** before writing the second fraction, have students say what is left in the bag: \"5 counters, 3 green\".",
+  "misconceptionIds": ["mis-without-replacement-same"],
+  "checkItems": [
+    {
+      "id": "sec-prob-01-q1",
+      "stemMd": "A bag has 3 red and 5 blue counters. Two counters are taken out without replacement. What is the probability that both are red?",
+      "type": "mcq",
+      "options": ["$\\frac{3}{28}$", "$\\frac{9}{64}$", "$\\frac{3}{8}$"],
+      "answer": "$\\frac{3}{28}$",
+      "feedbackCorrect": "Yes. $\\frac{3}{8}$ for the first red, then 7 counters are left with 2 red, so $\\frac{2}{7}$. $\\frac{3}{8} \\times \\frac{2}{7} = \\frac{6}{56} = \\frac{3}{28}$.",
+      "feedbackIncorrect": "First red: $\\frac{3}{8}$. Then 7 counters are left and 2 are red: $\\frac{2}{7}$. Both red: $\\frac{3}{8} \\times \\frac{2}{7} = \\frac{3}{28}$.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\frac{9}{64}$",
+          "misconceptionId": "mis-without-replacement-same",
+          "feedback": "That is $\\frac{3}{8} \\times \\frac{3}{8}$, which is right only if the first counter goes back. Without replacement, 7 counters are left and only 2 are red: $\\frac{3}{8} \\times \\frac{2}{7} = \\frac{3}{28}$."
+        },
+        {
+          "answer": "$\\frac{3}{8}$",
+          "feedback": "That is the probability for the first counter only. Multiply by the probability that the second is red too: $\\frac{3}{8} \\times \\frac{2}{7} = \\frac{3}{28}$."
+        }
+      ]
+    },
+    {
+      "id": "sec-prob-01-q2",
+      "stemMd": "A class has 12 girls and 8 boys. A captain is chosen at random, then a vice-captain is chosen at random from the rest of the class. What is the probability that both are boys?",
+      "type": "mcq",
+      "options": ["$\\frac{14}{95}$", "$\\frac{4}{25}$", "$\\frac{7}{19}$"],
+      "answer": "$\\frac{14}{95}$",
+      "feedbackCorrect": "Yes. $\\frac{8}{20}$ for the captain, then 19 students are left with 7 boys: $\\frac{7}{19}$. $\\frac{8}{20} \\times \\frac{7}{19} = \\frac{56}{380} = \\frac{14}{95}$.",
+      "feedbackIncorrect": "Captain a boy: $\\frac{8}{20}$. The captain can't be chosen again, so 19 students are left and 7 are boys: $\\frac{7}{19}$. Both boys: $\\frac{8}{20} \\times \\frac{7}{19} = \\frac{14}{95}$.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\frac{4}{25}$",
+          "misconceptionId": "mis-without-replacement-same",
+          "feedback": "That is $\\frac{8}{20} \\times \\frac{8}{20}$, as if the captain could be chosen again. After the captain is chosen, 19 students are left and 7 are boys: $\\frac{8}{20} \\times \\frac{7}{19} = \\frac{14}{95}$."
+        },
+        {
+          "answer": "$\\frac{7}{19}$",
+          "feedback": "That is the probability for the vice-captain only. Multiply by the probability that the captain is a boy too: $\\frac{8}{20} \\times \\frac{7}{19} = \\frac{14}{95}$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give pairs a bag with 3 red and 2 blue counters. One student takes a counter out and leaves it on the desk; the other writes the probability for the second pick from what is left. Then have them list all 20 ordered outcomes to check $\\frac{3}{10}$, and compare with the 25 outcomes when the counter goes back.",
+  "reflectPrompt": "When your students work out a probability without replacement, do they picture what is left after the first pick? What would leaving the first counter on the desk show a student who writes $\\frac{3}{5} \\times \\frac{3}{5}$?",
+  "reviewedBy": null
+}

@@ -141,14 +141,29 @@
     {
       "id": "mod-years-9-10",
       "title": "Years 9 and 10: algebra and trigonometry",
-      "summary": "Expanding brackets, linear or exponential, and choosing a trigonometric ratio.",
-      "unitIds": ["sec-expand-01", "sec-nonlin-01", "sec-trig-01"]
+      "summary": "Expanding brackets, index laws, linear or exponential, similar triangles, choosing a trigonometric ratio and probability without replacement.",
+      "unitIds": [
+        "sec-expand-01",
+        "sec-nonlin-01",
+        "sec-trig-01",
+        "sec-index-02",
+        "sec-prob-01",
+        "sec-sim-01"
+      ]
     },
     {
       "id": "mod-senior-general",
       "title": "Years 11 and 12: general maths",
-      "summary": "Compound interest, linear models, the sine and cosine rules, correlation and critical paths.",
-      "unitIds": ["sen-fin-01", "sen-lin-01", "sen-meas-01", "sen-stat-01", "sen-net-01"]
+      "summary": "Compound interest, declining balance depreciation, linear models, the sine and cosine rules, correlation, z-scores and critical paths.",
+      "unitIds": [
+        "sen-fin-01",
+        "sen-lin-01",
+        "sen-meas-01",
+        "sen-stat-01",
+        "sen-net-01",
+        "sen-fin-02",
+        "sen-stat-02"
+      ]
     }
   ]
 }
