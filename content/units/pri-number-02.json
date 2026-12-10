@@ -1,0 +1,68 @@
+{
+  "id": "pri-number-02",
+  "moduleId": "mod-primary",
+  "title": "Counting on: start from the next number",
+  "domain": "CK",
+  "tags": ["primary.early-number"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["F", "1"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9MFN05", "AC9M1N04"],
+    "nsw": ["MAE-CSQ-01", "MA1-CSQ-01"],
+    "vic": ["VC2M1N04"],
+    "wa": ["Year 1 Calculating with number"]
+  },
+  "aitslStandards": [],
+  "hook": "A Foundation student finds 8 add 3 by saying \"eight, nine, ten\" and answers 10. Counting on is a real step forward from counting every object, but the 8 has been counted twice: once as the amount already there and again as the first of the 3 added. The fix is about where the count starts.",
+  "coreIdeaMd": "**Counting all** means counting every object from 1. To find 8 add 3, a student counts out 8 counters, then 3 more, then counts all of them from one.\n\n**Counting on** starts from the first amount and counts only the part being added: \"eight ... nine, ten, eleven\". The starting number is not counted again. The first number said after it is the first one added.\n\nA **ten frame** shows this. It is a grid of 2 rows of 5 boxes, and each counter fills one box, so a full frame is 10. Here are 8 counters, then the same 8 with 3 more added:\n\n```visual\n{\"type\": \"ten_frame\", \"filled\": 8}\n```\n\n```visual\n{\"type\": \"ten_frame\", \"filled\": 11}\n```\n\nThe 8 counters are already there. Counting on says the numbers for the 3 new counters only: nine, ten, eleven. So 8 add 3 is 11, written $8 + 3 = 11$.\n\nA **number line** shows the same idea. It is a line with the numbers in order and equal spaces between them. Counting on is one jump for each number added, and the number you land on is the total.",
+  "workedExampleMd": "**Find $7 + 5$ by counting on.**\n\n1. Start at 7. Put a finger on 7 and say \"seven\" without counting it.\n2. Make one jump for each of the 5 numbers added, saying the number you land on: eight, nine, ten, eleven, twelve.\n\n```visual\n{\"type\": \"number_line\", \"min\": 0, \"max\": 14, \"jumps\": [{\"from\": 7, \"to\": 8, \"label\": \"+1\"}, {\"from\": 8, \"to\": 9, \"label\": \"+1\"}, {\"from\": 9, \"to\": 10, \"label\": \"+1\"}, {\"from\": 10, \"to\": 11, \"label\": \"+1\"}, {\"from\": 11, \"to\": 12, \"label\": \"+1\"}]}\n```\n\n3. There are 5 jumps, and the last number said is 12. So $7 + 5 = 12$.\n\n**In class:** have students hold up one finger for each number they say after the start. When 5 fingers are up, they stop. A student who says \"seven\" and raises a finger is counting the start again.",
+  "misconceptionIds": ["mis-count-on-includes-start"],
+  "checkItems": [
+    {
+      "id": "pri-number-02-q1",
+      "stemMd": "Find $9 + 4$ by counting on. What is the total?",
+      "type": "mcq",
+      "options": ["13", "12", "14"],
+      "answer": "13",
+      "feedbackCorrect": "Yes. Start at 9 and count on 4: ten, eleven, twelve, thirteen. So $9 + 4 = 13$.",
+      "feedbackIncorrect": "Start at 9 without counting it, then make 4 jumps on a number line: ten, eleven, twelve, thirteen. So $9 + 4 = 13$.",
+      "wrongAnswers": [
+        {
+          "answer": "12",
+          "misconceptionId": "mis-count-on-includes-start",
+          "feedback": "The 9 has been counted as the first of the 4 added: nine, ten, eleven, twelve. The 9 is already there, so the first number added is ten. Count on: ten, eleven, twelve, thirteen. $9 + 4 = 13$."
+        },
+        {
+          "answer": "14",
+          "feedback": "One number too many has been counted. Make one jump for each of the 4 numbers added, starting from 9: ten, eleven, twelve, thirteen. $9 + 4 = 13$."
+        }
+      ]
+    },
+    {
+      "id": "pri-number-02-q2",
+      "stemMd": "The ten frame shows 6 counters. Ava puts out 4 more counters. How many counters are there now?\n\n```visual\n{\"type\": \"ten_frame\", \"filled\": 6}\n```",
+      "type": "mcq",
+      "options": ["10", "9", "4"],
+      "answer": "10",
+      "feedbackCorrect": "Yes. Start at 6 and count on 4: seven, eight, nine, ten. The frame is now full, so there are 10 counters.",
+      "feedbackIncorrect": "The 6 counters are already there. Count on one number for each counter added: seven, eight, nine, ten. There are 10 counters, and the frame is full.",
+      "wrongAnswers": [
+        {
+          "answer": "9",
+          "misconceptionId": "mis-count-on-includes-start",
+          "feedback": "The 6 has been counted as one of the 4 added: six, seven, eight, nine. Start at 6 and say the next number for the first new counter: seven, eight, nine, ten. The frame is full, so there are 10."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the number of counters added, not the total. Count on from the 6 already there: seven, eight, nine, ten. There are 10 counters."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Play the cup game. Hide 8 counters under a cup and write 8 on it. Add counters one at a time and have students tap the cup and say \"eight\", then say the next number for each new counter. Swap the starting number each round. Listen for students who say the number on the cup as a count, and ask them to touch the counter they are counting.",
+  "reflectPrompt": "When your students count on to find a total such as $8 + 3$, do they say the starting number as a count or as where they start? What would the cup game show you about each student?",
+  "reviewedBy": null
+}

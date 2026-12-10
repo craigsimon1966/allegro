@@ -93,7 +93,10 @@
         "pri-groups-01",
         "pri-measure-01",
         "pri-shape-01",
-        "pri-data-01"
+        "pri-data-01",
+        "pri-number-02",
+        "pri-number-03",
+        "pri-half-01"
       ]
     },
     {
@@ -106,7 +109,9 @@
         "pri-mult-01",
         "pri-pv-01",
         "pri-meas-01",
-        "pri-chance-01"
+        "pri-chance-01",
+        "pri-meas-02",
+        "pri-sub-01"
       ]
     },
     {
