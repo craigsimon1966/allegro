@@ -1,0 +1,2 @@
+- New drawings: curves on graphs (parabolas, cubics, exponentials and hyperbolas drawn from their rule), circles with chords, tangents and marked angles, two-set Venn diagrams with shading, networks with weighted edges, and cones, square pyramids and spheres. The AI can use them in lessons too.
+- Labels on 3D solids now have a paper-coloured halo, so they stay readable where they cross an edge.

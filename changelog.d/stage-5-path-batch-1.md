@@ -1,0 +1,2 @@
+- Five Draft units for NSW Stage 5 Path outcomes in measurement and geometry: surface area of spheres and cones, volume of pyramids, cones and spheres, the area rule, congruence tests, and the angle at the centre of a circle. Each has a new misconception linked to a wrong answer.
+- New Year 10 lesson topic: geometric reasoning (congruence, similarity and circle theorems).

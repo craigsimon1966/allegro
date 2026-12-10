@@ -679,6 +679,18 @@
       }
     },
     {
+      "id": "geometry.reasoning",
+      "domain": "CK",
+      "label": "Geometric reasoning: congruence, similarity and circle theorems",
+      "yearLevels": ["10"],
+      "curriculum": {
+        "ac9": ["AC9M10SP01"],
+        "nsw": ["MA5-GEO-P-01", "MA5-GEO-P-02", "MA5-CIR-P-01"],
+        "vic": [],
+        "wa": []
+      }
+    },
+    {
       "id": "number.financial",
       "domain": "CK",
       "label": "Financial maths: earning, spending and interest",

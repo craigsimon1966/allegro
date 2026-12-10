@@ -139,6 +139,85 @@ describe('maths visuals', () => {
     );
   });
 
+  it('draws cones, pyramids and spheres, and checks each takes the right sizes', () => {
+    for (const json of [
+      '{"type":"solid","shape":"cone","size":[3,7],"labels":["3 cm","7 cm"]}',
+      '{"type":"solid","shape":"square_pyramid","size":[6,8],"labels":["6 m","8 m"]}',
+      '{"type":"solid","shape":"sphere","size":[5],"labels":["5 cm"]}',
+    ]) {
+      const r = parseVisual(json);
+      expect(r.ok, json).toBe(true);
+      if (r.ok) expect(visualSvg(r.spec).svg).toContain('stroke-dasharray');
+    }
+    const cone = parseVisual(
+      '{"type":"solid","shape":"cone","size":[3,7],"labels":["3 cm","7 cm"]}',
+    );
+    if (cone.ok)
+      expect(describeVisual(cone.spec)).toBe(
+        'Cone, radius 3 cm, height 7 cm, hidden edges dashed.',
+      );
+    expect(parseVisual('{"type":"solid","shape":"sphere","size":[5,2]}').ok).toBe(false);
+    expect(parseVisual('{"type":"solid","shape":"cone","size":[3]}').ok).toBe(false);
+  });
+
+  it('draws curves from their rule and describes them', () => {
+    const r = parseVisual(
+      '{"type":"graph","xMin":-4,"xMax":4,"yMin":-5,"yMax":10,"curves":[{"kind":"quadratic","a":1,"b":-2,"c":-3}]}',
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(visualSvg(r.spec).svg).toContain('<path d="M');
+    expect(describeVisual(r.spec)).toContain('the parabola y = x² − 2x − 3');
+    const h = parseVisual(
+      '{"type":"graph","xMin":-5,"xMax":5,"yMin":-6,"yMax":6,"curves":[{"kind":"reciprocal","a":4}]}',
+    );
+    expect(h.ok).toBe(true);
+    // The hyperbola is drawn in two pieces, either side of the asymptote.
+    if (h.ok) expect(visualSvg(h.spec).svg.match(/M\d/g)?.length).toBe(2);
+    expect(parseVisual('{"type":"graph","curves":[{"kind":"exponential","a":1,"b":-2}]}').ok).toBe(
+      false,
+    );
+  });
+
+  it('draws a circle with chords, a tangent and marked angles at named points', () => {
+    const r = parseVisual(
+      '{"type":"circle","points":[{"at":30,"label":"A"},{"at":150,"label":"B"},{"at":270,"label":"C"}],"centre":"O","segments":[["A","C"],["B","C"],["O","A"],["O","B"]],"angles":[{"at":"O","from":"A","to":"B","text":"2x"},{"at":"C","from":"A","to":"B","text":"x"}]}',
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(visualSvg(r.spec).svg).toContain('>2x<');
+    expect(describeVisual(r.spec)).toContain('angle AOB marked 2x; angle ACB marked x');
+    expect(
+      parseVisual('{"type":"circle","points":[{"at":0,"label":"A"}],"segments":[["A","Z"]]}').ok,
+    ).toBe(false);
+  });
+
+  it('draws a two-set Venn diagram with counts and shading', () => {
+    const r = parseVisual(
+      '{"type":"venn","sets":["Sport","Music"],"regions":{"a":"22","ab":"14","b":"9","none":"15"},"shade":["ab"]}',
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(visualSvg(r.spec).svg).toContain('>14<');
+    expect(describeVisual(r.spec)).toBe(
+      'Venn diagram of Sport and Music: Sport only 22, both 14, Music only 9, neither 15; shaded: both.',
+    );
+  });
+
+  it('draws a network with weighted edges', () => {
+    const r = parseVisual(
+      '{"type":"network","vertices":[{"label":"A","x":0,"y":2},{"label":"B","x":3,"y":4},{"label":"C","x":3,"y":0}],"edges":[{"from":"A","to":"B","label":"2"},{"from":"A","to":"C","label":"5"},{"from":"B","to":"C"}]}',
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(describeVisual(r.spec)).toBe('Network with vertices A, B, C; edges AB (2), AC (5), BC.');
+    expect(
+      parseVisual(
+        '{"type":"network","vertices":[{"label":"A","x":0,"y":0},{"label":"B","x":1,"y":1}],"edges":[{"from":"A","to":"A"}]}',
+      ).ok,
+    ).toBe(false);
+  });
+
   it('draws a ratio table with the moves above and below', () => {
     const r = parseVisual(
       '{"type":"ratio_table","rows":[{"label":"kg","values":["3","1","5"]},{"label":"Cost ($)","values":["7.50","2.50","12.50"]}],"arrows":[{"from":0,"to":1,"label":"÷3"},{"from":1,"to":2,"label":"×5"}]}',

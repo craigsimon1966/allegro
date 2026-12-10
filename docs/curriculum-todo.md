@@ -195,13 +195,14 @@ Victorian Curriculum 2.0 codes (VCAA) and WA Curriculum entries (SCSA) were adde
 
 ### Stage 5 topics waiting on Victorian and WA entries (10 Dec 2026)
 
-These three Year 9 and 10 topics were added for the Stage 5 set. Victoria's and WA's lists in Allegro hold only the entries already in use, and their source documents can't be downloaded from the build machine, so the matching entries need to be extracted the same way as before (docs/vic-wa-curriculum-source.md). Until then, a teacher in Victoria or WA does not see the topic in Plan a lesson.
+These Year 9 and 10 topics were added for the Stage 5 set. Victoria's and WA's lists in Allegro hold only the entries already in use, and their source documents can't be downloaded from the build machine, so the matching entries need to be extracted the same way as before (docs/vic-wa-curriculum-source.md). Until then, a teacher in Victoria or WA does not see the topic in Plan a lesson.
 
 | Topic              | Years | Victorian Curriculum 2.0                                       | WA Curriculum |
 | ------------------ | ----- | -------------------------------------------------------------- | ------------- |
 | measurement.solids | 9, 10 | needed (surface area, volume, measurement error)               | needed        |
 | number.financial   | 9, 10 | VC2M9A06, VC2M10A15 (already in the list)                      | needed        |
 | number.real        | 9, 10 | needed (real numbers, scientific notation, logarithmic scales) | needed        |
+| geometry.reasoning | 10    | needed (deductive reasoning with plane shapes)                 | needed        |
 
 ### Worth a look
 

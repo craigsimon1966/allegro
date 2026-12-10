@@ -1,0 +1,69 @@
+{
+  "id": "sec-arearule-01",
+  "moduleId": "mod-years-9-10",
+  "title": "The area rule: use the angle between the sides",
+  "domain": "CK",
+  "tags": ["measurement.trigonometry"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": [],
+    "nsw": ["MA5-TRG-P-01"]
+  },
+  "aitslStandards": [],
+  "hook": "Give Year 10 students $A = \\frac{1}{2}ab \\sin C$ and a triangle with two sides and two angles marked, and many pick whichever angle is nearest. The rule works only with the angle between the two sides, and drawing the height shows why.",
+  "coreIdeaMd": "When a triangle has no right angle, its height can come from trigonometry. If sides $a$ and $b$ meet at angle $C$, the height onto side $a$ is $b \\sin C$, so:\n\n$A = \\frac{1}{2}ab \\sin C$\n\n$C$ must be the **included angle**: the angle between the two sides you use. Any other angle gives a wrong height.\n\nCheck: for a right angle, $\\sin 90° = 1$ and the rule becomes $\\frac{1}{2} \\times$ base $\\times$ height.",
+  "workedExampleMd": "**Find the area of triangle ABC, to one decimal place.**\n\n```visual\n{\"type\": \"triangle\", \"angles\": [40, 46.55, 93.45], \"vertices\": [\"A\", \"B\", \"C\"], \"sides\": [\"\", \"8 cm\", \"11 cm\"], \"angleLabels\": [\"40°\", \"\", \"\"], \"rotate\": 10}\n```\n\n1. The sides 8 cm and 11 cm meet at A, where the angle is 40°. So 40° is the included angle.\n2. $A = \\frac{1}{2} \\times 8 \\times 11 \\times \\sin 40°$.\n3. $A = 44 \\sin 40° \\approx 28.3$ cm².\n\n**In class:** have students trace the two sides with two fingers. The angle where the fingers meet is the one to use.",
+  "misconceptionIds": ["mis-area-rule-not-included"],
+  "checkItems": [
+    {
+      "id": "sec-arearule-01-q1",
+      "stemMd": "Find the area of triangle PQR, to one decimal place.\n\n```visual\n{\"type\": \"triangle\", \"angles\": [120, 22.85, 37.15], \"vertices\": [\"P\", \"Q\", \"R\"], \"sides\": [\"\", \"9 cm\", \"14 cm\"], \"angleLabels\": [\"120°\", \"\", \"\"]}\n```",
+      "type": "mcq",
+      "options": ["54.6 cm²", "109.1 cm²", "63.0 cm²"],
+      "answer": "54.6 cm²",
+      "feedbackCorrect": "Yes. $A = \\frac{1}{2} \\times 9 \\times 14 \\times \\sin 120° = 63 \\sin 120° \\approx 54.6$ cm².",
+      "feedbackIncorrect": "The 120° angle is between the 9 cm and 14 cm sides: $A = \\frac{1}{2} \\times 9 \\times 14 \\times \\sin 120° \\approx 54.6$ cm².",
+      "wrongAnswers": [
+        {
+          "answer": "109.1 cm²",
+          "feedback": "That leaves out the $\\frac{1}{2}$. $A = \\frac{1}{2} \\times 9 \\times 14 \\times \\sin 120° \\approx 54.6$ cm²."
+        },
+        {
+          "answer": "63.0 cm²",
+          "feedback": "That is $\\frac{1}{2} \\times 9 \\times 14$ without $\\sin 120°$. The sides are not at right angles, so multiply by $\\sin 120°$: about 54.6 cm²."
+        }
+      ]
+    },
+    {
+      "id": "sec-arearule-01-q2",
+      "stemMd": "In $A = \\frac{1}{2}ab \\sin C$, which angle is $C$?",
+      "type": "mcq",
+      "options": [
+        "The angle between sides a and b",
+        "Any angle of the triangle",
+        "The angle opposite side a"
+      ],
+      "answer": "The angle between sides a and b",
+      "feedbackCorrect": "Yes. $C$ is the included angle, between the two sides used. That makes $b \\sin C$ the height onto side $a$.",
+      "feedbackIncorrect": "$C$ must be the angle between sides $a$ and $b$ (the included angle).",
+      "wrongAnswers": [
+        {
+          "answer": "Any angle of the triangle",
+          "misconceptionId": "mis-area-rule-not-included",
+          "feedback": "Only the angle between the two sides works. With any other angle, $b \\sin C$ is not the height and the area comes out wrong."
+        },
+        {
+          "answer": "The angle opposite side a",
+          "feedback": "The angle opposite side $a$ is not between $a$ and $b$. Use the angle where sides $a$ and $b$ meet."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give pairs triangles with three sides and three angles labelled. For each, they choose two sides, name the included angle and find the area. Do different choices give the same area?",
+  "reflectPrompt": "How do your students decide which angle to use in a trigonometry rule? How could drawing the height help?",
+  "reviewedBy": null
+}

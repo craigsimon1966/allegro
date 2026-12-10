@@ -139,12 +139,33 @@ const Graph = z
       .array(z.object({ x: num, y: num, label: label.optional() }))
       .max(10)
       .default([]),
+    /**
+     * Curves, drawn from their rule: quadratic y = ax² + bx + c, cubic y = ax³ + bx² + cx + d,
+     * exponential y = a × bˣ + c (b > 0) and reciprocal (hyperbola) y = a / (x − b) + c.
+     */
+    curves: z
+      .array(
+        z.object({
+          kind: z.enum(['quadratic', 'cubic', 'exponential', 'reciprocal']),
+          a: num,
+          b: num.default(0),
+          c: num.default(0),
+          d: num.default(0),
+          label: label.optional(),
+        }),
+      )
+      .max(3)
+      .default([]),
     xLabel: label.optional(),
     yLabel: label.optional(),
   })
   .refine(
     (g) => g.xMax > g.xMin && g.yMax > g.yMin && g.xMax - g.xMin <= 30 && g.yMax - g.yMin <= 40,
     'Axes must be small enough to read',
+  )
+  .refine(
+    (g) => g.curves.every((c) => c.kind !== 'exponential' || c.b > 0),
+    'An exponential curve needs a base b greater than 0',
   );
 
 /**
@@ -176,21 +197,105 @@ const RatioTable = z
  * at the front) is [base, length, height], and a cylinder is [radius, height]. `labels` follow
  * the same order; use "" to leave one out.
  */
+/** What each size of a solid means, in order. */
+export const SOLID_SIZES = {
+  rectangular_prism: ['length', 'depth', 'height'],
+  triangular_prism: ['base', 'length', 'height'],
+  cylinder: ['radius', 'height'],
+  cone: ['radius', 'height', 'slant height'],
+  square_pyramid: ['base', 'height'],
+  sphere: ['radius'],
+} as const;
+
 const Solid = z
   .object({
     type: z.literal('solid'),
-    shape: z.enum(['rectangular_prism', 'triangular_prism', 'cylinder']),
-    size: z.array(num.positive().max(1000)).min(2).max(3),
+    shape: z.enum([
+      'rectangular_prism',
+      'triangular_prism',
+      'cylinder',
+      'cone',
+      'square_pyramid',
+      'sphere',
+    ]),
+    size: z.array(num.positive().max(1000)).min(1).max(3),
     labels: z.array(label).max(3).optional(),
   })
   .refine(
-    (v) => v.size.length === (v.shape === 'cylinder' ? 2 : 3),
-    'A cylinder takes [radius, height]; a prism takes three sizes',
+    (v) => v.size.length === Math.min(SOLID_SIZES[v.shape].length, v.shape === 'cone' ? 2 : 3),
+    'Give the sizes the shape needs: a prism takes three, a cylinder, cone or pyramid two, a sphere one',
   )
   .refine(
     (v) => Math.max(...v.size) / Math.min(...v.size) <= 8,
     'Sizes must be within 8 times of each other to draw',
   );
+
+const Circle = z
+  .object({
+    type: z.literal('circle'),
+    /** Points on the circle: where (degrees anticlockwise from the right) and a short label. */
+    points: z
+      .array(z.object({ at: num, label }))
+      .max(6)
+      .default([]),
+    /** The centre's label, e.g. "O". Leave it out to hide the centre. */
+    centre: label.optional(),
+    /** Straight lines between named points (or the centre): chords, radii and diameters. */
+    segments: z
+      .array(z.tuple([label, label]))
+      .max(8)
+      .default([]),
+    /** A tangent line touching the circle at this named point. */
+    tangentAt: label.optional(),
+    /** Marked angles: the angle at one named point between the lines to two others. */
+    angles: z
+      .array(z.object({ at: label, from: label, to: label, text: label }))
+      .max(3)
+      .default([]),
+  })
+  .refine((v) => {
+    const names = new Set([...v.points.map((q) => q.label), ...(v.centre ? [v.centre] : [])]);
+    return (
+      v.segments.every(([a, b]) => names.has(a) && names.has(b)) &&
+      v.angles.every((a) => names.has(a.at) && names.has(a.from) && names.has(a.to)) &&
+      (!v.tangentAt || v.points.some((q) => q.label === v.tangentAt))
+    );
+  }, 'Every line and angle must join named points');
+
+const VENN_REGIONS = ['a', 'b', 'ab', 'none'] as const;
+const Venn = z.object({
+  type: z.literal('venn'),
+  /** The two sets' names, e.g. ["Sport", "Music"]. */
+  sets: z.tuple([label, label]),
+  /** What to write in each region: a = first set only, b = second only, ab = both, none = neither. */
+  regions: z
+    .object({
+      a: label.optional(),
+      b: label.optional(),
+      ab: label.optional(),
+      none: label.optional(),
+    })
+    .default({}),
+  shade: z.array(z.enum(VENN_REGIONS)).max(4).default([]),
+});
+
+const Network = z
+  .object({
+    type: z.literal('network'),
+    /** Vertices with a label and a position on a 0 to 10 grid (x across, y up). */
+    vertices: z
+      .array(z.object({ label, x: num.min(0).max(10), y: num.min(0).max(10) }))
+      .min(2)
+      .max(9),
+    edges: z
+      .array(z.object({ from: label, to: label, label: label.optional() }))
+      .min(1)
+      .max(16),
+  })
+  .refine((v) => {
+    const names = new Set(v.vertices.map((q) => q.label));
+    return v.edges.every((e) => names.has(e.from) && names.has(e.to) && e.from !== e.to);
+  }, 'Every edge must join two different named vertices');
 
 export const VisualSpecSchema = z.union([
   BarModel,
@@ -203,6 +308,9 @@ export const VisualSpecSchema = z.union([
   Triangle,
   RatioTable,
   Solid,
+  Circle,
+  Venn,
+  Network,
 ]);
 export type VisualSpec = z.infer<typeof VisualSpecSchema>;
 
@@ -464,6 +572,39 @@ function idFor(v: unknown): string {
   return `plot${(h >>> 0).toString(36)}`;
 }
 
+type Curve = z.infer<typeof Graph>['curves'][number];
+
+function curveFn(c: Curve): (x: number) => number {
+  if (c.kind === 'quadratic') return (x) => c.a * x * x + c.b * x + c.c;
+  if (c.kind === 'cubic') return (x) => c.a * x ** 3 + c.b * x * x + c.c * x + c.d;
+  if (c.kind === 'exponential') return (x) => c.a * c.b ** x + c.c;
+  return (x) => (x === c.b ? NaN : c.a / (x - c.b) + c.c);
+}
+
+/** "3x² − 2x + 1" from coefficients, highest power first, leaving out zero terms. */
+function polyText(coefs: number[]): string {
+  const deg = coefs.length - 1;
+  const parts: string[] = [];
+  coefs.forEach((k, i) => {
+    const pow = deg - i;
+    if (k === 0) return;
+    const v = pow === 0 ? fmt(Math.abs(k)) : Math.abs(k) === 1 ? '' : fmt(Math.abs(k));
+    const term = `${v}${pow === 0 ? '' : pow === 1 ? 'x' : pow === 2 ? 'x²' : 'x³'}`;
+    parts.push(parts.length === 0 ? (k < 0 ? `−${term}` : term) : `${k < 0 ? '−' : '+'} ${term}`);
+  });
+  return parts.join(' ') || '0';
+}
+
+function curveText(c: Curve): string {
+  if (c.kind === 'quadratic') return `the parabola y = ${polyText([c.a, c.b, c.c])}`;
+  if (c.kind === 'cubic') return `the cubic y = ${polyText([c.a, c.b, c.c, c.d])}`;
+  const tail = c.c === 0 ? '' : ` ${c.c < 0 ? '−' : '+'} ${fmt(Math.abs(c.c))}`;
+  if (c.kind === 'exponential')
+    return `the exponential curve y = ${c.a === 1 ? '' : `${fmt(c.a)} × `}${fmt(c.b)}ˣ${tail}`;
+  const den = c.b === 0 ? 'x' : `(x ${c.b < 0 ? '+' : '−'} ${fmt(Math.abs(c.b))})`;
+  return `the hyperbola y = ${fmt(c.a)} / ${den}${tail}`;
+}
+
 function graph(v: z.infer<typeof Graph>, p: Palette): Drawn {
   const cid = idFor(v);
   // Each axis gets its own scale so a steep line still fits a readable, landscape-ish box.
@@ -536,6 +677,44 @@ function graph(v: z.infer<typeof Graph>, p: Palette): Drawn {
         }),
       );
     }
+  }
+  for (const cv of v.curves) {
+    const f = curveFn(cv);
+    const n = 240;
+    const span = v.yMax - v.yMin;
+    let d = '';
+    let prev: number | null = null;
+    let labelAt: { x: number; y: number } | null = null;
+    for (let i = 0; i <= n; i++) {
+      const x = v.xMin + ((v.xMax - v.xMin) * i) / n;
+      const y = f(x);
+      // Break the path at an asymptote or where the curve leaves the grid by a long way.
+      const gap =
+        !Number.isFinite(y) ||
+        y > v.yMax + span ||
+        y < v.yMin - span ||
+        (cv.kind === 'reciprocal' &&
+          prev !== null &&
+          Math.sign(x - cv.b) !== Math.sign(prev - cv.b));
+      if (gap) {
+        prev = null;
+        continue;
+      }
+      d += `${prev === null ? 'M' : 'L'}${sx(x).toFixed(1)} ${sy(y).toFixed(1)}`;
+      prev = x;
+      if (y <= v.yMax - 0.5 && y >= v.yMin + 0.5 && x <= v.xMax - 0.5) labelAt = { x, y };
+    }
+    out.push(
+      `<path d="${d}" fill="none" stroke="${p.line}" stroke-width="2.5" clip-path="url(#${cid})"/>`,
+    );
+    if (cv.label && labelAt)
+      out.push(
+        text(p, sx(labelAt.x) - 6, sy(labelAt.y) - 10, cv.label, {
+          anchor: 'end',
+          fill: p.line,
+          bold: true,
+        }),
+      );
   }
   for (const pt of v.points) {
     out.push(`<circle cx="${sx(pt.x)}" cy="${sy(pt.y)}" r="5" fill="${p.accent}"/>`);
@@ -740,7 +919,13 @@ function solid(v: z.infer<typeof Solid>, p: Palette): Drawn {
     dy: number;
     anchor: 'start' | 'middle' | 'end';
   }[] = [];
-  const marks: Pt[][] = [];
+  const marks: Pt[] = [];
+  /** Circles seen at an angle: "full" is all seen, "base" has its far half hidden. */
+  const ellipses: { c: Pt; r: number; mode: 'full' | 'base' }[] = [];
+  const dots: Pt[] = [];
+  /** Extra points the drawing must fit around (the outline of a sphere). */
+  const extents: Pt[] = [];
+  const squash = 0.3;
   if (v.shape === 'rectangular_prism') {
     const [L, D, H] = v.size as [number, number, number];
     const o = back(D);
@@ -784,7 +969,7 @@ function solid(v: z.infer<typeof Solid>, p: Palette): Drawn {
       { a: b[0]!, b: b[1]!, hidden: true },
       { a: b[0]!, b: b[2]!, hidden: true },
     );
-    marks.push([{ x: 0, y: 0 }]);
+    marks.push({ x: 0, y: 0 });
     labels.push({ at: { x: B / 2, y: 0 }, text: lab(0), dx: 0, dy: 22, anchor: 'middle' });
     labels.push({
       at: add(f[1]!, { x: o.x / 2, y: o.y / 2 }),
@@ -794,29 +979,109 @@ function solid(v: z.infer<typeof Solid>, p: Palette): Drawn {
       anchor: 'start',
     });
     labels.push({ at: { x: 0, y: H / 2 }, text: lab(2), dx: -10, dy: 5, anchor: 'end' });
-  } else {
+  } else if (v.shape === 'cylinder') {
     const [R, H] = v.size as [number, number];
     segs.push(
       { a: { x: 0, y: 0 }, b: { x: 0, y: H } },
       { a: { x: 2 * R, y: 0 }, b: { x: 2 * R, y: H } },
+      { a: { x: R, y: H }, b: { x: 2 * R, y: H } },
     );
-    segs.push({ a: { x: R, y: H }, b: { x: 2 * R, y: H } });
-    labels.push({ at: { x: 1.5 * R, y: H }, text: lab(0), dx: 0, dy: -8, anchor: 'middle' });
+    ellipses.push(
+      { c: { x: R, y: H }, r: R, mode: 'full' },
+      { c: { x: R, y: 0 }, r: R, mode: 'base' },
+    );
+    dots.push({ x: R, y: H });
+    // The radius label sits above the top ellipse, clear of its edge.
+    labels.push({
+      at: { x: 1.5 * R, y: H + R * squash },
+      text: lab(0),
+      dx: 0,
+      dy: -8,
+      anchor: 'middle',
+    });
     labels.push({ at: { x: 2 * R, y: H / 2 }, text: lab(1), dx: 10, dy: 5, anchor: 'start' });
+  } else if (v.shape === 'cone') {
+    const [R, H] = v.size as [number, number];
+    const apex = { x: R, y: H };
+    segs.push(
+      { a: { x: 0, y: 0 }, b: apex },
+      { a: { x: 2 * R, y: 0 }, b: apex },
+      { a: { x: R, y: 0 }, b: { x: 2 * R, y: 0 } },
+      { a: { x: R, y: 0 }, b: apex, hidden: true },
+    );
+    ellipses.push({ c: { x: R, y: 0 }, r: R, mode: 'base' });
+    dots.push({ x: R, y: 0 });
+    marks.push({ x: R, y: 0 });
+    labels.push({
+      at: { x: 1.5 * R, y: -R * squash },
+      text: lab(0),
+      dx: 0,
+      dy: 20,
+      anchor: 'middle',
+    });
+    labels.push({ at: { x: R, y: H / 3 }, text: lab(1), dx: 8, dy: 5, anchor: 'start' });
+    labels.push({ at: { x: 1.5 * R, y: H / 2 }, text: lab(2), dx: 12, dy: 0, anchor: 'start' });
+  } else if (v.shape === 'square_pyramid') {
+    const [B, H] = v.size as [number, number];
+    const o = back(B);
+    const f0 = { x: 0, y: 0 };
+    const f1 = { x: B, y: 0 };
+    const b0 = o;
+    const b1 = add(f1, o);
+    const centre = { x: B / 2 + o.x / 2, y: o.y / 2 };
+    const apex = add(centre, { x: 0, y: H });
+    segs.push(
+      { a: f0, b: f1 },
+      { a: f1, b: b1 },
+      { a: f0, b: apex },
+      { a: f1, b: apex },
+      { a: b1, b: apex },
+      { a: f0, b: b0, hidden: true },
+      { a: b0, b: b1, hidden: true },
+      { a: b0, b: apex, hidden: true },
+      { a: centre, b: apex, hidden: true },
+    );
+    marks.push(centre);
+    labels.push({ at: { x: B / 2, y: 0 }, text: lab(0), dx: 0, dy: 22, anchor: 'middle' });
+    labels.push({
+      at: add(centre, { x: 0, y: H / 4 }),
+      text: lab(1),
+      dx: 6,
+      dy: 5,
+      anchor: 'start',
+    });
+  } else {
+    const [R] = v.size as [number];
+    segs.push({ a: { x: 0, y: 0 }, b: { x: R, y: 0 } });
+    ellipses.push({ c: { x: 0, y: 0 }, r: R, mode: 'base' });
+    dots.push({ x: 0, y: 0 });
+    extents.push({ x: -R, y: -R }, { x: R, y: R });
+    labels.push({ at: { x: R / 2, y: 0 }, text: lab(0), dx: 0, dy: -8, anchor: 'middle' });
   }
   // Fit the drawing in about 300 by 200, with room for labels.
-  const pts = segs.flatMap((s) => [s.a, s.b]);
-  const isCyl = v.shape === 'cylinder';
-  const r0 = isCyl ? (v.size[0] as number) * 0.3 : 0;
+  const pts = [
+    ...segs.flatMap((sg) => [sg.a, sg.b]),
+    ...extents,
+    ...ellipses.flatMap((e) => [
+      { x: e.c.x - e.r, y: e.c.y - e.r * squash },
+      { x: e.c.x + e.r, y: e.c.y + e.r * squash },
+    ]),
+  ];
   const minX = Math.min(...pts.map((q) => q.x));
   const maxX = Math.max(...pts.map((q) => q.x));
-  const minY = Math.min(...pts.map((q) => q.y)) - r0;
-  const maxY = Math.max(...pts.map((q) => q.y)) + r0;
+  const minY = Math.min(...pts.map((q) => q.y));
+  const maxY = Math.max(...pts.map((q) => q.y));
   const k = Math.min(300 / (maxX - minX || 1), 200 / (maxY - minY || 1));
   const padX = 80;
   const padY = 44;
   const map = (q: Pt): Pt => ({ x: padX + (q.x - minX) * k, y: padY + (maxY - q.y) * k });
   const out: string[] = [];
+  if (v.shape === 'sphere') {
+    const c = map({ x: 0, y: 0 });
+    out.push(
+      `<circle cx="${c.x}" cy="${c.y}" r="${(v.size[0] as number) * k}" fill="none" stroke="${p.ink}" stroke-width="2"/>`,
+    );
+  }
   for (const sg of segs) {
     const a = map(sg.a);
     const b = map(sg.b);
@@ -832,26 +1097,27 @@ function solid(v: z.infer<typeof Solid>, p: Palette): Drawn {
       ),
     );
   }
-  if (isCyl) {
-    const [R, H] = v.size as [number, number];
-    const top = map({ x: R, y: H });
-    const bot = map({ x: R, y: 0 });
-    const rx = R * k;
-    const ry = R * 0.3 * k;
-    out.push(
-      `<ellipse cx="${top.x}" cy="${top.y}" rx="${rx}" ry="${ry}" fill="none" stroke="${p.ink}" stroke-width="2"/>`,
-    );
-    // The near half of the base is seen; the far half is hidden.
-    out.push(
-      `<path d="M${bot.x - rx} ${bot.y} A${rx} ${ry} 0 0 0 ${bot.x + rx} ${bot.y}" fill="none" stroke="${p.ink}" stroke-width="2"/>`,
-    );
-    out.push(
-      `<path d="M${bot.x - rx} ${bot.y} A${rx} ${ry} 0 0 1 ${bot.x + rx} ${bot.y}" fill="none" stroke="${p.muted}" stroke-width="1.5"${dash}/>`,
-    );
-    out.push(`<circle cx="${top.x}" cy="${top.y}" r="3" fill="${p.ink}"/>`);
+  for (const e of ellipses) {
+    const c = map(e.c);
+    const rx = e.r * k;
+    const ry = e.r * squash * k;
+    if (e.mode === 'full')
+      out.push(
+        `<ellipse cx="${c.x}" cy="${c.y}" rx="${rx}" ry="${ry}" fill="none" stroke="${p.ink}" stroke-width="2"/>`,
+      );
+    else
+      // The near half is seen; the far half is hidden.
+      out.push(
+        `<path d="M${c.x - rx} ${c.y} A${rx} ${ry} 0 0 0 ${c.x + rx} ${c.y}" fill="none" stroke="${p.ink}" stroke-width="2"/>`,
+        `<path d="M${c.x - rx} ${c.y} A${rx} ${ry} 0 0 1 ${c.x + rx} ${c.y}" fill="none" stroke="${p.muted}" stroke-width="1.5"${dash}/>`,
+      );
+  }
+  for (const d of dots) {
+    const c = map(d);
+    out.push(`<circle cx="${c.x}" cy="${c.y}" r="3" fill="${p.ink}"/>`);
   }
   for (const m of marks) {
-    const c = map(m[0]!);
+    const c = map(m);
     out.push(
       `<path d="M${c.x + 12} ${c.y} L${c.x + 12} ${c.y - 12} L${c.x} ${c.y - 12}" fill="none" stroke="${p.ink}" stroke-width="1.5"/>`,
     );
@@ -859,13 +1125,170 @@ function solid(v: z.infer<typeof Solid>, p: Palette): Drawn {
   for (const l of labels) {
     if (!l.text) continue;
     const q = map(l.at);
-    // A cylinder's radius label sits above the top ellipse, clear of its edge.
-    const dy = isCyl && l === labels[0] ? -r0 * k - 8 : l.dy;
-    out.push(text(p, q.x + l.dx, q.y + dy, l.text, { size: 14, anchor: l.anchor }));
+    // A halo in the paper colour keeps a label readable where it crosses an edge.
+    const halo = p.paper === 'transparent' ? 'var(--surface)' : p.paper;
+    out.push(
+      text(p, q.x + l.dx, q.y + l.dy, l.text, { size: 14, anchor: l.anchor }).replace(
+        /<text /g,
+        `<text stroke="${halo}" stroke-width="4" paint-order="stroke" `,
+      ),
+    );
   }
   return {
     width: (maxX - minX) * k + 2 * padX,
     height: (maxY - minY) * k + 2 * padY + 10,
+    body: out.join(''),
+  };
+}
+
+function circle(v: z.infer<typeof Circle>, p: Palette): Drawn {
+  const R = 110;
+  const pad = 60;
+  const cx = pad + R;
+  const cy = pad + R;
+  const pos = new Map<string, { x: number; y: number }>();
+  for (const q of v.points) {
+    const t = (q.at * Math.PI) / 180;
+    pos.set(q.label, { x: cx + R * Math.cos(t), y: cy - R * Math.sin(t) });
+  }
+  if (v.centre) pos.set(v.centre, { x: cx, y: cy });
+  const out: string[] = [
+    `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${p.ink}" stroke-width="2"/>`,
+  ];
+  if (v.tangentAt) {
+    const q = pos.get(v.tangentAt)!;
+    // Perpendicular to the radius at the point.
+    const ux = (q.x - cx) / R;
+    const uy = (q.y - cy) / R;
+    out.push(line(p.ink, q.x - uy * 100, q.y + ux * 100, q.x + uy * 100, q.y - ux * 100, 2));
+  }
+  for (const [a, b] of v.segments) {
+    const A = pos.get(a)!;
+    const B = pos.get(b)!;
+    out.push(line(p.ink, A.x, A.y, B.x, B.y, 2));
+  }
+  for (const an of v.angles) {
+    const V = pos.get(an.at)!;
+    const A = pos.get(an.from)!;
+    const B = pos.get(an.to)!;
+    let t1 = Math.atan2(A.y - V.y, A.x - V.x);
+    let t2 = Math.atan2(B.y - V.y, B.x - V.x);
+    // Mark the smaller angle between the two lines.
+    let diff = t2 - t1;
+    while (diff > Math.PI) diff -= 2 * Math.PI;
+    while (diff < -Math.PI) diff += 2 * Math.PI;
+    if (diff < 0) [t1, t2, diff] = [t2, t1, -diff];
+    const r = 24;
+    const x1 = V.x + r * Math.cos(t1);
+    const y1 = V.y + r * Math.sin(t1);
+    const x2 = V.x + r * Math.cos(t1 + diff);
+    const y2 = V.y + r * Math.sin(t1 + diff);
+    out.push(
+      `<path d="M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}" fill="none" stroke="${p.line}" stroke-width="2"/>`,
+    );
+    const tm = t1 + diff / 2;
+    out.push(
+      text(p, V.x + 42 * Math.cos(tm), V.y + 42 * Math.sin(tm) + 5, an.text, {
+        size: 14,
+        fill: p.line,
+        bold: true,
+      }),
+    );
+  }
+  for (const q of v.points) {
+    const P = pos.get(q.label)!;
+    out.push(`<circle cx="${P.x}" cy="${P.y}" r="3.5" fill="${p.ink}"/>`);
+    const t = (q.at * Math.PI) / 180;
+    out.push(
+      text(p, cx + (R + 20) * Math.cos(t), cy - (R + 20) * Math.sin(t) + 5, q.label, {
+        size: 15,
+        bold: true,
+      }),
+    );
+  }
+  if (v.centre) {
+    out.push(`<circle cx="${cx}" cy="${cy}" r="3.5" fill="${p.ink}"/>`);
+    out.push(text(p, cx - 10, cy + 20, v.centre, { size: 15, bold: true, anchor: 'end' }));
+  }
+  return { width: 2 * (pad + R), height: 2 * (pad + R), body: out.join('') };
+}
+
+function venn(v: z.infer<typeof Venn>, p: Palette): Drawn {
+  const id = idFor(v);
+  const W = 380;
+  const H = 240;
+  const r = 82;
+  const A = { x: 145, y: 130 };
+  const B = { x: 235, y: 130 };
+  const circ = (c: { x: number; y: number }, fill: string, extra = '') =>
+    `<circle cx="${c.x}" cy="${c.y}" r="${r}" fill="${fill}"${extra}/>`;
+  const out: string[] = [
+    `<defs><clipPath id="${id}a">${circ(A, 'black')}</clipPath><clipPath id="${id}b">${circ(B, 'black')}</clipPath>` +
+      `<mask id="${id}ma"><rect width="${W}" height="${H}" fill="black"/>${circ(A, 'white')}${circ(B, 'black')}</mask>` +
+      `<mask id="${id}mb"><rect width="${W}" height="${H}" fill="black"/>${circ(B, 'white')}${circ(A, 'black')}</mask>` +
+      `<mask id="${id}mn"><rect width="${W}" height="${H}" fill="white"/>${circ(A, 'black')}${circ(B, 'black')}</mask></defs>`,
+  ];
+  const box = `<rect x="10" y="30" width="${W - 20}" height="${H - 40}"`;
+  for (const s of v.shade) {
+    if (s === 'a') out.push(`${box} fill="${p.fill}" mask="url(#${id}ma)"/>`);
+    if (s === 'b') out.push(`${box} fill="${p.fill}" mask="url(#${id}mb)"/>`);
+    if (s === 'none') out.push(`${box} fill="${p.fill}" mask="url(#${id}mn)"/>`);
+    if (s === 'ab') out.push(circ(A, p.fill, ` clip-path="url(#${id}b)"`));
+  }
+  out.push(`${box} fill="none" stroke="${p.ink}" stroke-width="1.5"/>`);
+  out.push(circ(A, 'none', ` stroke="${p.ink}" stroke-width="2"`));
+  out.push(circ(B, 'none', ` stroke="${p.ink}" stroke-width="2"`));
+  out.push(
+    text(p, A.x - 40, 22, v.sets[0], { size: 14, bold: true }),
+    text(p, B.x + 40, 22, v.sets[1], { size: 14, bold: true }),
+  );
+  const reg = v.regions;
+  if (reg.a) out.push(text(p, A.x - 38, A.y + 6, reg.a, { size: 16 }));
+  if (reg.ab) out.push(text(p, (A.x + B.x) / 2, A.y + 6, reg.ab, { size: 16 }));
+  if (reg.b) out.push(text(p, B.x + 38, B.y + 6, reg.b, { size: 16 }));
+  if (reg.none) out.push(text(p, W - 30, H - 22, reg.none, { size: 16, anchor: 'end' }));
+  return { width: W, height: H, body: out.join('') };
+}
+
+function network(v: z.infer<typeof Network>, p: Palette): Drawn {
+  const u = 34;
+  const pad = 36;
+  const xs = v.vertices.map((q) => q.x);
+  const ys = v.vertices.map((q) => q.y);
+  const minX = Math.min(...xs);
+  const maxY = Math.max(...ys);
+  const at = new Map(
+    v.vertices.map((q) => [q.label, { x: pad + (q.x - minX) * u, y: pad + (maxY - q.y) * u }]),
+  );
+  const out: string[] = [];
+  for (const e of v.edges) {
+    const A = at.get(e.from)!;
+    const B = at.get(e.to)!;
+    out.push(line(p.ink, A.x, A.y, B.x, B.y, 2));
+    if (e.label) {
+      // Beside the middle of the edge, on its upper or left side.
+      const len = Math.hypot(B.x - A.x, B.y - A.y) || 1;
+      let nx = -(B.y - A.y) / len;
+      let ny = (B.x - A.x) / len;
+      if (ny > 0 || (ny === 0 && nx > 0)) [nx, ny] = [-nx, -ny];
+      out.push(
+        text(p, (A.x + B.x) / 2 + nx * 12, (A.y + B.y) / 2 + ny * 12 + 5, e.label, {
+          size: 13,
+          fill: p.line,
+          bold: true,
+        }),
+      );
+    }
+  }
+  for (const [name, q] of at) {
+    out.push(
+      `<circle cx="${q.x}" cy="${q.y}" r="12" fill="${p.paper === 'transparent' ? 'var(--surface)' : p.paper}" stroke="${p.ink}" stroke-width="2"/>`,
+    );
+    out.push(text(p, q.x, q.y + 5, name, { size: 13, bold: true }));
+  }
+  return {
+    width: pad * 2 + (Math.max(...xs) - minX) * u,
+    height: pad * 2 + (maxY - Math.min(...ys)) * u,
     body: out.join(''),
   };
 }
@@ -918,18 +1341,15 @@ export function describeVisual(v: VisualSpec): string {
         .map((a) => `, ${a.label} from column ${a.from + 1} to column ${a.to + 1} in both rows`)
         .join('')}.`;
     case 'solid': {
-      const name =
-        v.shape === 'rectangular_prism'
-          ? 'Rectangular prism'
-          : v.shape === 'triangular_prism'
-            ? 'Triangular prism with a right-angled triangle at each end'
-            : 'Cylinder';
-      const parts =
-        v.shape === 'cylinder'
-          ? ['radius', 'height']
-          : v.shape === 'rectangular_prism'
-            ? ['length', 'depth', 'height']
-            : ['base', 'length', 'height'];
+      const name = {
+        rectangular_prism: 'Rectangular prism',
+        triangular_prism: 'Triangular prism with a right-angled triangle at each end',
+        cylinder: 'Cylinder',
+        cone: 'Cone',
+        square_pyramid: 'Square pyramid',
+        sphere: 'Sphere',
+      }[v.shape];
+      const parts: readonly string[] = SOLID_SIZES[v.shape];
       const bits = parts
         .map((n, i) => (v.labels?.[i] ? `${n} ${v.labels[i]}` : ''))
         .filter(Boolean);
@@ -941,7 +1361,36 @@ export function describeVisual(v: VisualSpec): string {
           (l) =>
             `, the line y = ${l.m === 1 ? '' : l.m === -1 ? '−' : fmt(l.m)}x ${l.c < 0 ? '−' : '+'} ${fmt(Math.abs(l.c))}`,
         )
-        .join('')}${v.points.map((x) => `, the point (${fmt(x.x)}, ${fmt(x.y)})`).join('')}.`;
+        .join('')}${v.curves.map((c) => `, ${curveText(c)}`).join('')}${v.points
+        .map((x) => `, the point (${fmt(x.x)}, ${fmt(x.y)})`)
+        .join('')}.`;
+    case 'circle': {
+      const pts = v.points.map((q) => q.label).join(', ');
+      const segs = v.segments.map(([a, b]) => `${a}${b}`).join(', ');
+      const angs = v.angles.map((a) => `angle ${a.from}${a.at}${a.to} marked ${a.text}`).join('; ');
+      return `Circle${v.centre ? ` with centre ${v.centre}` : ''}${pts ? `, points ${pts} on the circle` : ''}${segs ? `, lines ${segs}` : ''}${v.tangentAt ? `, a tangent at ${v.tangentAt}` : ''}${angs ? `; ${angs}` : ''}.`;
+    }
+    case 'venn': {
+      const r = v.regions;
+      const [A, B] = v.sets;
+      const bits = [
+        r.a ? `${A} only ${r.a}` : '',
+        r.ab ? `both ${r.ab}` : '',
+        r.b ? `${B} only ${r.b}` : '',
+        r.none ? `neither ${r.none}` : '',
+      ].filter(Boolean);
+      const names: Record<string, string> = {
+        a: `${A} only`,
+        b: `${B} only`,
+        ab: 'both',
+        none: 'neither',
+      };
+      return `Venn diagram of ${A} and ${B}${bits.length ? `: ${bits.join(', ')}` : ''}${v.shade.length ? `; shaded: ${v.shade.map((x) => names[x]).join(', ')}` : ''}.`;
+    }
+    case 'network':
+      return `Network with vertices ${v.vertices.map((q) => q.label).join(', ')}; edges ${v.edges
+        .map((e) => `${e.from}${e.to}${e.label ? ` (${e.label})` : ''}`)
+        .join(', ')}.`;
   }
 }
 
@@ -969,7 +1418,13 @@ export function visualSvg(
                     ? ratioTable(v, p)
                     : v.type === 'solid'
                       ? solid(v, p)
-                      : graph(v, p);
+                      : v.type === 'circle'
+                        ? circle(v, p)
+                        : v.type === 'venn'
+                          ? venn(v, p)
+                          : v.type === 'network'
+                            ? network(v, p)
+                            : graph(v, p);
   const w = Math.ceil(d.width);
   const h = Math.ceil(d.height);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(describeVisual(v))}">${p.paper !== 'transparent' ? `<rect width="${w}" height="${h}" fill="${p.paper}"/>` : ''}${d.body}</svg>`;
