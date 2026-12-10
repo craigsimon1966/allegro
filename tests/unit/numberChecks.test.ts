@@ -33,6 +33,13 @@ describe('checkNumbers', () => {
     expect(codes('Girls: $4 \\times 5 = 20$.')).toEqual([]);
   });
 
+  it('leaves a power written out as its factors alone, but not a stray repeat', () => {
+    expect(codes('$5^3 = 5 \\times 5 \\times 5 = 125$')).toEqual([]);
+    expect(codes('$2^5 = 2 \\times 2 \\times 2 \\times 2 \\times 2 = 32$')).toEqual([]);
+    expect(codes('$5^3$ and $2 \\times 2 = 4$')).toContain('sum_equals_product');
+    expect(codes('$12^2$ and $2 \\times 2 = 4$')).toContain('sum_equals_product');
+  });
+
   it('flags points with equal coordinates, but not the origin', () => {
     expect(codes('Plot $(3, 3)$')).toContain('equal_coordinates');
     expect(codes('Plot $(0, 0)$ and $(2, 7)$')).toEqual([]);

@@ -1,0 +1,68 @@
+{
+  "id": "sec-meas-02",
+  "moduleId": "mod-years-7-8",
+  "title": "Converting area units: it's a square",
+  "domain": "CK",
+  "tags": ["measurement.area-volume-angles"],
+  "audience": ["secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["7"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 2,
+  "curriculumRefs": {
+    "ac9": ["AC9M7M01"],
+    "nsw": ["MA4-ARE-C-01"],
+    "vic": ["VC2M7M01"],
+    "wa": ["Year 7 Two-dimensional space and structures"]
+  },
+  "aitslStandards": [],
+  "hook": "\"1 m is 100 cm, so 1 m² is 100 cm².\" Year 7 students who convert lengths confidently often carry the same number across to area. Drawing 1 m² as a square 100 cm by 100 cm shows that it holds 10 000 square centimetres.",
+  "coreIdeaMd": "An **area unit** is a square. 1 cm² (one square centimetre) is a square 1 cm long and 1 cm wide.\n\nSo 1 m² is a square 1 m by 1 m, which is 100 cm by 100 cm. It holds 100 rows of 100 squares of 1 cm², which is $100^2 = 100 \\times 100 = 10\\,000$ cm².\n\nAn **area model** shows this. An area model is a rectangle with its side lengths marked, and its area written inside, because area is length times width:\n\n```visual\n{\"type\": \"area_model\", \"rows\": [\"100 cm\"], \"cols\": [\"100 cm\"], \"cells\": [[\"10 000 cm²\"]]}\n```\n\nBecause the conversion happens along both sides, area units convert by the length conversion **squared**:\n\n- 1 m² = $100^2 = 100 \\times 100$ cm² = 10 000 cm²\n- 1 cm² = $10^2 = 10 \\times 10$ mm² = 100 mm²\n\nConverting both side lengths first, then multiplying, avoids the error altogether.",
+  "workedExampleMd": "**A rug is 3 m long and 2 m wide. What is its area in cm²?**\n\n**Method 1: convert the side lengths first.**\n\n1. 3 m = 300 cm and 2 m = 200 cm.\n2. Area = length × width = $300 \\times 200 = 60\\,000$ cm².\n\n```visual\n{\"type\": \"area_model\", \"rows\": [\"200 cm\"], \"cols\": [\"300 cm\"], \"cells\": [[\"60 000 cm²\"]]}\n```\n\n**Method 2: convert the area.**\n\n1. Area = $3 \\times 2 = 6$ m².\n2. Each m² is 10 000 cm², so $6 \\times 10\\,000 = 60\\,000$ cm². ✓\n\nMultiplying 6 m² by 100 gives 600 cm², which is about the size of a placemat, not a rug.\n\n**In class:** ask students to estimate first. Is the answer about the size of a rug? A quick sense check catches the factor of 100.",
+  "misconceptionIds": ["mis-area-units-linear"],
+  "checkItems": [
+    {
+      "id": "sec-meas-02-q1",
+      "stemMd": "Convert 5 m² to cm².",
+      "type": "mcq",
+      "options": ["50 000 cm²", "500 cm²", "5000 cm²"],
+      "answer": "50 000 cm²",
+      "feedbackCorrect": "Yes. Each m² is a square 100 cm by 100 cm, which is 10 000 cm². So $5 \\times 10\\,000 = 50\\,000$ cm².",
+      "feedbackIncorrect": "1 m² is a square 100 cm by 100 cm, so it holds $100^2 = 100 \\times 100 = 10\\,000$ cm². Then $5 \\times 10\\,000 = 50\\,000$ cm².",
+      "wrongAnswers": [
+        {
+          "answer": "500 cm²",
+          "misconceptionId": "mis-area-units-linear",
+          "feedback": "That multiplies by 100, the length conversion. An area unit is a square, so it converts along both sides: 1 m² = $100^2 = 100 \\times 100 = 10\\,000$ cm². So 5 m² is 50 000 cm²."
+        },
+        {
+          "answer": "5000 cm²",
+          "feedback": "1 m² is not 1000 cm². It is a square 100 cm by 100 cm, so $100^2 = 100 \\times 100 = 10\\,000$ cm². So 5 m² is 50 000 cm²."
+        }
+      ]
+    },
+    {
+      "id": "sec-meas-02-q2",
+      "stemMd": "A whiteboard is 2 m long and 1.5 m high. What is its area in cm²?\n\n```visual\n{\"type\": \"area_model\", \"rows\": [\"1.5 m\"], \"cols\": [\"2 m\"], \"cells\": [[\"?\"]]}\n```",
+      "type": "mcq",
+      "options": ["30 000 cm²", "300 cm²", "3000 cm²"],
+      "answer": "30 000 cm²",
+      "feedbackCorrect": "Yes. 2 m = 200 cm and 1.5 m = 150 cm, so the area is $200 \\times 150 = 30\\,000$ cm².",
+      "feedbackIncorrect": "Convert the side lengths first: 2 m = 200 cm and 1.5 m = 150 cm. Area = $200 \\times 150 = 30\\,000$ cm². Check: $3$ m² $\\times 10\\,000 = 30\\,000$ cm².",
+      "wrongAnswers": [
+        {
+          "answer": "300 cm²",
+          "misconceptionId": "mis-area-units-linear",
+          "feedback": "The area is 3 m², but 3 m² is not $3 \\times 100$ cm². Each m² is 100 cm by 100 cm, which is 10 000 cm². Or convert the sides first: $200 \\times 150 = 30\\,000$ cm²."
+        },
+        {
+          "answer": "3000 cm²",
+          "feedback": "Each m² is 10 000 cm², not 1000 cm². Convert the sides first: 2 m = 200 cm and 1.5 m = 150 cm, so $200 \\times 150 = 30\\,000$ cm²."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Mark out 1 m² on the floor with masking tape and give groups a handful of 1 cm grid paper squares. Ask: \"How many of these fit along one side? How many rows?\" Then have them predict the number of cm² in 1 m² before calculating. Finish with the rug question, solved both ways.",
+  "reflectPrompt": "When your students convert m² to cm², do they picture a square or multiply by the length conversion? What would marking out 1 m² on the floor show a student who says 1 m² is 100 cm²?",
+  "reviewedBy": null
+}

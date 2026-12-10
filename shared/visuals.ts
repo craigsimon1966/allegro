@@ -347,7 +347,8 @@ function areaModel(v: z.infer<typeof AreaModel>, p: Palette): Drawn {
     const k = total / fixed.reduce((a, b) => a + b, 0);
     return fixed.map((f) => f * k);
   };
-  const left = 50;
+  // Room for the longest row label (e.g. "100 cm"), so it isn't cut off at the edge.
+  const left = Math.max(50, 20 + Math.max(...v.rows.map((r) => String(r).length)) * 8);
   const top = 34;
   const W = 380;
   const H = Math.min(260, Math.max(120, v.rows.length * 70));

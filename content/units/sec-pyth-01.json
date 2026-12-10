@@ -1,0 +1,68 @@
+{
+  "id": "sec-pyth-01",
+  "moduleId": "mod-years-7-8",
+  "title": "Pythagoras: finding a shorter side",
+  "domain": "CK",
+  "tags": ["measurement.area-volume-angles"],
+  "audience": ["secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["8"],
+  "durationMinutes": 6,
+  "format": ["text", "worked_example"],
+  "difficulty": 2,
+  "curriculumRefs": {
+    "ac9": ["AC9M8M06"],
+    "nsw": ["MA4-PYT-C-01"],
+    "vic": ["VC2M8M06"],
+    "wa": ["Year 8 Two-dimensional space and structures"]
+  },
+  "aitslStandards": [],
+  "hook": "Students who can find a hypotenuse often add the squares again when the missing side is a shorter one, and get an answer longer than the hypotenuse. They have learnt \"square, add, square root\" as a routine. Finding the hypotenuse first, every time, fixes it.",
+  "coreIdeaMd": "In a right-angled triangle, the **hypotenuse** is the side opposite the right angle. It is always the longest side.\n\n**Pythagoras' theorem** says the square of the hypotenuse equals the sum of the squares of the other two sides. With $c$ for the hypotenuse and $a$ and $b$ for the shorter sides:\n\n$$c^2 = a^2 + b^2$$\n\nHere the shorter sides are 6 cm and 8 cm, so $c^2 = 36 + 64 = 100$ and $c = 10$ cm:\n\n```visual\n{\"type\": \"triangle\", \"angles\": [90, 53.13, 36.87], \"sides\": [\"10 cm\", \"8 cm\", \"6 cm\"]}\n```\n\nWhen the hypotenuse is known and a **shorter side** is missing, the same equation is rearranged: $a^2 = c^2 - b^2$. The answer must be less than the hypotenuse, which is a quick check.",
+  "workedExampleMd": "**Find the missing side.**\n\n```visual\n{\"type\": \"triangle\", \"angles\": [90, 22.62, 67.38], \"sides\": [\"13 cm\", \"x\", \"12 cm\"], \"rotate\": 15}\n```\n\n1. Find the hypotenuse first: it is opposite the right angle, so it is 13 cm. The missing side $x$ is a shorter side.\n2. Write the theorem with the numbers in place: $13^2 = x^2 + 12^2$.\n3. $169 = x^2 + 144$, so $x^2 = 169 - 144 = 25$.\n4. $x = \\sqrt{25} = 5$ cm.\n5. **Check:** 5 cm is less than the hypotenuse, 13 cm. ✓\n\nAdding the squares gives $\\sqrt{169 + 144} \\approx 17.7$ cm, longer than the hypotenuse, which can't be right.\n\n**In class:** have students mark the hypotenuse with a highlighter before they write anything else.",
+  "misconceptionIds": ["mis-pythag-always-add"],
+  "checkItems": [
+    {
+      "id": "sec-pyth-01-q1",
+      "stemMd": "Find the length of the side marked $x$. (Not to scale.)\n\n```visual\n{\"type\": \"triangle\", \"angles\": [90, 61.93, 28.07], \"sides\": [\"17 cm\", \"15 cm\", \"x\"], \"rotate\": -25}\n```",
+      "type": "mcq",
+      "options": ["8 cm", "22.7 cm", "2 cm"],
+      "answer": "8 cm",
+      "feedbackCorrect": "Yes. The hypotenuse is 17 cm, so $x^2 = 17^2 - 15^2 = 289 - 225 = 64$ and $x = 8$ cm, which is less than 17 cm.",
+      "feedbackIncorrect": "Find the hypotenuse first: 17 cm, opposite the right angle. Then $17^2 = x^2 + 15^2$, so $x^2 = 289 - 225 = 64$ and $x = 8$ cm.",
+      "wrongAnswers": [
+        {
+          "answer": "22.7 cm",
+          "misconceptionId": "mis-pythag-always-add",
+          "feedback": "The squares have been added, but 17 cm is the hypotenuse, so $x$ is a shorter side. A shorter side can't be longer than 17 cm. Subtract: $x^2 = 289 - 225 = 64$, so $x = 8$ cm."
+        },
+        {
+          "answer": "2 cm",
+          "feedback": "The side lengths have been subtracted, not their squares. Pythagoras' theorem works with squares: $x^2 = 17^2 - 15^2 = 64$, so $x = 8$ cm."
+        }
+      ]
+    },
+    {
+      "id": "sec-pyth-01-q2",
+      "stemMd": "A ladder 25 dm long leans against a wall. Its foot is 7 dm from the wall. How high up the wall does the ladder reach? (The wall and the ground meet at a right angle. Not to scale.)\n\n```visual\n{\"type\": \"triangle\", \"angles\": [90, 16.26, 73.74], \"sides\": [\"25 dm\", \"7 dm\", \"h\"]}\n```",
+      "type": "mcq",
+      "options": ["24 dm", "26 dm", "18 dm"],
+      "answer": "24 dm",
+      "feedbackCorrect": "Yes. The ladder is the hypotenuse, so $h^2 = 25^2 - 7^2 = 625 - 49 = 576$ and $h = 24$ dm.",
+      "feedbackIncorrect": "The ladder is opposite the right angle, so it is the hypotenuse. $25^2 = h^2 + 7^2$, so $h^2 = 625 - 49 = 576$ and $h = 24$ dm.",
+      "wrongAnswers": [
+        {
+          "answer": "26 dm",
+          "misconceptionId": "mis-pythag-always-add",
+          "feedback": "The squares have been added: $\\sqrt{625 + 49} \\approx 26$. But the ladder (25 dm) is the hypotenuse, so the height must be less than 25 dm. Subtract: $h^2 = 625 - 49 = 576$, so $h = 24$ dm."
+        },
+        {
+          "answer": "18 dm",
+          "feedback": "The lengths have been subtracted, not their squares. Square first: $h^2 = 25^2 - 7^2 = 576$, so $h = 24$ dm."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give students six right-angled triangles, some with the hypotenuse missing and some with a shorter side missing, in different orientations. Before calculating anything, they highlight the hypotenuse and write \"longest\" beside it, then predict whether the missing side is longer or shorter than the others. Only then do they calculate and check against the prediction.",
+  "reflectPrompt": "When your students use Pythagoras' theorem, do they find the hypotenuse first or go straight to \"square, add, square root\"? What would a ladder against a wall show a student whose answer is longer than the ladder?",
+  "reviewedBy": null
+}

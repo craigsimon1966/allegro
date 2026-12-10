@@ -359,6 +359,46 @@
       "whyItHappens": "Students' first experience of multiplication is with whole numbers, where it is repeated addition and the answer grows. They generalise that to all numbers, and expect division to shrink in the same way.",
       "howToRespond": "Read $\\times 0.5$ as \"half of\" and draw it with a bar model. Then compare a set of calculations with multipliers above 1, equal to 1 and between 0 and 1, and have students predict before they calculate whether each answer is larger or smaller than the starting number.",
       "diagnosticQuestion": "Without working them out, put these in order from smallest to largest: $40 \\times 0.9$, $40 \\times 1.1$, $40 \\div 0.5$."
+    },
+    {
+      "id": "mis-negative-bigger-digit",
+      "topicTag": "number.integers",
+      "studentSays": "$-8$ is larger than $-3$, because 8 is larger than 3.",
+      "whyItHappens": "Students compare the digits as if the numbers were whole numbers and ignore the sign. Until Year 6 every number they met got larger as its digits got larger, and on a number line they have mostly looked to the right of zero.",
+      "howToRespond": "Use a vertical number line or a thermometer: further down is smaller, so $-8$ is colder and smaller than $-3$. Ask which number is further from zero and which is further to the left, and separate the two ideas: distance from zero is not size.",
+      "diagnosticQuestion": "Put these in order from smallest to largest: $-2$, $-9$, $4$, $-5$, $0$."
+    },
+    {
+      "id": "mis-equation-divide-one-term",
+      "topicTag": "algebra.foundations",
+      "studentSays": "$2x + 6 = 20$, so $x + 6 = 10$ and $x = 4$.",
+      "whyItHappens": "Students know that dividing undoes multiplying, but they divide only the term with $x$ in it, not the whole of each side. They undo the operations in the order the equation is written instead of in reverse.",
+      "howToRespond": "Show the equation as a balance and insist that every move happens to everything in both pans. Ask students to list how $x$ was built up (multiply by 2, then add 6) and undo the steps in reverse order. Substitute the answer to check: $2 \\times 4 + 6 = 14$, not 20.",
+      "diagnosticQuestion": "Solve $3x + 9 = 30$. Then substitute your answer into $3x + 9$ to check it."
+    },
+    {
+      "id": "mis-index-as-multiply",
+      "topicTag": "algebra.techniques",
+      "studentSays": "$5^3 = 15$, because 5 times 3 is 15.",
+      "whyItHappens": "Students read the index as a second number to multiply by, because two numbers written together usually mean an operation between them. The small raised position of the index is easy to overlook.",
+      "howToRespond": "Say the index as a count: \"5 multiplied by itself, 3 factors of 5\". Have students write the expanded form every time, $5^3 = 5 \\times 5 \\times 5$, before evaluating. Compare $5^3$ and $5 \\times 3$ side by side.",
+      "diagnosticQuestion": "Evaluate $4^3$ and $4 \\times 3$. Which is larger, and why are they different?"
+    },
+    {
+      "id": "mis-area-units-linear",
+      "topicTag": "measurement.area-volume-angles",
+      "studentSays": "1 m is 100 cm, so 1 m² is 100 cm².",
+      "whyItHappens": "Students apply the length conversion to area, because they learn conversions as a single number to multiply by. They don't picture an area unit as a square that is converted in two directions.",
+      "howToRespond": "Draw 1 m² as a square 100 cm long and 100 cm wide, and ask how many 1 cm squares fit along one side and how many rows there are. $100 \\times 100 = 10\\,000$. Repeat with 1 cm² as a square 10 mm by 10 mm.",
+      "diagnosticQuestion": "A table top is 2 m by 1 m. What is its area in square centimetres?"
+    },
+    {
+      "id": "mis-pythag-always-add",
+      "topicTag": "measurement.area-volume-angles",
+      "studentSays": "The hypotenuse is 13 and one side is 12, so the other side is $\\sqrt{13^2 + 12^2} \\approx 17.7$.",
+      "whyItHappens": "Students learn Pythagoras' theorem as \"square, add, square root\" from examples that find the hypotenuse. When the unknown is a shorter side they follow the same steps without asking which side is the longest.",
+      "howToRespond": "Have students mark the hypotenuse first, every time, then write $c^2 = a^2 + b^2$ with the numbers in place. If the hypotenuse is known, the shorter side comes from a subtraction. Ask: can a shorter side be longer than the hypotenuse?",
+      "diagnosticQuestion": "A right-angled triangle has a hypotenuse of 10 cm and one side of 6 cm. Find the third side, and say how you know it must be less than 10 cm."
     }
   ]
 }

@@ -1,0 +1,71 @@
+{
+  "id": "alg-04-two-step-equations",
+  "moduleId": "mod-algebra-foundations",
+  "title": "Solving two-step equations: undo in reverse",
+  "domain": "CK",
+  "tags": ["algebra.foundations"],
+  "audience": ["secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["7", "8"],
+  "durationMinutes": 6,
+  "format": ["text", "worked_example"],
+  "difficulty": 2,
+  "curriculumRefs": {
+    "ac9": ["AC9M7A03", "AC9M8A02"],
+    "nsw": ["MA4-EQU-C-01"],
+    "vic": ["VC2M7A03", "VC2M8A02"],
+    "wa": [
+      "Year 7 Linear and non-linear equations and inequalities",
+      "Year 8 Linear and non-linear equations and inequalities"
+    ]
+  },
+  "aitslStandards": [],
+  "hook": "Solving $2x + 6 = 20$, many Year 7 students write $x + 6 = 10$, so $x = 4$. They divide the $2x$ by 2 but leave the 6 alone. A balance, where every move happens to everything in both pans, shows the step they skipped, and substituting shows the answer can't be right.",
+  "coreIdeaMd": "An **equation** says two amounts are equal. To **solve** it we find the value of the pronumeral that makes it true.\n\nA **balance** shows an equation: the two pans hold equal amounts, so the scale is level. Whatever we do to one pan, we must do to everything in the other, or it tips. Here is $2x + 6 = 20$:\n\n```visual\n{\"type\": \"balance\", \"left\": [\"x\", \"x\", \"6\"], \"right\": [\"20\"]}\n```\n\nThink of how $2x + 6$ was built: start with $x$, multiply by 2, then add 6. To solve, undo the steps in **reverse order**:\n\n1. Subtract 6 from both sides: $2x = 14$.\n\n```visual\n{\"type\": \"balance\", \"left\": [\"x\", \"x\"], \"right\": [\"14\"]}\n```\n\n2. Divide both sides by 2: $x = 7$.\n\n3. **Check** by **substituting** (putting the value back in): $2 \\times 7 + 6 = 20$. ✓\n\nDividing first would mean dividing all of each side: $x + 3 = 10$, not $x + 6 = 10$.",
+  "workedExampleMd": "**(a) Solve $3x + 5 = 29$.**\n\n1. How was $3x + 5$ built? Multiply by 3, then add 5. Undo in reverse: subtract 5 first.\n2. Subtract 5 from both sides: $3x = 24$.\n3. Divide both sides by 3: $x = 8$.\n4. **Check:** $3 \\times 8 + 5 = 29$. ✓\n\n**(b) Solve $4x - 3 = 37$.**\n\n1. Built by multiplying by 4, then subtracting 3. Undo in reverse: add 3 first.\n2. Add 3 to both sides: $4x = 40$.\n3. Divide both sides by 4: $x = 10$.\n4. **Check:** $4 \\times 10 - 3 = 37$. ✓\n\n**In class:** have students write the build-up steps beside the equation (\"× 4, then − 3\") and the undo steps beneath it in reverse.",
+  "misconceptionIds": ["mis-equation-divide-one-term"],
+  "checkItems": [
+    {
+      "id": "alg-04-q1",
+      "stemMd": "Solve $2x + 8 = 30$.",
+      "type": "mcq",
+      "options": ["$x = 11$", "$x = 7$", "$x = 19$"],
+      "answer": "$x = 11$",
+      "feedbackCorrect": "Yes. Subtract 8 from both sides: $2x = 22$. Divide both sides by 2: $x = 11$. Check: $2 \\times 11 + 8 = 30$.",
+      "feedbackIncorrect": "Undo in reverse order. Subtract 8 from both sides: $2x = 22$. Then divide both sides by 2: $x = 11$. Check: $2 \\times 11 + 8 = 30$.",
+      "wrongAnswers": [
+        {
+          "answer": "$x = 7$",
+          "misconceptionId": "mis-equation-divide-one-term",
+          "feedback": "Only the $2x$ was divided by 2, giving $x + 8 = 15$. The 8 must be divided too, so subtract it first: $2x = 22$, then $x = 11$. Check $x = 7$: $2 \\times 7 + 8 = 22$, not 30."
+        },
+        {
+          "answer": "$x = 19$",
+          "feedback": "8 was added to both sides instead of subtracted. The $+8$ is undone by subtracting 8: $2x = 22$, so $x = 11$."
+        }
+      ]
+    },
+    {
+      "id": "alg-04-q2",
+      "stemMd": "Solve $3x - 6 = 21$.",
+      "type": "mcq",
+      "options": ["$x = 9$", "$x = 13$", "$x = 5$"],
+      "answer": "$x = 9$",
+      "feedbackCorrect": "Yes. Add 6 to both sides: $3x = 27$. Divide both sides by 3: $x = 9$. Check: $3 \\times 9 - 6 = 21$.",
+      "feedbackIncorrect": "Undo in reverse order. Add 6 to both sides: $3x = 27$. Then divide both sides by 3: $x = 9$. Check: $3 \\times 9 - 6 = 21$.",
+      "wrongAnswers": [
+        {
+          "answer": "$x = 13$",
+          "misconceptionId": "mis-equation-divide-one-term",
+          "feedback": "The division was done first and only to the $3x$ and the 21: $x - 6 = 7$, so $x = 13$. The $-6$ must be divided too, so undo it first: $3x = 27$, then $x = 9$. Check $x = 13$: $3 \\times 13 - 6 = 33$, not 21."
+        },
+        {
+          "answer": "$x = 5$",
+          "feedback": "6 was subtracted from both sides instead of added. The $-6$ is undone by adding 6: $3x = 27$, so $x = 9$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Write $2x + 6 = 20$ and the answer $x = 4$ on the board and ask students to substitute it. When $2 \\times 4 + 6 = 14$, ask them to draw the balance and find the move that was only done to part of one pan. Then have them solve $5x + 3 = 38$, writing the build-up steps and the undo steps in reverse, and substitute to check.",
+  "reflectPrompt": "When your students solve an equation like $2x + 6 = 20$, do they undo the steps in reverse order, and do they substitute to check? Which would help a student who writes $x + 6 = 10$ more: the balance or substituting?",
+  "reviewedBy": null
+}

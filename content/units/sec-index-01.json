@@ -1,0 +1,68 @@
+{
+  "id": "sec-index-01",
+  "moduleId": "mod-years-7-8",
+  "title": "Index notation: the index counts the factors",
+  "domain": "CK",
+  "tags": ["algebra.techniques"],
+  "audience": ["secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["7", "8"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M7N02", "AC9M8N02"],
+    "nsw": ["MA4-IND-C-01"],
+    "vic": [],
+    "wa": ["Year 7 Algebraic techniques", "Year 8 Algebraic techniques"]
+  },
+  "aitslStandards": [],
+  "hook": "$5^3 = 15$ is one of the most common errors when Year 7 students meet index notation. They multiply the base by the index. Writing the expanded form every time, $5 \\times 5 \\times 5$, shows what the index counts.",
+  "coreIdeaMd": "**Index notation** is a short way to write a number multiplied by itself. In $5^3$, the 5 is the **base** and the small raised 3 is the **index** (also called the power or exponent).\n\nThe index tells how many times the base is used as a factor. So $5^3$ means three 5s multiplied together:\n\n$5^3 = 5 \\times 5 \\times 5 = 125$\n\nSay it in words as \"5 to the power of 3\" or \"5 cubed\". It is not $5 \\times 3$.\n\nWriting the **expanded form** (the multiplication written out in full) before working out the value keeps the meaning clear. Powers grow quickly: $10^3$ is $10 \\times 10 \\times 10 = 1000$, not 30.",
+  "workedExampleMd": "**(a) Evaluate $3^4$.**\n\n1. The base is 3 and the index is 4, so use four factors of 3.\n2. Expanded form: $3^4 = 3 \\times 3 \\times 3 \\times 3$.\n3. Multiply from left to right: the running totals are 9, then 27, then 81.\n4. So $3^4 = 81$, not $3 \\times 4 = 12$.\n\n**(b) Write five factors of 7, multiplied together, in index notation.**\n\n1. The base is 7 and it is used as a factor 5 times, so the index is 5.\n2. $7 \\times 7 \\times 7 \\times 7 \\times 7 = 7^5$.\n\n**In class:** have students say \"three factors of 5\" when they read $5^3$, and write the expanded form before every evaluation until the meaning is secure.",
+  "misconceptionIds": ["mis-index-as-multiply"],
+  "checkItems": [
+    {
+      "id": "sec-index-01-q1",
+      "stemMd": "Evaluate $5^3$.",
+      "type": "mcq",
+      "options": ["125", "15", "8"],
+      "answer": "125",
+      "feedbackCorrect": "Yes. $5^3$ is three factors of 5: $5^3 = 5 \\times 5 \\times 5 = 125$.",
+      "feedbackIncorrect": "Write the expanded form first: $5^3 = 5 \\times 5 \\times 5 = 125$. The index 3 counts the factors of 5.",
+      "wrongAnswers": [
+        {
+          "answer": "15",
+          "misconceptionId": "mis-index-as-multiply",
+          "feedback": "That is $5 \\times 3$. The index tells how many times 5 is used as a factor: $5^3 = 5 \\times 5 \\times 5 = 125$."
+        },
+        {
+          "answer": "8",
+          "feedback": "That is $5 + 3$. The index tells how many times 5 is used as a factor: $5^3 = 5 \\times 5 \\times 5 = 125$."
+        }
+      ]
+    },
+    {
+      "id": "sec-index-01-q2",
+      "stemMd": "Which is larger, $2^5$ or $5^2$?",
+      "type": "mcq",
+      "options": ["$2^5$", "$5^2$", "They are equal"],
+      "answer": "$2^5$",
+      "feedbackCorrect": "Yes. $2^5 = 2 \\times 2 \\times 2 \\times 2 \\times 2 = 32$ and $5^2 = 5 \\times 5 = 25$, so $2^5$ is larger.",
+      "feedbackIncorrect": "Expand each one. $2^5 = 2 \\times 2 \\times 2 \\times 2 \\times 2 = 32$ and $5^2 = 5 \\times 5 = 25$. So $2^5$ is larger.",
+      "wrongAnswers": [
+        {
+          "answer": "They are equal",
+          "misconceptionId": "mis-index-as-multiply",
+          "feedback": "$2 \\times 5$ and $5 \\times 2$ are equal, but an index is not a multiplier. Expand each one: $2^5 = 2 \\times 2 \\times 2 \\times 2 \\times 2 = 32$ and $5^2 = 5 \\times 5 = 25$. $2^5$ is larger."
+        },
+        {
+          "answer": "$5^2$",
+          "feedback": "5 is the larger base, but $5^2$ has only two factors. Expand each one: $5^2 = 5 \\times 5 = 25$ and $2^5 = 2 \\times 2 \\times 2 \\times 2 \\times 2 = 32$. $2^5$ is larger."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Put $4^3$ and $4 \\times 3$ side by side on the board and ask students to predict which is larger before working them out. Then have pairs make a table of $3^1$, $3^2$, $3^3$ and $3^4$, writing the expanded form for each, and describe the pattern using the words \"base\", \"index\" and \"factor\".",
+  "reflectPrompt": "When your students evaluate a power such as $5^3$, do they write the expanded form or go straight to an answer? How many would answer 15, and what would they need to see?",
+  "reviewedBy": null
+}

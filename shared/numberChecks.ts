@@ -83,6 +83,14 @@ function gradientEqualsIntercept(line: string): NumberIssue[] {
   return issues;
 }
 
+/**
+ * A power written out as its factors, e.g. 5^3 = 5 × 5 × 5. Repeating the base is the point of
+ * index notation, so the repeated-number checks leave it alone when the power is on the same line.
+ */
+function expandsPower(line: string, base: number, op: string): boolean {
+  return op === '×' && new RegExp(String.raw`(?<![\d.])${base}\s*\^`).test(line);
+}
+
 function sumEqualsProduct(line: string): NumberIssue[] {
   // 2 + 2 and 2 × 2 both give 4, so the example doesn't show which operation was used.
   const re = new RegExp(String.raw`(?<![\d.])(${NUM})\s*([+×])\s*(${NUM})(?![\d.])`, 'g');
@@ -90,7 +98,7 @@ function sumEqualsProduct(line: string): NumberIssue[] {
   for (const m of line.matchAll(re)) {
     const a = n(m[1]!);
     const b = n(m[3]!);
-    if (a + b === a * b)
+    if (a + b === a * b && !expandsPower(line, a, m[2]!))
       issues.push({
         code: 'sum_equals_product',
         message: `${a} ${m[2]} ${b} gives the same answer as ${a} ${m[2] === '+' ? '×' : '+'} ${b}, so the example can't show which operation matters. Pick other numbers.`,
@@ -114,7 +122,9 @@ function sameOperands(line: string): NumberIssue[] {
   // 4 × 4 = 16 in a ratio question: which 4 is the number of parts and which is the size?
   const re = new RegExp(String.raw`(?<![\d.^])(${NUM})\s*×\s*(${NUM})(?![\d.])`, 'g');
   return [...line.matchAll(re)]
-    .filter((m) => n(m[1]!) === n(m[2]!) && Math.abs(n(m[1]!)) > 1)
+    .filter(
+      (m) => n(m[1]!) === n(m[2]!) && Math.abs(n(m[1]!)) > 1 && !expandsPower(line, n(m[1]!), '×'),
+    )
     .map((m) => ({
       code: 'same_operands' as const,
       message: `${m[1]} × ${m[2]} uses the same number twice, so students can't tell which ${m[1]} is which. Choose numbers that differ.`,
