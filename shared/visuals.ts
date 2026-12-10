@@ -98,6 +98,13 @@ const Triangle = z
     /** A dashed perpendicular height from this vertex (0, 1 or 2) to the opposite side. */
     height: z.number().int().min(0).max(2).optional(),
     heightLabel: label.optional(),
+    /**
+     * True relative size, 0.2 to 1. When set, the longest side is drawn at this fraction of a
+     * fixed length whatever the rotation, so two similar triangles show their real size
+     * difference (e.g. 0.4 next to 1 for a scale factor of 2.5). Left out, the triangle fills
+     * the space.
+     */
+    scale: num.min(0.2).max(1).optional(),
   })
   .refine(
     (v) => Math.abs(v.angles[0] + v.angles[1] + v.angles[2] - 180) < 0.01,
@@ -549,7 +556,12 @@ function triangle(v: z.infer<typeof Triangle>, p: Palette): Drawn {
   const maxX = Math.max(...all.map((q) => q.x));
   const minY = Math.min(...all.map((q) => q.y));
   const maxY = Math.max(...all.map((q) => q.y));
-  const k = Math.min(340 / (maxX - minX || 1), 220 / (maxY - minY || 1));
+  const fit = Math.min(340 / (maxX - minX || 1), 220 / (maxY - minY || 1));
+  // A triangle is never wider than its longest side in any direction, so this always fits.
+  const longest = Math.max(
+    ...raw.map((q, i) => Math.hypot(q.x - raw[(i + 1) % 3]!.x, q.y - raw[(i + 1) % 3]!.y)),
+  );
+  const k = v.scale === undefined ? fit : Math.min(fit, (v.scale * 220) / longest);
   const pad = 50;
   const map = (q: Pt): Pt => ({ x: pad + (q.x - minX) * k, y: pad + (maxY - q.y) * k });
   const pts = raw.map(map);
@@ -621,8 +633,14 @@ function triangle(v: z.infer<typeof Triangle>, p: Palette): Drawn {
     if (side) {
       const q1 = pts[(i + 1) % 3]!;
       const q2 = pts[(i + 2) % 3]!;
-      const mid = away({ x: (q1.x + q2.x) / 2, y: (q1.y + q2.y) / 2 }, 16);
-      out.push(text(p, mid.x, mid.y + 5, side, { size: 14 }));
+      // Out along the side's normal, far enough that the label's box clears the line even on a
+      // small triangle (about 8px a character wide, 14px high).
+      const m = { x: (q1.x + q2.x) / 2, y: (q1.y + q2.y) / 2 };
+      const t = unit(q1, q2);
+      let n = { x: -t.y, y: t.x };
+      if (n.x * (m.x - cx) + n.y * (m.y - cy) < 0) n = { x: -n.x, y: -n.y };
+      const d = 6 + Math.abs(n.x) * side.length * 4 + Math.abs(n.y) * 8;
+      out.push(text(p, m.x + n.x * d, m.y + n.y * d + 5, side, { size: 14 }));
     }
   });
   return { width, height, body: out.join('') };

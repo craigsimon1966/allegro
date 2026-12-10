@@ -1,0 +1,73 @@
+{
+  "id": "pri-mass-01",
+  "moduleId": "mod-primary",
+  "title": "Bigger is not always heavier",
+  "domain": "CK",
+  "tags": ["primary.measurement"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["F", "1"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9MFM01", "AC9M1M01"],
+    "nsw": ["MAE-NSM-01", "MA1-NSM-01"],
+    "vic": ["VC2MFM01", "VC2M1M01"],
+    "wa": ["Pre-primary Non-spatial measurement", "Year 1 Non-spatial measurement"]
+  },
+  "aitslStandards": [],
+  "hook": "Hold up a big balloon and a small tin of beans and ask which is heavier. Most Foundation students point to the balloon. Size is easy to see and mass is not, so young students judge by what they can see. A balance scale lets them test the guess.",
+  "coreIdeaMd": "**Mass** is how heavy something is. It is a different attribute from **size** (how much space something takes up). A big thing can be light, like a balloon, and a small thing can be heavy, like a rock.\n\nStudents compare mass in two ways:\n\n- **Hefting:** holding one object in each hand and feeling which pulls down more.\n- **A balance scale:** putting one object in each pan. The **heavier** object's side goes **down**. If the pans stay level, the objects have the same mass.\n\nAsking students to **predict, then test** is the key move. The surprise when the small object goes down is what shifts the idea that bigger means heavier.\n\nUse the words carefully: \"bigger\" and \"smaller\" for size, \"heavier\" and \"lighter\" for mass.",
+  "workedExampleMd": "**Which is heavier: a pillow or a tin of beans?**\n\n1. **Predict.** The pillow looks much bigger. Some students will say the pillow is heavier.\n2. **Heft.** Hold the pillow in one hand and the tin in the other. The tin pulls down more.\n3. **Test** on a balance scale. Put the pillow in one pan and the tin in the other. The tin's side goes down.\n4. **Say it:** \"The tin is heavier than the pillow. The pillow is bigger, but it is lighter.\"\n\n**In class:** have students say the sentence with both words, \"bigger but lighter\" or \"smaller but heavier\", so they hear that size and mass are different things.",
+  "misconceptionIds": ["mis-bigger-is-heavier"],
+  "checkItems": [
+    {
+      "id": "pri-mass-01-q1",
+      "stemMd": "A large beach ball and a small apple are put on a balance scale. The apple's side goes down. Which is heavier?",
+      "type": "mcq",
+      "options": ["The apple", "The beach ball", "They are the same"],
+      "answer": "The apple",
+      "feedbackCorrect": "Yes. On a balance scale the heavier side goes down, so the apple is heavier, even though the beach ball is bigger.",
+      "feedbackIncorrect": "The side that goes down holds the heavier object. The apple's side went down, so the apple is heavier.",
+      "wrongAnswers": [
+        {
+          "answer": "The beach ball",
+          "misconceptionId": "mis-bigger-is-heavier",
+          "feedback": "The beach ball is bigger, but bigger does not always mean heavier. The scale shows the apple's side going down, so the apple is heavier."
+        },
+        {
+          "answer": "They are the same",
+          "feedback": "If they were the same, the pans would stay level. The apple's side went down, so the apple is heavier."
+        }
+      ]
+    },
+    {
+      "id": "pri-mass-01-q2",
+      "stemMd": "On a balance scale, which side goes down?",
+      "type": "mcq",
+      "options": [
+        "The side with the heavier object",
+        "The side with the bigger object",
+        "The side with the taller object"
+      ],
+      "answer": "The side with the heavier object",
+      "feedbackCorrect": "Yes. The heavier object pulls its side down, whatever its size.",
+      "feedbackIncorrect": "A balance scale compares mass, not size. The heavier object's side goes down.",
+      "wrongAnswers": [
+        {
+          "answer": "The side with the bigger object",
+          "misconceptionId": "mis-bigger-is-heavier",
+          "feedback": "A big object can be light, like a balloon. The scale compares how heavy things are, so the heavier object's side goes down."
+        },
+        {
+          "answer": "The side with the taller object",
+          "misconceptionId": "mis-bigger-is-heavier",
+          "feedback": "Height is about size, not mass. A tall roll of paper towel can be lighter than a short tin. The heavier object's side goes down."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Set up a \"predict and test\" table with a balance scale and pairs of objects where the bigger one is lighter (sponge and rock, balloon and tin, empty box and full water bottle). Students predict which is heavier, test, and record whether they were right.",
+  "reflectPrompt": "When your students compare mass, do they predict from size? Which pairs of objects in your room would surprise them most?",
+  "reviewedBy": null
+}

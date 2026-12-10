@@ -1,0 +1,68 @@
+{
+  "id": "pri-teen-01",
+  "moduleId": "mod-primary",
+  "title": "Teen numbers: one ten and some ones",
+  "domain": "CK",
+  "tags": ["primary.early-number"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["F", "1"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9MFN01", "AC9M1N01"],
+    "nsw": ["MAE-RWN-02", "MA1-RWN-01"],
+    "vic": ["VC2M1N02"],
+    "wa": ["Pre-primary Understanding number", "Year 1 Understanding number"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask a Foundation student to write fourteen and you may get 41. The word says the 4 first, so the student writes the 4 first. The teen words are the only two-digit numbers that put the ones before the tens. Showing a teen number as one full ten and some ones gives students something to check the digits against.",
+  "coreIdeaMd": "Every teen number is **one ten and some ones**. The 1 in 14 stands for one ten, and the 4 stands for 4 ones.\n\nThe words hide this. \"Fourteen\" says the 4 first and the ten (\"teen\") second, but we write the ten first: 14. From twenty on, the words match the digits: \"twenty-four\" says the tens first and is written 24.\n\nA **ten frame** shows the structure. It is a grid of 2 rows of 5 boxes, so a full frame is 10. Here is 14: one full frame and 4 more.\n\n```visual\n{\"type\": \"ten_frame\", \"filled\": 14}\n```\n\nSaying teen numbers the **tens way** as well (\"one ten and four ones\") helps students write the digits in the right order. 41 would need 4 full frames and one more, which looks very different.",
+  "workedExampleMd": "**Write sixteen as a numeral.**\n\n1. Show sixteen with ten frames: fill one frame, then put 6 counters in the next.\n\n```visual\n{\"type\": \"ten_frame\", \"filled\": 16}\n```\n\n2. Say it the tens way: \"one ten and six ones\".\n3. Write the tens digit first: 1 for the full frame.\n4. Write the ones digit next: 6 for the loose counters.\n5. So sixteen is written 16. **Check:** 61 would be 6 full frames and 1 more, far more than we have.\n\n**In class:** when a student writes a teen number, ask them to point to the ten in it. If they point to the second digit, build both numbers with frames.",
+  "misconceptionIds": ["mis-teen-reversal"],
+  "checkItems": [
+    {
+      "id": "pri-teen-01-q1",
+      "stemMd": "How is \"thirteen\" written?",
+      "type": "mcq",
+      "options": ["13", "31", "103"],
+      "answer": "13",
+      "feedbackCorrect": "Yes. Thirteen is one ten and 3 ones, so it is written 13.",
+      "feedbackIncorrect": "Thirteen is one ten and 3 ones. Write the ten first, then the ones: 13.",
+      "wrongAnswers": [
+        {
+          "answer": "31",
+          "misconceptionId": "mis-teen-reversal",
+          "feedback": "The word says the 3 first, but we write the ten first. Thirteen is one ten and 3 ones: 13. 31 is 3 tens and one more."
+        },
+        {
+          "answer": "103",
+          "feedback": "That writes \"ten\" as 10 and then 3. The 1 already stands for the ten, so thirteen is written 13."
+        }
+      ]
+    },
+    {
+      "id": "pri-teen-01-q2",
+      "stemMd": "What number do these ten frames show?\n\n```visual\n{\"type\": \"ten_frame\", \"filled\": 18}\n```",
+      "type": "mcq",
+      "options": ["18", "81", "8"],
+      "answer": "18",
+      "feedbackCorrect": "Yes. One full frame is one ten, and 8 more makes 18.",
+      "feedbackIncorrect": "Count the full frame as one ten, then the loose counters: 8. One ten and 8 ones is 18.",
+      "wrongAnswers": [
+        {
+          "answer": "81",
+          "misconceptionId": "mis-teen-reversal",
+          "feedback": "Eighteen says the 8 first, but the digits go tens then ones. There is one full ten and 8 ones, so it is 18. 81 would need 8 full frames."
+        },
+        {
+          "answer": "8",
+          "feedback": "That counts only the second frame. The full frame is ten more, so there are 18 counters."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Play \"Say it two ways\". Show a teen number on ten frames and have the class say both names together: \"one ten and five ones, fifteen\". Then students write it on whiteboards. Look for reversed digits and ask those students to point to the ten.",
+  "reflectPrompt": "Which of your students reverse the digits in teen numbers? Do they also reverse numbers above 20, or only the teens? What does that tell you?",
+  "reviewedBy": null
+}

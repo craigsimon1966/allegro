@@ -1,0 +1,72 @@
+{
+  "id": "pri-time-01",
+  "moduleId": "mod-primary",
+  "title": "Half past: which hour has the hand passed?",
+  "domain": "CK",
+  "tags": ["primary.measurement"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["2"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M2M04"],
+    "nsw": ["MA1-NSM-02"],
+    "vic": ["VC2M2M04"],
+    "wa": ["Year 2 Non-spatial measurement"]
+  },
+  "aitslStandards": [],
+  "hook": "Show a clock at half past 4 and ask a Year 2 class for the time. Some will say \"half past 5\", because the short hand looks closer to the 5. At o'clock times the short hand points straight at the hour, so students read the number it points to. At half past it sits between two numbers, and they pick the wrong one.",
+  "coreIdeaMd": "An analogue clock has two hands. The **long hand** (minute hand) goes once around the clock each hour. The **short hand** (hour hand) moves slowly from one number to the next across the whole hour.\n\nAt **4 o'clock** the long hand points to the 12 and the short hand points straight at the 4.\n\nAt **half past 4** the long hand has gone half way around and points to the 6. The short hand has moved half way from the 4 to the 5. It has **passed the 4** but has **not reached the 5**.\n\nSo the rule for reading the hour is: **read the number the short hand has just passed**, not the one it is heading to. It will not be 5 o'clock until the short hand reaches the 5.\n\nUsing a geared clock (where moving the long hand also moves the short hand) lets students watch the short hand travel. A clock face drawn with the short hand pointing straight at the 4 for half past 4 teaches the wrong picture.",
+  "workedExampleMd": "**The long hand points to the 6. The short hand is halfway between the 2 and the 3. What time is it?**\n\n1. The long hand points to the 6, so it is half past an hour.\n2. The short hand is between the 2 and the 3. It has passed the 2 and not yet reached the 3.\n3. So it is still the 2 o'clock hour. The time is **half past 2**.\n4. **Check:** in half an hour the long hand reaches the 12 and the short hand reaches the 3. That is 3 o'clock, which comes after half past 2. ✓\n\n**In class:** on a geared clock, start at 2 o'clock and wind slowly. Stop at half past and ask \"which number has the short hand passed?\"",
+  "misconceptionIds": ["mis-half-past-next-hour"],
+  "checkItems": [
+    {
+      "id": "pri-time-01-q1",
+      "stemMd": "The long hand points to the 6. The short hand is halfway between the 7 and the 8. What time is it?",
+      "type": "mcq",
+      "options": ["half past 7", "half past 8", "half past 6"],
+      "answer": "half past 7",
+      "feedbackCorrect": "Yes. The short hand has passed the 7 but has not reached the 8, so it is half past 7.",
+      "feedbackIncorrect": "Read the number the short hand has just passed. It is between the 7 and the 8, so it is half past 7.",
+      "wrongAnswers": [
+        {
+          "answer": "half past 8",
+          "misconceptionId": "mis-half-past-next-hour",
+          "feedback": "The short hand is heading to the 8 but has not reached it. It will not be 8 o'clock until it does. It has passed the 7, so the time is half past 7."
+        },
+        {
+          "answer": "half past 6",
+          "feedback": "The 6 is where the long hand points, and it tells us \"half past\". The hour comes from the short hand, which has passed the 7. The time is half past 7."
+        }
+      ]
+    },
+    {
+      "id": "pri-time-01-q2",
+      "stemMd": "Where does the short hand point at half past 10?",
+      "type": "mcq",
+      "options": [
+        "Halfway between the 10 and the 11",
+        "Halfway between the 9 and the 10",
+        "Straight at the 10"
+      ],
+      "answer": "Halfway between the 10 and the 11",
+      "feedbackCorrect": "Yes. At half past 10 the short hand has passed the 10 and is halfway to the 11.",
+      "feedbackIncorrect": "From 10 o'clock to 11 o'clock the short hand moves from the 10 to the 11. Half way through that hour it is halfway between the 10 and the 11.",
+      "wrongAnswers": [
+        {
+          "answer": "Halfway between the 9 and the 10",
+          "misconceptionId": "mis-half-past-next-hour",
+          "feedback": "Halfway between the 9 and the 10 is half past 9, because the hand has passed the 9. Half past 10 comes after 10 o'clock, so the hand has passed the 10."
+        },
+        {
+          "answer": "Straight at the 10",
+          "feedback": "The short hand points straight at the 10 only at 10 o'clock. It keeps moving, so half an hour later it is halfway to the 11."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Use a geared clock. Set it to an o'clock time, then wind it slowly to half past while students say \"passed the ..., not yet the ...\". Then show a half past time and ask students to write the time on a whiteboard. Look for answers one hour ahead.",
+  "reflectPrompt": "Do the clock pictures your students use show the short hand moving between the numbers, or pointing straight at a number at half past? How could you show the short hand travelling?",
+  "reviewedBy": null
+}
