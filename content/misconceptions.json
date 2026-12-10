@@ -399,6 +399,46 @@
       "whyItHappens": "Students learn Pythagoras' theorem as \"square, add, square root\" from examples that find the hypotenuse. When the unknown is a shorter side they follow the same steps without asking which side is the longest.",
       "howToRespond": "Have students mark the hypotenuse first, every time, then write $c^2 = a^2 + b^2$ with the numbers in place. If the hypotenuse is known, the shorter side comes from a subtraction. Ask: can a shorter side be longer than the hypotenuse?",
       "diagnosticQuestion": "A right-angled triangle has a hypotenuse of 10 cm and one side of 6 cm. Find the third side, and say how you know it must be less than 10 cm."
+    },
+    {
+      "id": "mis-index-law-multiply",
+      "topicTag": "algebra.techniques",
+      "studentSays": "$x^3 \\times x^4 = x^{12}$, because you multiply the indices.",
+      "whyItHappens": "Students see a multiplication sign and multiply every number they can see. The rule for a power of a power, $(x^3)^4 = x^{12}$, looks similar and gets mixed up with the rule for multiplying powers.",
+      "howToRespond": "Write both powers in expanded form: $x^3 \\times x^4$ is three factors of $x$ and then four more, so seven factors altogether. Put $x^3 \\times x^4$ and $(x^3)^4$ side by side and expand both, so students see when the indices are added and when they are multiplied.",
+      "diagnosticQuestion": "Simplify $a^2 \\times a^5$ and $(a^2)^5$. Write each in expanded form to show why the answers differ."
+    },
+    {
+      "id": "mis-without-replacement-same",
+      "topicTag": "statistics.probability",
+      "studentSays": "3 of the 5 counters are red, so the chance both are red is $\\frac{3}{5} \\times \\frac{3}{5}$, even though the first counter isn't put back.",
+      "whyItHappens": "Students learn the multiplication method from experiments with replacement or with coins and dice, where nothing changes between steps. They don't picture the bag after the first counter has gone.",
+      "howToRespond": "Act it out: take one red counter out and leave it on the desk, then ask how many counters are left and how many are red. Draw the tree diagram with the second branches written only after the first counter is removed.",
+      "diagnosticQuestion": "A bag has 4 green and 3 yellow counters. Two are taken out without replacement. What is the probability that both are green? What would it be with replacement?"
+    },
+    {
+      "id": "mis-similar-additive",
+      "topicTag": "measurement.trigonometry",
+      "studentSays": "The side went from 4 cm to 10 cm, which is 6 more, so the 6 cm side becomes 12 cm.",
+      "whyItHappens": "Students use additive thinking (add the same amount) where similarity is multiplicative (multiply by the same scale factor). Adding feels natural because it keeps the differences between the sides the same.",
+      "howToRespond": "Draw both triangles and work out the scale factor first: $10 \\div 4 = 2.5$. Then test the additive answer: a 1 cm side would become 7 cm, which is clearly not the same shape. Ask students to check that every pair of matching sides has the same ratio.",
+      "diagnosticQuestion": "A triangle has sides of 2 cm, 5 cm and 6 cm. It is enlarged so the 2 cm side becomes 8 cm. How long do the other sides become?"
+    },
+    {
+      "id": "mis-declining-balance-straight",
+      "topicTag": "senior.financial",
+      "studentSays": "The car loses 15% of \\$30 000 in the first year, which is \\$4500, so after 3 years it has lost \\$13 500.",
+      "whyItHappens": "Students work out the first year's loss and repeat it, treating declining balance depreciation like straight-line depreciation. The percentage stays the same each year, so the amount seems to stay the same too.",
+      "howToRespond": "Build a table year by year: each year's loss is 15% of that year's starting value, so the losses shrink. Then link the table to $S = V_0(1 - r)^n$, and graph both methods to show the straight line and the curve.",
+      "diagnosticQuestion": "A \\$20 000 machine depreciates at 10% a year by declining balance. How much value does it lose in the first year and in the second year?"
+    },
+    {
+      "id": "mis-zscore-raw-compare",
+      "topicTag": "senior.statistics",
+      "studentSays": "I got 72 in Maths and 65 in English, so I did better in Maths.",
+      "whyItHappens": "Students compare raw marks because higher numbers look better. They don't take into account that the two tests had different means and spreads, so the same mark can mean very different things.",
+      "howToRespond": "Ask how each mark compares with the rest of the class. Convert each to a z-score and mark both on one number line of z-scores. A mark 2 standard deviations above the mean is a better result than one 1 standard deviation above it, whatever the raw marks are.",
+      "diagnosticQuestion": "Jade scored 80 in a test with mean 74 and standard deviation 3, and 85 in a test with mean 79 and standard deviation 6. In which test did she do better compared with the class?"
     }
   ]
 }

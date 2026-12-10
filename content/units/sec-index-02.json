@@ -1,0 +1,68 @@
+{
+  "id": "sec-index-02",
+  "moduleId": "mod-years-9-10",
+  "title": "Multiplying powers: add the indices",
+  "domain": "CK",
+  "tags": ["algebra.techniques"],
+  "audience": ["secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["9", "10"],
+  "durationMinutes": 6,
+  "format": ["text", "worked_example"],
+  "difficulty": 2,
+  "curriculumRefs": {
+    "ac9": ["AC9M9A01", "AC9M10A01"],
+    "nsw": ["MA5-IND-C-01"],
+    "vic": ["VC2M9A01", "VC2M10A02"],
+    "wa": ["Year 9 Algebraic techniques", "Year 10 Algebraic techniques"]
+  },
+  "aitslStandards": [],
+  "hook": "$x^3 \\times x^4 = x^{12}$ is a very common error when Year 9 students use the index laws. They see a multiplication sign and multiply the indices. The expanded form shows the factors being counted, which is adding.",
+  "coreIdeaMd": "In a power such as $x^3$, the **index** tells how many times the **base** is used as a factor: $x^3 = x \\times x \\times x$.\n\nWhen two powers of the same base are multiplied, the factors join together, so their count is the total of the two indices. With numbers first:\n\n$2^3 \\times 2^4 = (2 \\times 2 \\times 2) \\times (2 \\times 2 \\times 2 \\times 2) = 2^7$\n\nIn words: to multiply powers of the same base, keep the base and add the indices. As a rule, this is the **product law**:\n\n$$a^m \\times a^n = a^{m+n}$$\n\nSo $x^3 \\times x^4 = x^7$.\n\nMultiplying the indices belongs to a different law, a **power of a power**: $(x^3)^4$ is four factors of $x^3$, which is $x^{12}$.",
+  "workedExampleMd": "**(a) Simplify $3^2 \\times 3^5$.**\n\n1. Same base, 3, so use the product law: $a^m \\times a^n = a^{m+n}$.\n2. Add the indices: $2 + 5 = 7$.\n3. $3^2 \\times 3^5 = 3^7$.\n\n**(b) Simplify $a^4 \\times a^6$.**\n\n1. Same base, $a$. Add the indices: $4 + 6 = 10$.\n2. $a^4 \\times a^6 = a^{10}$.\n\n**(c) Simplify $2x^3 \\times 5x^2$.**\n\n1. Multiply the numbers: $2 \\times 5 = 10$.\n2. Use the product law for the powers of $x$: $x^3 \\times x^2 = x^5$.\n3. $2x^3 \\times 5x^2 = 10x^5$.\n\n**In class:** when a student multiplies the indices, ask them to write out the factors and count them.",
+  "misconceptionIds": ["mis-index-law-multiply"],
+  "checkItems": [
+    {
+      "id": "sec-index-02-q1",
+      "stemMd": "Simplify $x^5 \\times x^3$.",
+      "type": "mcq",
+      "options": ["$x^8$", "$x^{15}$", "$2x^8$"],
+      "answer": "$x^8$",
+      "feedbackCorrect": "Yes. Same base, so add the indices: $x^5 \\times x^3 = x^{5+3} = x^8$.",
+      "feedbackIncorrect": "Use the product law: same base, add the indices. $x^5 \\times x^3 = x^{5+3} = x^8$. Five factors of $x$ and three more make eight.",
+      "wrongAnswers": [
+        {
+          "answer": "$x^{15}$",
+          "misconceptionId": "mis-index-law-multiply",
+          "feedback": "The indices have been multiplied. Expand: five factors of $x$ times three factors of $x$ is eight factors, so add the indices: $x^8$. Multiplying indices is for a power of a power, such as $(x^5)^3$."
+        },
+        {
+          "answer": "$2x^8$",
+          "feedback": "The indices are right, but there is only one $x^8$. Multiplying $x^5$ by $x^3$ joins the factors together; it does not make two lots. $x^5 \\times x^3 = x^8$."
+        }
+      ]
+    },
+    {
+      "id": "sec-index-02-q2",
+      "stemMd": "Simplify $4m^2 \\times 3m^6$.",
+      "type": "mcq",
+      "options": ["$12m^8$", "$12m^{12}$", "$7m^8$"],
+      "answer": "$12m^8$",
+      "feedbackCorrect": "Yes. Multiply the numbers, $4 \\times 3 = 12$, and add the indices, $m^2 \\times m^6 = m^8$. So $12m^8$.",
+      "feedbackIncorrect": "Deal with the numbers and the powers separately. $4 \\times 3 = 12$, and by the product law $m^2 \\times m^6 = m^{2+6} = m^8$. So $12m^8$.",
+      "wrongAnswers": [
+        {
+          "answer": "$12m^{12}$",
+          "misconceptionId": "mis-index-law-multiply",
+          "feedback": "The numbers are right, but the indices have been multiplied. $m^2 \\times m^6$ is two factors of $m$ and six more, so add the indices: $m^8$. The answer is $12m^8$."
+        },
+        {
+          "answer": "$7m^8$",
+          "feedback": "The indices are right, but the numbers have been added. The numbers are factors too, so multiply them: $4 \\times 3 = 12$. The answer is $12m^8$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Put $x^3 \\times x^4$ and $(x^3)^4$ side by side on the board. Have half the class expand the first and half the second, then count the factors of $x$. Ask the class to write the rule for each in words (\"add the indices\", \"multiply the indices\") before writing it with pronumerals.",
+  "reflectPrompt": "When your students multiply powers such as $x^3 \\times x^4$, do they add or multiply the indices? Would writing out the factors, or comparing with $(x^3)^4$, help a student who writes $x^{12}$ more?",
+  "reviewedBy": null
+}

@@ -1,0 +1,68 @@
+{
+  "id": "sec-sim-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Similar triangles: multiply by the scale factor",
+  "domain": "CK",
+  "tags": ["measurement.trigonometry"],
+  "audience": ["secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["9"],
+  "durationMinutes": 6,
+  "format": ["text", "worked_example"],
+  "difficulty": 2,
+  "curriculumRefs": {
+    "ac9": ["AC9M9M03"],
+    "nsw": ["MA5-GEO-C-01"],
+    "vic": ["VC2M9M03"],
+    "wa": ["Year 9 Two-dimensional space and structures"]
+  },
+  "aitslStandards": [],
+  "hook": "One side of a triangle grows from 4 cm to 10 cm. Ask Year 9 students how long the 6 cm side becomes and many say 12 cm: 6 more, like the first side. Similarity is about multiplying by a scale factor, not adding the same amount, and a quick test shows why.",
+  "coreIdeaMd": "Two shapes are **similar** when one is an enlargement of the other: the matching angles are equal, and every length is multiplied by the same number.\n\nThat number is the **scale factor**. In words, the scale factor is a length on the new shape divided by the matching length on the original. Every other length is then multiplied by it.\n\nFor example, if a triangle is enlarged so a 4 cm side becomes 10 cm, the scale factor is $10 \\div 4 = 2.5$, and every side of the new triangle is 2.5 times the matching side. The angles do not change, so matching sides are the ones opposite equal angles.\n\nAdding 6 cm to every side keeps the differences the same but changes the shape. Test it on a tiny side: a 1 cm side would become 7 cm, seven times as long, while the 4 cm side only grew to $2.5$ times as long.",
+  "workedExampleMd": "**A triangle has sides 4 cm, 6 cm and 7 cm. It is enlarged so the 4 cm side becomes 10 cm. Find the other two sides.**\n\n```visual\n{\"type\": \"triangle\", \"angles\": [34.77, 58.81, 86.42], \"sides\": [\"4 cm\", \"6 cm\", \"7 cm\"]}\n```\n\n```visual\n{\"type\": \"triangle\", \"angles\": [34.77, 58.81, 86.42], \"sides\": [\"10 cm\", \"a\", \"b\"], \"rotate\": 35}\n```\n\n1. Match the sides. The enlarged triangle is turned, but its vertices are labelled to match, so side BC (10 cm) matches side BC (4 cm).\n2. Find the scale factor: $10 \\div 4 = 2.5$.\n3. Multiply each other side: $a = 6 \\times 2.5 = 15$ cm and $b = 7 \\times 2.5 = 17.5$ cm.\n4. **Check:** the ratios of matching sides are equal: $\\frac{10}{4} = \\frac{15}{6} = \\frac{17.5}{7} = 2.5$. ✓\n\nAdding 6 cm to each side gives 12 cm and 13 cm, and $\\frac{12}{6} = 2$, not $2.5$, so that triangle is not similar.\n\n**In class:** have students write the scale factor as a sentence first: \"every length is multiplied by 2.5\".",
+  "misconceptionIds": ["mis-similar-additive"],
+  "checkItems": [
+    {
+      "id": "sec-sim-01-q1",
+      "stemMd": "The two triangles are similar. The 3 cm side matches the 9 cm side. Find $y$, the side that matches the 5 cm side. (Not to scale.)\n\n```visual\n{\"type\": \"triangle\", \"angles\": [29.93, 56.25, 93.82], \"sides\": [\"3 cm\", \"5 cm\", \"6 cm\"]}\n```\n\n```visual\n{\"type\": \"triangle\", \"angles\": [29.93, 56.25, 93.82], \"sides\": [\"9 cm\", \"y\", \"18 cm\"], \"rotate\": -40}\n```",
+      "type": "mcq",
+      "options": ["15 cm", "11 cm", "18 cm"],
+      "answer": "15 cm",
+      "feedbackCorrect": "Yes. The scale factor is $9 \\div 3 = 3$, so $y = 5 \\times 3 = 15$ cm.",
+      "feedbackIncorrect": "Find the scale factor from the matching sides: $9 \\div 3 = 3$. Every length is multiplied by 3, so $y = 5 \\times 3 = 15$ cm.",
+      "wrongAnswers": [
+        {
+          "answer": "11 cm",
+          "misconceptionId": "mis-similar-additive",
+          "feedback": "6 cm has been added, because 3 cm grew to 9 cm. Similar shapes multiply every length by the same scale factor: $9 \\div 3 = 3$, so $y = 5 \\times 3 = 15$ cm. Check the 6 cm side: $6 \\times 3 = 18$ cm, as shown."
+        },
+        {
+          "answer": "18 cm",
+          "feedback": "18 cm matches the 6 cm side, not the 5 cm side. Using the scale factor $9 \\div 3 = 3$, the side matching 5 cm is $5 \\times 3 = 15$ cm."
+        }
+      ]
+    },
+    {
+      "id": "sec-sim-01-q2",
+      "stemMd": "At the same time of day, a 1.5 m post casts a 2 m shadow and a tree casts a 12 m shadow. The post and its shadow make a triangle similar to the one made by the tree and its shadow. How tall is the tree?",
+      "type": "mcq",
+      "options": ["9 m", "11.5 m", "16 m"],
+      "answer": "9 m",
+      "feedbackCorrect": "Yes. The scale factor from the post's shadow to the tree's shadow is $12 \\div 2 = 6$, so the tree is $1.5 \\times 6 = 9$ m tall.",
+      "feedbackIncorrect": "Match the shadows: $12 \\div 2 = 6$, so the tree's triangle is 6 times the size of the post's. The tree is $1.5 \\times 6 = 9$ m tall.",
+      "wrongAnswers": [
+        {
+          "answer": "11.5 m",
+          "misconceptionId": "mis-similar-additive",
+          "feedback": "10 m has been added, because the shadow grew by 10 m. Similar triangles multiply every length by the scale factor: $12 \\div 2 = 6$, so the tree is $1.5 \\times 6 = 9$ m."
+        },
+        {
+          "answer": "16 m",
+          "feedback": "The scale factor has been found from the wrong pair of lengths ($12 \\times 2 \\div 1.5$). Match shadow with shadow: $12 \\div 2 = 6$, then height with height: $1.5 \\times 6 = 9$ m."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Have students draw a triangle with sides 2 cm, 3 cm and 4 cm. Half the class makes a copy by adding 3 cm to every side, and half by multiplying every side by 2.5. Cut them out and compare the shapes and angles. Ask: \"Which copy is the same shape? What does the scale factor do?\"",
+  "reflectPrompt": "When your students find a missing side in similar triangles, do they find a scale factor or add the difference? Would comparing the two cut-out copies convince a student who adds?",
+  "reviewedBy": null
+}
