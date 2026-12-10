@@ -1,0 +1,68 @@
+{
+  "id": "sec-grad-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Gradient is rise over run, not run over rise",
+  "domain": "CK",
+  "tags": ["algebra.linear"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9A03"],
+    "nsw": ["MA5-LIN-C-01"],
+    "vic": ["VC2M9A04"],
+    "wa": ["Year 9 Linear and non-linear patterns and relationships"]
+  },
+  "aitslStandards": [],
+  "hook": "Asked for the gradient between $(1, 2)$ and $(5, 4)$, a Year 9 student writes 2: \"4 across and 2 up\". They know gradient is a fraction of two changes but have flipped it. A gentle line with a gradient of 2 should look wrong, and that is the check to teach.",
+  "coreIdeaMd": "The **gradient** of a line measures its steepness: how far it goes **up for each 1 across**.\n\n$$\\text{gradient} = \\frac{\\text{rise}}{\\text{run}} = \\frac{\\text{change in } y}{\\text{change in } x}$$\n\nFrom $(1, 2)$ to $(5, 4)$ the line goes 4 across (run) and 2 up (rise), so the gradient is $\\frac{2}{4} = \\frac{1}{2}$. It rises half a unit for each unit across, which is gentle.\n\n```visual\n{\"type\": \"graph\", \"xMin\": -1, \"xMax\": 6, \"yMin\": -1, \"yMax\": 6, \"lines\": [{\"m\": 0.5, \"c\": 1.5}], \"points\": [{\"x\": 1, \"y\": 2, \"label\": \"(1, 2)\"}, {\"x\": 5, \"y\": 4, \"label\": \"(5, 4)\"}]}\n```\n\n**Check against the picture.** A gradient bigger than 1 means the line rises more than it runs, so it is steeper than a 45° line. A gradient between 0 and 1 means it is gentler. If the picture and the number disagree, the fraction is upside down.",
+  "workedExampleMd": "**Find the gradient of the line through $(2, 1)$ and $(5, 7)$.**\n\n```visual\n{\"type\": \"graph\", \"xMin\": -1, \"xMax\": 7, \"yMin\": -1, \"yMax\": 9, \"lines\": [{\"m\": 2, \"c\": -3}], \"points\": [{\"x\": 2, \"y\": 1, \"label\": \"(2, 1)\"}, {\"x\": 5, \"y\": 7, \"label\": \"(5, 7)\"}]}\n```\n\n1. Rise: the change in $y$ is $7 - 1 = 6$.\n2. Run: the change in $x$ is $5 - 2 = 3$.\n3. Gradient $= \\frac{\\text{rise}}{\\text{run}} = \\frac{6}{3} = 2$.\n4. **Check:** the line rises 2 for every 1 across, so it is steeper than 45°. The picture agrees. ✓\n\n**In class:** ask \"steep or gentle?\" before students calculate, and \"does your number agree?\" after.",
+  "misconceptionIds": ["mis-gradient-run-over-rise"],
+  "checkItems": [
+    {
+      "id": "sec-grad-01-q1",
+      "stemMd": "Find the gradient of the line through $(1, 2)$ and $(5, 4)$.",
+      "type": "mcq",
+      "options": ["$\\frac{1}{2}$", "$2$", "$\\frac{3}{4}$"],
+      "answer": "$\\frac{1}{2}$",
+      "feedbackCorrect": "Yes. Rise is 2 and run is 4, so the gradient is $\\frac{2}{4} = \\frac{1}{2}$.",
+      "feedbackIncorrect": "Gradient is rise over run. The rise is $4 - 2 = 2$ and the run is $5 - 1 = 4$, so $\\frac{2}{4} = \\frac{1}{2}$.",
+      "wrongAnswers": [
+        {
+          "answer": "$2$",
+          "misconceptionId": "mis-gradient-run-over-rise",
+          "feedback": "That is run over rise. The line goes up 2 while it goes across 4, so it rises half a unit for each unit across: $\\frac{1}{2}$. A gradient of 2 would be much steeper."
+        },
+        {
+          "answer": "$\\frac{3}{4}$",
+          "feedback": "That uses the $y$-values over the $x$-values of one point. Use the changes: rise 2, run 4, so $\\frac{1}{2}$."
+        }
+      ]
+    },
+    {
+      "id": "sec-grad-01-q2",
+      "stemMd": "Find the gradient of the line through $(0, 6)$ and $(3, 0)$.",
+      "type": "mcq",
+      "options": ["$-2$", "$-\\frac{1}{2}$", "$2$"],
+      "answer": "$-2$",
+      "feedbackCorrect": "Yes. Rise is $0 - 6 = -6$ and run is 3, so the gradient is $\\frac{-6}{3} = -2$.",
+      "feedbackIncorrect": "The line falls 6 while it goes across 3. Rise over run is $\\frac{-6}{3} = -2$.",
+      "wrongAnswers": [
+        {
+          "answer": "$-\\frac{1}{2}$",
+          "misconceptionId": "mis-gradient-run-over-rise",
+          "feedback": "That is run over rise. The line drops 6 for 3 across, which is 2 down for each 1 across: $-2$."
+        },
+        {
+          "answer": "$2$",
+          "feedback": "The line goes down from left to right, so the gradient is negative: $\\frac{-6}{3} = -2$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Show four lines on a grid with no numbers and have students sort them from gentlest to steepest. Then they calculate each gradient as rise over run and check the order matches.",
+  "reflectPrompt": "Do your students check a gradient against the picture of the line? What quick visual check could they use every time?",
+  "reviewedBy": null
+}

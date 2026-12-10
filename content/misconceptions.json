@@ -599,6 +599,46 @@
       "whyItHappens": "Students hear about tax brackets as \"which bracket you are in\", as if the bracket sets one rate for the whole income. Australian income tax is marginal: each rate applies only to the part of the income inside its bracket.",
       "howToRespond": "Draw income as a bar cut at the bracket thresholds, with each piece labelled with its own rate. Work out the tax on each piece and add. Then add \\$1000 to the income and show that only the last piece grows.",
       "diagnosticQuestion": "In a simplified tax table, income up to \\$50 000 is taxed at 20% above a tax-free \\$20 000, and income over \\$50 000 at 30%. If income rises from \\$49 000 to \\$51 000, how much extra tax is paid?"
+    },
+    {
+      "id": "mis-elimination-fixed-rule",
+      "topicTag": "algebra.linear",
+      "studentSays": "I added the two equations to get rid of the $x$ terms: $3x + 3x$ and then they cancel.",
+      "whyItHappens": "Students learn elimination from one example (often one where adding works) and keep the action, not the reason. They do not check whether the terms they want to remove have the same sign (subtract) or opposite signs (add), so they add $3x$ and $3x$ and expect them to vanish.",
+      "howToRespond": "Before any adding or subtracting, have students circle the pair of terms they want to remove and say what happens to them: $3x - 3x = 0$ removes $x$, but $3x + 3x = 6x$ does not. Link it to the graph: the solution is where the lines cross, so a correct answer must satisfy both equations.",
+      "diagnosticQuestion": "For $2x + 5y = 19$ and $2x - y = 1$, which removes $x$: adding or subtracting the equations? Why?"
+    },
+    {
+      "id": "mis-factor-sign",
+      "topicTag": "algebra.techniques",
+      "studentSays": "$x^2 - 2x - 15 = (x + 5)(x - 3)$, because 5 times $-3$ is $-15$.",
+      "whyItHappens": "Students search for a factor pair of the constant term and stop once the product is right. They do not check the sum against the middle coefficient, so the signs of the pair are often swapped.",
+      "howToRespond": "Make a two-column table: factor pairs of the constant, and their sums. Only the pair with the right product and the right sum works. Always expand the answer to check: $(x + 5)(x - 3) = x^2 + 2x - 15$, which has the wrong middle term.",
+      "diagnosticQuestion": "Factorise $x^2 + 3x - 10$. Expand your answer to check it."
+    },
+    {
+      "id": "mis-gradient-run-over-rise",
+      "topicTag": "algebra.linear",
+      "studentSays": "From $(1, 2)$ to $(5, 4)$ it goes 4 across and 2 up, so the gradient is $\\frac{4}{2} = 2$.",
+      "whyItHappens": "Students remember that gradient is a fraction of the two changes but not which goes on top. Reading a graph left to right, the horizontal change comes first, so it ends up as the numerator.",
+      "howToRespond": "Tie gradient to steepness: a steeper line has a bigger gradient, and steeper means more rise for each step across. Ask \"how far up for each 1 across?\", which is rise divided by run. Check against the picture: a line that rises gently cannot have a gradient of 2.",
+      "diagnosticQuestion": "Find the gradient of the line through $(0, 1)$ and $(6, 4)$. Is the line steep or gentle? Does your answer agree?"
+    },
+    {
+      "id": "mis-negative-index-negative",
+      "topicTag": "algebra.techniques",
+      "studentSays": "$3.2 \\times 10^{-4}$ is $-32\\,000$, because the power is negative.",
+      "whyItHappens": "Students link the minus sign to negative numbers, the only meaning it has had so far. They know a positive index moves the digits left, and read the negative index as \"make it negative\" instead of \"divide by 10 that many times\".",
+      "howToRespond": "Build the pattern: $10^2 = 100$, $10^1 = 10$, $10^0 = 1$, $10^{-1} = \\frac{1}{10}$, $10^{-2} = \\frac{1}{100}$. Each step divides by 10. So $10^{-4}$ is a small positive number, and $3.2 \\times 10^{-4}$ is $3.2$ divided by 10 four times: $0.00032$.",
+      "diagnosticQuestion": "Write $6 \\times 10^{-3}$ as an ordinary number. Is it bigger or less than 1? Is it positive or negative?"
+    },
+    {
+      "id": "mis-compound-as-simple",
+      "topicTag": "algebra.non-linear",
+      "studentSays": "5% a year, compounded, for 3 years is 15% altogether.",
+      "whyItHappens": "Students treat each year's percentage as a fixed amount of the original, which is simple interest. With compound interest each year's percentage is taken of a larger balance, so the increases grow. The difference is small over a few years, which hides the error.",
+      "howToRespond": "Track the balance year by year in a table before using the formula. Each row is the previous balance times 1.05, not the original plus another 5% of it. Then compare the simple and compound totals over 3, 10 and 30 years so students see the gap open up.",
+      "diagnosticQuestion": "\\$1000 earns 10% a year compound interest. What is the balance after 2 years? What would it be with simple interest?"
     }
   ]
 }

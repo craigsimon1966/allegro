@@ -98,7 +98,9 @@ describe('buildPathway', () => {
     expect(unitById(items[0]!.unitId)?.tags).toContain('algebra.linear');
   });
 
-  it('keeps every demo teacher week the same with their own year levels (no ratings yet)', () => {
+  it('keeps every demo teacher week the same with their own year levels, minus other years (no ratings yet)', () => {
+    // Since Years 9 and 10 linear units arrived, a week built with no year levels can include
+    // them, so with the teacher's own years the week is the same less those units.
     for (const p of PERSONAS) {
       const input = {
         ...base,
@@ -106,8 +108,15 @@ describe('buildPathway', () => {
         hoursPerWeek: p.guided.hoursPerWeek ?? 2,
         teachingDaysPerWeek: p.guided.teachingDaysPerWeek ?? null,
       };
-      expect(buildPathway({ ...input, yearLevels: p.guided.yearLevels })).toEqual(
-        buildPathway(input),
+      const own = buildPathway({ ...input, yearLevels: p.guided.yearLevels });
+      for (const it of own) {
+        expect(unitFitsYears(unitById(it.unitId)!, p.guided.yearLevels ?? [])).toBe(true);
+      }
+      const ids = (items: { unitId: string }[]) => items.map((i) => i.unitId);
+      expect(ids(own)).toEqual(
+        ids(buildPathway(input)).filter((id) =>
+          unitFitsYears(unitById(id)!, p.guided.yearLevels ?? []),
+        ),
       );
     }
   });
