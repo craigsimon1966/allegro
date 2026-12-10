@@ -1,0 +1,67 @@
+{
+  "id": "pri-number-03",
+  "moduleId": "mod-primary",
+  "title": "Tens and ones: what the 4 in 46 is worth",
+  "domain": "CK",
+  "tags": ["primary.early-number"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["1", "2"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M1N02", "AC9M2N02"],
+    "nsw": ["MA1-RWN-01", "MA1-RWN-02"],
+    "vic": ["VC2M1N02", "VC2M2N02"],
+    "wa": ["Year 1 Understanding number", "Year 2 Understanding number"]
+  },
+  "aitslStandards": [],
+  "hook": "Give a Year 1 or 2 student 46 counters and ask them to show what the 4 in 46 stands for. Many point to 4 counters. They can read and write 46, but they see two digits side by side, not 4 tens and 6 ones. Bundling into tens makes the value of each digit something they can count.",
+  "coreIdeaMd": "In a two-digit number the **place** of a digit decides its value. The left digit counts **tens** (groups of ten) and the right digit counts **ones**. In 46 the 4 stands for 4 tens, which is 40, and the 6 stands for 6 ones.\n\nA **bar model** shows this. A bar model is a long rectangle split into parts, and each part is labelled with how many it stands for. Here is 46 as 4 parts of ten and one part of 6:\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"parts\": [{\"size\": 10, \"label\": \"10\"}, {\"size\": 10, \"label\": \"10\"}, {\"size\": 10, \"label\": \"10\"}, {\"size\": 10, \"label\": \"10\"}, {\"size\": 6, \"label\": \"6\", \"shaded\": true}]}], \"total\": \"46\"}\n```\n\nStudents can **partition** (split) 46 into $40 + 6$, and also in other ways, such as $30 + 16$. Each way names the same number of things. Renaming a ten as 10 ones is the idea students need later for subtracting with regrouping.",
+  "workedExampleMd": "**What does each digit in 37 stand for?**\n\n1. Bundle 37 sticks into tens. There are 3 bundles and 7 loose sticks.\n2. Count the bundles in tens: 10, 20, 30. The 3 stands for 3 tens, which is 30.\n3. The 7 stands for 7 ones.\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"parts\": [{\"size\": 10, \"label\": \"10\"}, {\"size\": 10, \"label\": \"10\"}, {\"size\": 10, \"label\": \"10\"}, {\"size\": 7, \"label\": \"7\", \"shaded\": true}]}], \"total\": \"37\"}\n```\n\n4. So $37 = 30 + 7$.\n5. Undo one bundle: 2 tens and 17 ones is still 37, so $37 = 20 + 17$.\n\n**In class:** ask students to say 37 three ways: \"thirty-seven\", \"3 tens and 7 ones\" and \"30 and 7\", pointing to the bundles and the loose sticks.",
+  "misconceptionIds": ["mis-digit-face-value"],
+  "checkItems": [
+    {
+      "id": "pri-number-03-q1",
+      "stemMd": "Jai has 52 pencils. They are in boxes of ten, with some loose. How many pencils does the 5 in 52 stand for?",
+      "type": "mcq",
+      "options": ["50", "5", "2"],
+      "answer": "50",
+      "feedbackCorrect": "Yes. The 5 is in the tens place, so it stands for 5 boxes of ten: 50 pencils. The 2 stands for the 2 loose pencils.",
+      "feedbackIncorrect": "The 5 is in the tens place. It counts boxes of ten: 10, 20, 30, 40, 50. So it stands for 50 pencils.",
+      "wrongAnswers": [
+        {
+          "answer": "5",
+          "misconceptionId": "mis-digit-face-value",
+          "feedback": "The 5 counts boxes, not single pencils. Each box holds ten, so count the boxes in tens: 10, 20, 30, 40, 50. The 5 in 52 stands for 50 pencils."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 is the number of loose pencils, shown by the ones digit. The question asks about the 5, which counts boxes of ten: 50 pencils."
+        }
+      ]
+    },
+    {
+      "id": "pri-number-03-q2",
+      "stemMd": "Which is another way to make 64?",
+      "type": "mcq",
+      "options": ["5 tens and 14 ones", "5 tens and 4 ones", "6 tens and 14 ones"],
+      "answer": "5 tens and 14 ones",
+      "feedbackCorrect": "Yes. Undo one ten into 10 ones: 6 tens and 4 ones becomes 5 tens and 14 ones. $50 + 14 = 64$.",
+      "feedbackIncorrect": "Start with 6 tens and 4 ones. Undo one ten into 10 ones: 5 tens and 14 ones. Check: $50 + 14 = 64$.",
+      "wrongAnswers": [
+        {
+          "answer": "5 tens and 4 ones",
+          "feedback": "One ten has been taken away but its 10 ones have not been added to the ones. 5 tens and 4 ones is 54. Undo the ten into 10 ones: 5 tens and 14 ones is 64."
+        },
+        {
+          "answer": "6 tens and 14 ones",
+          "feedback": "10 ones have been added but no ten was undone. 6 tens and 14 ones is $60 + 14 = 74$. Take one ten away as you add the 10 ones: 5 tens and 14 ones."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give pairs a handful of sticks and rubber bands. One student bundles the sticks into tens and writes the number. The partner circles the digit in the tens place and shows that many sticks. Then ask them to undo one bundle and say the number a new way, such as \"3 tens and 15 ones\".",
+  "reflectPrompt": "If you ask your students to show what the 4 in 46 stands for with counters, how many would point to 4 counters? How would bundling into tens change what they point to?",
+  "reviewedBy": null
+}

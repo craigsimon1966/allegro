@@ -1,0 +1,68 @@
+{
+  "id": "pri-meas-02",
+  "moduleId": "mod-primary-number",
+  "title": "Measuring with a ruler: count the spaces",
+  "domain": "CK",
+  "tags": ["measurement.length-area-angles"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["3"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M3M02"],
+    "nsw": ["MA2-GM-02"],
+    "vic": ["VC2M3M02"],
+    "wa": ["Year 3 Two-dimensional space and structures"]
+  },
+  "aitslStandards": [],
+  "hook": "Put a pencil on a ruler from the 2 cm mark to the 9 cm mark and many Year 3 students will say it is 9 cm long. They read the number at the end because that has always worked when the pencil started at zero. Measuring is counting units, and a ruler is a row of units.",
+  "coreIdeaMd": "A ruler measures **length** by counting **units**. Each space between two marks is one unit, here 1 cm. The numbers on a ruler tell you how far each mark is from zero.\n\nSo the length of an object is the number of centimetre spaces it covers. When the object starts at zero, the number at its end is the length. When it starts somewhere else, count the spaces, or subtract the start from the end.\n\nWe can draw a ruler as a **number line**: a line with numbers in order and equal spaces between them. The arrow shows the length of the object. This pencil starts at 0 and ends at 8, so it covers 8 spaces:\n\n```visual\n{\"type\": \"number_line\", \"min\": 0, \"max\": 12, \"jumps\": [{\"from\": 0, \"to\": 8, \"label\": \"8 cm\"}]}\n```\n\nStudents who line the object up with the 1, or read the end number when the object starts elsewhere, are reading the ruler as numbers instead of counting units.",
+  "workedExampleMd": "**A crayon starts at the 3 cm mark and ends at the 8 cm mark. How long is it?**\n\n1. The crayon does not start at zero, so reading the end number (8) won't give its length.\n2. Count the centimetre spaces it covers, one jump for each space:\n\n```visual\n{\"type\": \"number_line\", \"min\": 0, \"max\": 12, \"jumps\": [{\"from\": 3, \"to\": 4, \"label\": \"1\"}, {\"from\": 4, \"to\": 5, \"label\": \"2\"}, {\"from\": 5, \"to\": 6, \"label\": \"3\"}, {\"from\": 6, \"to\": 7, \"label\": \"4\"}, {\"from\": 7, \"to\": 8, \"label\": \"5\"}]}\n```\n\n3. There are 5 spaces, so the crayon is 5 cm long.\n4. **Check:** subtract the start from the end. $8 - 3 = 5$. ✓\n\n**In class:** have students touch each space, not each mark, as they count. Counting the marks from 3 to 8 gives 6, one too many.",
+  "misconceptionIds": ["mis-ruler-read-end"],
+  "checkItems": [
+    {
+      "id": "pri-meas-02-q1",
+      "stemMd": "A key lies along a broken ruler. Its left end is at the 2 cm mark and its right end is at the 9 cm mark. How long is the key?\n\n```visual\n{\"type\": \"number_line\", \"min\": 2, \"max\": 12, \"points\": [{\"value\": 2, \"label\": \"start\"}, {\"value\": 9, \"label\": \"end\"}]}\n```",
+      "type": "mcq",
+      "options": ["7 cm", "9 cm", "8 cm"],
+      "answer": "7 cm",
+      "feedbackCorrect": "Yes. The key covers 7 centimetre spaces, from 2 to 9. Check: $9 - 2 = 7$.",
+      "feedbackIncorrect": "Count the centimetre spaces from the 2 cm mark to the 9 cm mark: there are 7. Or subtract the start from the end: $9 - 2 = 7$. The key is 7 cm long.",
+      "wrongAnswers": [
+        {
+          "answer": "9 cm",
+          "misconceptionId": "mis-ruler-read-end",
+          "feedback": "9 is where the key ends, not its length. The key starts at 2, not 0. Count the spaces from 2 to 9, or work out $9 - 2$: the key is 7 cm long."
+        },
+        {
+          "answer": "8 cm",
+          "feedback": "8 is the number of marks from 2 to 9, counting both ends. Length is the number of spaces between the marks: 7. Check: $9 - 2 = 7$."
+        }
+      ]
+    },
+    {
+      "id": "pri-meas-02-q2",
+      "stemMd": "A leaf is 6 cm long. Its left end is at the 4 cm mark on a ruler. Which mark is its right end at?",
+      "type": "mcq",
+      "options": ["10 cm", "6 cm", "9 cm"],
+      "answer": "10 cm",
+      "feedbackCorrect": "Yes. Count on 6 centimetre spaces from the 4 cm mark and you reach the 10 cm mark. Check: $10 - 4 = 6$.",
+      "feedbackIncorrect": "Start at the 4 cm mark and count on 6 spaces: 5, 6, 7, 8, 9, 10. The leaf ends at the 10 cm mark.",
+      "wrongAnswers": [
+        {
+          "answer": "6 cm",
+          "misconceptionId": "mis-ruler-read-end",
+          "feedback": "6 cm is the length of the leaf, but the leaf starts at 4, not 0. Its end is 6 spaces further along: the 10 cm mark."
+        },
+        {
+          "answer": "9 cm",
+          "feedback": "The 4 cm mark has been counted as the first of the 6 spaces. Start at 4 and count the spaces after it: 5, 6, 7, 8, 9, 10. The leaf ends at the 10 cm mark."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Snap a few cheap rulers (or cover the first few centimetres with tape) so no ruler starts at zero. Have pairs measure five objects and record the start mark, the end mark and the length. Ask: \"Which way did you find the length, counting spaces or subtracting?\" Then have them check each length with the other way.",
+  "reflectPrompt": "When your students measure with a ruler, do they count centimetre spaces or read the number at the end? What would a broken ruler show you about each student?",
+  "reviewedBy": null
+}

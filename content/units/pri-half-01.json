@@ -1,0 +1,68 @@
+{
+  "id": "pri-half-01",
+  "moduleId": "mod-primary",
+  "title": "Halves are 2 equal parts",
+  "domain": "CK",
+  "tags": ["primary.early-number"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["1", "2"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M2N03", "AC9M2M02"],
+    "nsw": ["MA1-GM-03"],
+    "vic": [],
+    "wa": ["Year 1 Understanding number", "Year 2 Understanding number"]
+  },
+  "aitslStandards": [],
+  "hook": "\"You get the big half.\" Students hear \"half\" used for any split into two pieces, so many Year 1 and 2 students call any 2 pieces halves. Before they can work with quarters and eighths, they need the defining idea: halves are 2 equal parts.",
+  "coreIdeaMd": "**One-half** is one of 2 **equal** parts of a whole. Two pieces are only halves if they are the same size.\n\nA **bar model** shows this. A bar model is a long rectangle that stands for one whole, split into parts. Here the top bar is cut into 2 equal parts, so each part is one-half. The bottom bar is cut into 2 parts that are not equal, so the parts are not halves.\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"label\": \"halves\", \"parts\": [{\"size\": 4, \"label\": \"one-half\", \"shaded\": true}, {\"size\": 4, \"label\": \"one-half\"}]}, {\"label\": \"not halves\", \"parts\": [{\"size\": 5, \"shaded\": true}, {\"size\": 3}]}]}\n```\n\nHalves of a **collection** work the same way: half of 12 counters is 6, because the 12 are shared into 2 equal groups.\n\nHalving again gives **quarters** (4 equal parts), and halving again gives **eighths** (8 equal parts). Each time the parts must stay equal.",
+  "workedExampleMd": "**Is each strip cut into halves?**\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"label\": \"strip A\", \"parts\": [{\"size\": 3, \"shaded\": true}, {\"size\": 5}]}, {\"label\": \"strip B\", \"parts\": [{\"size\": 4, \"shaded\": true}, {\"size\": 4}]}]}\n```\n\n1. Count the parts. Both strips have 2 parts.\n2. Check the parts are equal. Lay one part on the other, or fold the strip so the ends meet.\n3. Strip A: one part is longer, so the parts are not equal. They are not halves.\n4. Strip B: the parts match. Each part is one-half of the strip.\n\n**In class:** ask \"How many parts? Are they equal?\" every time, in that order. A student who only answers the first question has not yet checked for halves.",
+  "misconceptionIds": ["mis-half-any-two-parts"],
+  "checkItems": [
+    {
+      "id": "pri-half-01-q1",
+      "stemMd": "Which strip is cut into halves?\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"label\": \"A\", \"parts\": [{\"size\": 2, \"shaded\": true}, {\"size\": 6}]}, {\"label\": \"B\", \"parts\": [{\"size\": 4, \"shaded\": true}, {\"size\": 4}]}, {\"label\": \"C\", \"parts\": [{\"size\": 3, \"shaded\": true}, {\"size\": 3}, {\"size\": 2}]}]}\n```",
+      "type": "mcq",
+      "options": ["Strip A", "Strip B", "Strip C"],
+      "answer": "Strip B",
+      "feedbackCorrect": "Yes. Strip B has 2 parts and they are equal, so each part is one-half.",
+      "feedbackIncorrect": "Ask two questions for each strip: how many parts, and are they equal? Only strip B has 2 equal parts, so only strip B shows halves.",
+      "wrongAnswers": [
+        {
+          "answer": "Strip A",
+          "misconceptionId": "mis-half-any-two-parts",
+          "feedback": "Strip A has 2 parts, but one is much longer than the other. Halves must be equal. Strip B has 2 equal parts, so it shows halves."
+        },
+        {
+          "answer": "Strip C",
+          "feedback": "Strip C has 3 parts, so they can't be halves. Halves are 2 equal parts, which is strip B."
+        }
+      ]
+    },
+    {
+      "id": "pri-half-01-q2",
+      "stemMd": "Zoe shares 14 apples between 2 friends so that they each get half. How many apples does each friend get?",
+      "type": "mcq",
+      "options": ["7 each", "8 and 6", "2 each"],
+      "answer": "7 each",
+      "feedbackCorrect": "Yes. Half of 14 means 2 equal groups, and 7 and 7 make 14.",
+      "feedbackIncorrect": "Half of a collection means 2 equal groups. Share the 14 apples one at a time between the 2 friends: each gets 7.",
+      "wrongAnswers": [
+        {
+          "answer": "8 and 6",
+          "misconceptionId": "mis-half-any-two-parts",
+          "feedback": "8 and 6 do make 14, but the 2 groups are not equal, so they are not halves. Share the apples one at a time until all 14 are gone: 7 each."
+        },
+        {
+          "answer": "2 each",
+          "feedback": "2 is the number of friends, not the number each one gets. Share the 14 apples equally between the 2 friends: 7 each."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give each student two paper strips the same length. They fold one so the ends meet and cut on the fold, and cut the other anywhere they like. Have them lay the pieces on top of each other and sort them: \"halves\" or \"not halves\". Ask each student to say why, using the words \"2 equal parts\".",
+  "reflectPrompt": "When your students say they have cut something in half, do they check that the parts are equal? What would a student who says \"the big half\" need to try next?",
+  "reviewedBy": null
+}

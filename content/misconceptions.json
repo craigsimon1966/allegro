@@ -279,6 +279,46 @@
       "whyItHappens": "Students count the missing pieces instead of comparing their size. Counting pieces is whole-number thinking, and it ignores that eighths are smaller than sixths.",
       "howToRespond": "Draw two bars the same length, one in sixths and one in eighths, and shade all but one part of each. Ask which missing piece is bigger. The fraction with the smaller missing piece is closer to 1, so it is larger.",
       "diagnosticQuestion": "Which is larger, $\\frac{2}{3}$ or $\\frac{4}{5}$? Draw two bars the same length to show why."
+    },
+    {
+      "id": "mis-count-on-includes-start",
+      "topicTag": "primary.early-number",
+      "studentSays": "8 add 3. Eight, nine, ten. It's 10.",
+      "whyItHappens": "Students moving from counting all to counting on say the starting number as their first count. When they counted all from 1, the first object was \"one\", so the first number they say now feels like the first object added. The 8 is counted twice: once as the amount already there and again as one of the 3 added.",
+      "howToRespond": "Hide 8 counters under a cup and write 8 on it. Tap the cup and say \"eight\" without touching a counter, then add the 3 one at a time: \"nine, ten, eleven\". On a number line, put a finger on 8 and make one jump for each number added, saying the number you land on.",
+      "diagnosticQuestion": "Start at 6 and count on 4. Which number do you land on? Show each jump on a number line."
+    },
+    {
+      "id": "mis-digit-face-value",
+      "topicTag": "primary.early-number",
+      "studentSays": "In 46, the 4 means 4. (Asked to show what the 4 stands for with 46 counters, the student points to 4 counters.)",
+      "whyItHappens": "Students learn to read and write two-digit numbers as two digits side by side before they understand that the left digit counts groups of ten. Counting by ones also makes 46 look like 46 single things, so each digit seems to name a small count of its own.",
+      "howToRespond": "Bundle 46 sticks into tens with rubber bands. Ask how many sticks the 4 tells us about, and count the bundles in tens: 10, 20, 30, 40. Say the number both ways, \"4 tens and 6 ones\" and \"40 and 6\", and point to the bundles and the loose sticks as you say each part.",
+      "diagnosticQuestion": "Here are 35 counters. Circle the counters that the 3 in 35 stands for."
+    },
+    {
+      "id": "mis-half-any-two-parts",
+      "topicTag": "primary.early-number",
+      "studentSays": "I cut it in half. You get the big half and I get the little half.",
+      "whyItHappens": "Everyday language uses \"half\" for any split into two pieces (\"the bigger half\"), and young students check the number of pieces, not whether the pieces are equal.",
+      "howToRespond": "Fold a paper strip so the ends meet, then cut along the fold and lay one piece on the other: they match, so each is one-half. Cut a second strip anywhere and compare the pieces: they don't match, so they are not halves. Say \"2 equal parts\" every time you say halves.",
+      "diagnosticQuestion": "A strip is cut into 2 parts and one part is longer. Is each part one-half? How do you know?"
+    },
+    {
+      "id": "mis-ruler-read-end",
+      "topicTag": "measurement.length-area-angles",
+      "studentSays": "The pencil starts at 2 and ends at 9, so it's 9 cm long.",
+      "whyItHappens": "Students treat a ruler as numbers to read, not as units to count. They have usually measured with the object lined up at zero, where reading the end number always works. Some line the object up with the 1 instead, because counting starts at 1.",
+      "howToRespond": "Measure the object with paper clips first, then lay a ruler beside it and count the spaces (the centimetre units), not the marks. Use a broken ruler that starts at 3 so reading the end number can't work, and ask how many centimetre spaces the object covers.",
+      "diagnosticQuestion": "A ribbon lies along a ruler from the 4 cm mark to the 11 cm mark. How long is the ribbon?"
+    },
+    {
+      "id": "mis-smaller-from-larger",
+      "topicTag": "number.place-value",
+      "studentSays": "$52 - 27$: I can't do 2 take away 7, so I did 7 take away 2. The answer is 35.",
+      "whyItHappens": "Students learn single-digit subtraction as \"take the smaller from the larger\" and carry that into columns. They treat each column as a separate small subtraction instead of as parts of one number, so swapping the digits seems allowed.",
+      "howToRespond": "Build 52 with base-ten material: 5 tens and 2 ones. Ask whether 7 ones can be taken from 2 ones. Trade 1 ten for 10 ones to make 4 tens and 12 ones, then subtract. Check by adding back: $25 + 27 = 52$, but $35 + 27 = 62$.",
+      "diagnosticQuestion": "Work out $63 - 38$. Then check your answer by adding 38 to it."
     }
   ]
 }

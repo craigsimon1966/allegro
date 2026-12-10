@@ -1,0 +1,68 @@
+{
+  "id": "pri-sub-01",
+  "moduleId": "mod-primary-number",
+  "title": "Subtracting with regrouping: no swapping digits",
+  "domain": "CK",
+  "tags": ["number.place-value"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["3", "4"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M3N03", "AC9M4N06"],
+    "nsw": ["MA2-AR-01"],
+    "vic": ["VC2M3N04", "VC2M4N06"],
+    "wa": ["Year 3 Calculating with number", "Year 4 Calculating with number"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask Year 3 or 4 students to work out $52 - 27$ in columns and some will write 35. In the ones column they can't take 7 from 2, so they take 2 from 7. Each column looks like its own small subtraction. Regrouping, and adding back to check, shows why it can't work.",
+  "coreIdeaMd": "In a subtraction such as $52 - 27$, each column is part of one number. When there aren't enough ones to subtract, we **regroup** (also called trading or renaming): change 1 ten into 10 ones. 52 is 5 tens and 2 ones, and it is also 4 tens and 12 ones.\n\nThen subtract each column: 12 ones take away 7 ones is 5 ones, and 4 tens take away 2 tens is 2 tens. So $52 - 27 = 25$.\n\nSubtraction and addition undo each other, so every answer can be checked by **adding back**: $25 + 27 = 52$. ✓\n\nAn **empty number line** shows the same difference another way. It is a line with only the numbers we need marked on it. Start at the smaller number and jump to the larger one in friendly steps, then add the jumps:\n\n```visual\n{\"type\": \"number_line\", \"min\": 25, \"max\": 55, \"step\": 5, \"points\": [{\"value\": 27, \"label\": \"27\"}, {\"value\": 52, \"label\": \"52\"}], \"jumps\": [{\"from\": 27, \"to\": 30, \"label\": \"+3\"}, {\"from\": 30, \"to\": 50, \"label\": \"+20\"}, {\"from\": 50, \"to\": 52, \"label\": \"+2\"}]}\n```\n\nThe jumps are $3 + 20 + 2 = 25$, the same answer.",
+  "workedExampleMd": "**Work out $72 - 45$.**\n\n1. Ones: 2 take away 5. There aren't enough ones.\n2. Regroup: change 1 of the 7 tens into 10 ones. 72 becomes 6 tens and 12 ones.\n3. Ones: $12 - 5 = 7$.\n4. Tens: $6 - 4 = 2$, so 2 tens.\n5. So $72 - 45 = 27$.\n6. **Check:** add back. $27 + 45 = 72$. ✓\n\nSwapping the digits in the ones column gives $5 - 2 = 3$ and $7 - 4 = 3$, so 33. Adding back shows it is wrong: $33 + 45 = 78$, not 72.\n\n**In class:** make adding back part of every subtraction. A student who gets 33 and adds back finds the mistake themselves.",
+  "misconceptionIds": ["mis-smaller-from-larger"],
+  "checkItems": [
+    {
+      "id": "pri-sub-01-q1",
+      "stemMd": "Work out $61 - 24$.",
+      "type": "mcq",
+      "options": ["37", "43", "47"],
+      "answer": "37",
+      "feedbackCorrect": "Yes. Regroup 61 as 5 tens and 11 ones. $11 - 4 = 7$ and $5 - 2 = 3$, so 37. Check: $37 + 24 = 61$.",
+      "feedbackIncorrect": "There aren't enough ones to take 4 from 1, so regroup 61 as 5 tens and 11 ones. Then $11 - 4 = 7$ ones and $5 - 2 = 3$ tens: 37. Check: $37 + 24 = 61$.",
+      "wrongAnswers": [
+        {
+          "answer": "43",
+          "misconceptionId": "mis-smaller-from-larger",
+          "feedback": "In the ones column, 1 has been taken from 4 instead of 4 from 1. Regroup instead: 61 is 5 tens and 11 ones, so $11 - 4 = 7$ and $5 - 2 = 3$. Add back to check: $43 + 24 = 67$, not 61, but $37 + 24 = 61$."
+        },
+        {
+          "answer": "47",
+          "feedback": "The ones were regrouped ($11 - 4 = 7$), but the tens were not reduced. After trading a ten, 61 has 5 tens, so $5 - 2 = 3$ tens. The answer is 37."
+        }
+      ]
+    },
+    {
+      "id": "pri-sub-01-q2",
+      "stemMd": "Ella works out $93 - 57$ and gets 44. What should the answer be?",
+      "type": "mcq",
+      "options": ["36", "44", "46"],
+      "answer": "36",
+      "feedbackCorrect": "Yes. Regroup 93 as 8 tens and 13 ones. $13 - 7 = 6$ and $8 - 5 = 3$, so 36. Check: $36 + 57 = 93$.",
+      "feedbackIncorrect": "Add back to test Ella's answer: $44 + 57 = 101$, not 93. Regroup 93 as 8 tens and 13 ones: $13 - 7 = 6$ and $8 - 5 = 3$. The answer is 36.",
+      "wrongAnswers": [
+        {
+          "answer": "44",
+          "misconceptionId": "mis-smaller-from-larger",
+          "feedback": "Ella has taken 3 from 7 in the ones column instead of 7 from 3. Adding back shows the problem: $44 + 57 = 101$. Regroup 93 as 8 tens and 13 ones: $13 - 7 = 6$, $8 - 5 = 3$, so 36."
+        },
+        {
+          "answer": "46",
+          "feedback": "The ones were regrouped ($13 - 7 = 6$), but the tens were not reduced. After trading a ten, 93 has 8 tens, so $8 - 5 = 3$ tens. The answer is 36."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Put $52 - 27 = 35$ on the board and ask students to check it by adding back. When $35 + 27 = 62$, ask them to find where the mistake is. Then have them build 52 with base-ten material, regroup a ten into ones, and subtract. Use the words \"regroup\" and \"ones column\" as they explain.",
+  "reflectPrompt": "When a student writes $52 - 27 = 35$, do they know that the 2 and the 7 belong to bigger numbers? Would regrouping with base-ten material or adding back convince them more?",
+  "reviewedBy": null
+}
