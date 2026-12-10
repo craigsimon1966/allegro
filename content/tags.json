@@ -691,6 +691,18 @@
       }
     },
     {
+      "id": "space.networks",
+      "domain": "CK",
+      "label": "Networks: paths, trails and circuits",
+      "yearLevels": ["10"],
+      "curriculum": {
+        "ac9": ["AC9M10SP02"],
+        "nsw": ["MA5-NET-P-01"],
+        "vic": [],
+        "wa": []
+      }
+    },
+    {
       "id": "number.financial",
       "domain": "CK",
       "label": "Financial maths: earning, spending and interest",

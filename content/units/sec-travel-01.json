@@ -1,0 +1,69 @@
+{
+  "id": "sec-travel-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Travel graphs: flat means stopped",
+  "domain": "CK",
+  "tags": ["algebra.linear"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9A05"],
+    "nsw": ["MA5-RAT-P-02"]
+  },
+  "aitslStandards": [],
+  "hook": "Show a Year 9 class a distance-time graph with a flat section and ask what's happening. Many say \"riding on flat ground\". They are reading the graph as a picture of the road. The gradient tells the story: zero gradient means zero speed.",
+  "coreIdeaMd": "A **distance-time graph** shows how far something is from a starting point as time passes.\n\n- The **gradient** of each section is the **speed** (the rate of change of distance): $\\text{speed} = \\frac{\\text{change in distance}}{\\text{change in time}}$.\n- A steeper section means a faster speed.\n- A **flat** section means the distance isn't changing: the object has **stopped**.\n- A section going down means it is heading back towards the start.\n\nThe graph shows distance from the start, not the shape of the route or the hills.",
+  "workedExampleMd": "**This graph shows a cyclist's distance from home. Describe the trip.**\n\n```visual\n{\"type\": \"graph\", \"xMin\": 0, \"xMax\": 5, \"yMin\": 0, \"yMax\": 32, \"xLabel\": \"h\", \"yLabel\": \"km\", \"segments\": [{\"x1\": 0, \"y1\": 0, \"x2\": 2, \"y2\": 30}, {\"x1\": 2, \"y1\": 30, \"x2\": 3, \"y2\": 30}, {\"x1\": 3, \"y1\": 30, \"x2\": 5, \"y2\": 0}]}\n```\n\n1. From 0 to 2 hours: 30 km in 2 hours, so the speed is $\\frac{30}{2} = 15$ km/h.\n2. From 2 to 3 hours: the graph is flat, so the cyclist is stopped, 30 km from home.\n3. From 3 to 5 hours: back to 0 km, 30 km in 2 hours, so 15 km/h towards home.\n\n**In class:** have students write a short story for a graph, then swap and sketch each other's graphs from the stories.",
+  "misconceptionIds": ["mis-flat-means-moving"],
+  "checkItems": [
+    {
+      "id": "sec-travel-01-q1",
+      "stemMd": "This graph shows a walker's distance from a car park. What is the walker doing between 1 and 2 hours?\n\n```visual\n{\"type\": \"graph\", \"xMin\": 0, \"xMax\": 4, \"yMin\": 0, \"yMax\": 8, \"xLabel\": \"h\", \"yLabel\": \"km\", \"segments\": [{\"x1\": 0, \"y1\": 0, \"x2\": 1, \"y2\": 5}, {\"x1\": 1, \"y1\": 5, \"x2\": 2, \"y2\": 5}, {\"x1\": 2, \"y1\": 5, \"x2\": 3, \"y2\": 7}]}\n```",
+      "type": "mcq",
+      "options": [
+        "Stopped, 5 km from the car park",
+        "Walking at a steady speed on flat ground",
+        "Walking back towards the car park"
+      ],
+      "answer": "Stopped, 5 km from the car park",
+      "feedbackCorrect": "Yes. The distance stays at 5 km, so the walker isn't moving.",
+      "feedbackIncorrect": "The graph is flat at 5 km, so the distance doesn't change: the walker has stopped.",
+      "wrongAnswers": [
+        {
+          "answer": "Walking at a steady speed on flat ground",
+          "misconceptionId": "mis-flat-means-moving",
+          "feedback": "A flat section means the distance from the car park isn't changing, so the walker has stopped. The graph doesn't show the shape of the ground."
+        },
+        {
+          "answer": "Walking back towards the car park",
+          "feedback": "Walking back would make the distance go down. Here it stays at 5 km: the walker has stopped."
+        }
+      ]
+    },
+    {
+      "id": "sec-travel-01-q2",
+      "stemMd": "Using the same graph, what is the walker's speed between 2 and 3 hours?",
+      "type": "mcq",
+      "options": ["2 km/h", "7 km/h", "3.5 km/h"],
+      "answer": "2 km/h",
+      "feedbackCorrect": "Yes. The distance goes from 5 km to 7 km in 1 hour: 2 km/h.",
+      "feedbackIncorrect": "Speed is the gradient: $\\frac{7 - 5}{3 - 2} = 2$ km/h.",
+      "wrongAnswers": [
+        {
+          "answer": "7 km/h",
+          "feedback": "7 km is the distance from the car park at 3 hours. The speed is the change in distance over the change in time: $\\frac{7 - 5}{1} = 2$ km/h."
+        },
+        {
+          "answer": "3.5 km/h",
+          "feedback": "That divides 7 km by 2 hours. In that hour the walker only covers $7 - 5 = 2$ km, so the speed is 2 km/h."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Use a motion sensor or a phone app (or a tape measure and stopwatch) to have students walk to match a graph you draw on the board, including a stop and a return.",
+  "reflectPrompt": "Do your students read graphs as pictures? Which graph next lesson could you have them act out?",
+  "reviewedBy": null
+}

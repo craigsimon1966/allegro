@@ -1,0 +1,68 @@
+{
+  "id": "sec-cond-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Conditional probability: shrink to the given group",
+  "domain": "CK",
+  "tags": ["statistics.probability"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M10P01"],
+    "nsw": ["MA5-PRO-P-01"],
+    "vic": ["VC2M10P01"],
+    "wa": ["Year 10 Probability and statistics"]
+  },
+  "aitslStandards": [],
+  "hook": "Asked for the probability that a student plays music given they play sport, many Year 10 students count the right region but divide by everyone surveyed. \"Given\" changes the group you're choosing from. Shading it first fixes the denominator.",
+  "coreIdeaMd": "A **Venn diagram** shows two groups as overlapping circles inside a rectangle (everyone). Each region holds a count.\n\n**Conditional probability** $P(A \\mid B)$, read \"the probability of $A$ given $B$\", is the probability of $A$ when we already know $B$ has happened. The sample space shrinks to $B$ only:\n\n$P(A \\mid B) = \\frac{\\text{number in both } A \\text{ and } B}{\\text{number in } B}$\n\nShade the \"given\" group first: its total is the denominator.",
+  "workedExampleMd": "**60 students were surveyed. Find $P(\\text{music} \\mid \\text{sport})$.**\n\n```visual\n{\"type\": \"venn\", \"sets\": [\"Sport\", \"Music\"], \"regions\": {\"a\": \"18\", \"ab\": \"12\", \"b\": \"10\", \"none\": \"20\"}, \"shade\": [\"a\", \"ab\"]}\n```\n\n1. The given group is sport (shaded): $18 + 12 = 30$ students.\n2. Of those, 12 also play music.\n3. $P(\\text{music} \\mid \\text{sport}) = \\frac{12}{30} = \\frac{2}{5}$.\n\n**Compare:** $P(\\text{music and sport}) = \\frac{12}{60} = \\frac{1}{5}$, a different question, using everyone as the denominator.\n\n**In class:** have students shade the given group before writing any fraction.",
+  "misconceptionIds": ["mis-conditional-whole-total"],
+  "checkItems": [
+    {
+      "id": "sec-cond-01-q1",
+      "stemMd": "40 households were asked about pets. Find $P(\\text{cat} \\mid \\text{dog})$.\n\n```visual\n{\"type\": \"venn\", \"sets\": [\"Dog\", \"Cat\"], \"regions\": {\"a\": \"15\", \"ab\": \"5\", \"b\": \"8\", \"none\": \"12\"}}\n```",
+      "type": "mcq",
+      "options": ["$\\frac{5}{20}$", "$\\frac{5}{40}$", "$\\frac{5}{13}$"],
+      "answer": "$\\frac{5}{20}$",
+      "feedbackCorrect": "Yes. 20 households have a dog ($15 + 5$), and 5 of them also have a cat.",
+      "feedbackIncorrect": "Given dog, the group is $15 + 5 = 20$ households; 5 of them have a cat: $\\frac{5}{20}$.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\frac{5}{40}$",
+          "misconceptionId": "mis-conditional-whole-total",
+          "feedback": "That divides by all 40 households. Given dog, only the 20 dog households count: $\\frac{5}{20}$."
+        },
+        {
+          "answer": "$\\frac{5}{13}$",
+          "feedback": "13 is the number with a cat, so that is $P(\\text{dog} \\mid \\text{cat})$. Given dog, divide by the 20 dog households: $\\frac{5}{20}$."
+        }
+      ]
+    },
+    {
+      "id": "sec-cond-01-q2",
+      "stemMd": "Using the same diagram, find $P(\\text{dog} \\mid \\text{cat})$.",
+      "type": "mcq",
+      "options": ["$\\frac{5}{13}$", "$\\frac{5}{20}$", "$\\frac{13}{40}$"],
+      "answer": "$\\frac{5}{13}$",
+      "feedbackCorrect": "Yes. 13 households have a cat ($5 + 8$), and 5 of them also have a dog.",
+      "feedbackIncorrect": "Given cat, the group is $5 + 8 = 13$ households, and 5 have a dog: $\\frac{5}{13}$.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\frac{5}{20}$",
+          "feedback": "That is $P(\\text{cat} \\mid \\text{dog})$. Swapping the condition changes the group: given cat, divide by 13."
+        },
+        {
+          "answer": "$\\frac{13}{40}$",
+          "misconceptionId": "mis-conditional-whole-total",
+          "feedback": "That is $P(\\text{cat})$, over all 40 households. Given cat, the group is the 13 cat households, and 5 of them have a dog."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Survey the class with two yes or no questions and build the Venn diagram together. Pairs write three probability questions, one of them conditional, and swap to answer them.",
+  "reflectPrompt": "How do your students show which group they are choosing from? Could shading become a routine for every conditional question?",
+  "reviewedBy": null
+}

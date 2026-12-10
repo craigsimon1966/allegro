@@ -1,0 +1,69 @@
+{
+  "id": "sec-proof-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Proofs: never use what you're proving",
+  "domain": "CK",
+  "tags": ["geometry.reasoning"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M10SP01"],
+    "nsw": ["MA5-GEO-P-02"]
+  },
+  "aitslStandards": [],
+  "hook": "Asked to prove that the base angles of an isosceles triangle are equal, students often write \"base angles of an isosceles triangle are equal\" as their first reason. It's true, but it's the very thing they were asked to prove, so the proof goes in a circle.",
+  "coreIdeaMd": "A **proof** is a chain of statements, each with a **reason**, that leads from what is **given** to what we want **to prove**.\n\nA reason can be: given information, a definition, or a result already proved. It cannot be the statement we are trying to prove, or anything that depends on it. That is **circular reasoning**.\n\nMany geometry proofs work by showing two triangles are **congruent** (by SSS, SAS, AAS or RHS), then using the fact that **matching parts of congruent triangles are equal**.\n\nAlways start by writing **Given** and **To prove**.",
+  "workedExampleMd": "**Given:** triangle ABC with $AB = AC$, and M the midpoint of BC. **To prove:** $\\angle B = \\angle C$.\n\n```visual\n{\"type\": \"triangle\", \"angles\": [70, 70, 40], \"vertices\": [\"B\", \"C\", \"A\"], \"height\": 2, \"heightLabel\": \"AM\"}\n```\n\n1. In triangles ABM and ACM: $AB = AC$ (given).\n2. $BM = CM$ (M is the midpoint of BC).\n3. AM is common to both triangles.\n4. So $\\triangle ABM \\equiv \\triangle ACM$ (SSS).\n5. So $\\angle B = \\angle C$ (matching angles of congruent triangles).\n6. Bonus: $\\angle AMB = \\angle AMC$ (matching angles) and they add to 180°, so each is 90°. That proves the right angle marked on the diagram; it can't be assumed at the start.\n\nThe conclusion appears only in the last line, and each reason is given information, a definition or a test.\n\n**In class:** have students check every reason against the \"To prove\" line.",
+  "misconceptionIds": ["mis-proof-circular"],
+  "checkItems": [
+    {
+      "id": "sec-proof-01-q1",
+      "stemMd": "A student is proving that the base angles of an isosceles triangle are equal. Which step is **not** allowed?",
+      "type": "mcq",
+      "options": [
+        "$\\angle B = \\angle C$ (base angles of an isosceles triangle)",
+        "$AB = AC$ (given)",
+        "AM is common (shared side)"
+      ],
+      "answer": "$\\angle B = \\angle C$ (base angles of an isosceles triangle)",
+      "feedbackCorrect": "Yes. That reason is the statement being proved, so using it is circular.",
+      "feedbackIncorrect": "The reason \"base angles of an isosceles triangle are equal\" is what the proof is meant to establish, so it can't be used.",
+      "wrongAnswers": [
+        {
+          "answer": "$AB = AC$ (given)",
+          "misconceptionId": "mis-proof-circular",
+          "feedback": "Given information is always allowed. The step that is not allowed uses the conclusion as its own reason: $\\angle B = \\angle C$ (base angles of an isosceles triangle)."
+        },
+        {
+          "answer": "AM is common (shared side)",
+          "feedback": "A shared side is equal in both triangles, so it is a valid step."
+        }
+      ]
+    },
+    {
+      "id": "sec-proof-01-q2",
+      "stemMd": "In the proof above, which test shows $\\triangle ABM \\equiv \\triangle ACM$?",
+      "type": "mcq",
+      "options": ["SSS", "SAS", "AAA"],
+      "answer": "SSS",
+      "feedbackCorrect": "Yes. Three pairs of sides are equal: $AB = AC$, $BM = CM$ and the common side AM.",
+      "feedbackIncorrect": "All three pairs of sides are shown equal, so the test is SSS.",
+      "wrongAnswers": [
+        {
+          "answer": "SAS",
+          "feedback": "SAS needs an equal angle between two pairs of sides. No angles are known at the start; three pairs of sides are, so the test is SSS."
+        },
+        {
+          "answer": "AAA",
+          "feedback": "AAA is not a congruence test, and no angles are known at the start. The three pairs of sides give SSS."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give pairs a jumbled proof on cards (statements and reasons) with one circular reason slipped in. They put the cards in order, find the circular step and replace it.",
+  "reflectPrompt": "Do your students set out \"Given\" and \"To prove\" before starting? Where could checking reasons against the conclusion help them?",
+  "reviewedBy": null
+}

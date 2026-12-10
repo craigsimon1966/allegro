@@ -183,7 +183,8 @@
         "sec-func-01",
         "sec-midpoint-01",
         "sec-shift-01",
-        "sec-obtuse-01"
+        "sec-obtuse-01",
+        "sec-proof-01"
       ]
     },
     {
@@ -205,7 +206,11 @@
         "sec-pyramid-01",
         "sec-surd-01",
         "sec-loglaw-01",
-        "sec-variation-01"
+        "sec-variation-01",
+        "sec-travel-01",
+        "sec-euler-01",
+        "sec-cond-01",
+        "sec-inquiry-01"
       ]
     },
     {

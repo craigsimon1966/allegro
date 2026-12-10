@@ -1,0 +1,69 @@
+{
+  "id": "sec-euler-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Euler trails: two odd vertices are fine",
+  "domain": "CK",
+  "tags": ["space.networks"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M10SP02"],
+    "nsw": ["MA5-NET-P-01"]
+  },
+  "aitslStandards": [],
+  "hook": "Students learning about networks often decide you can't travel every edge once unless every vertex has an even degree. That rule is for circuits. A trail that starts and ends at different places works with exactly two odd vertices.",
+  "coreIdeaMd": "A **network** (or graph) is a set of **vertices** joined by **edges**. The **degree** of a vertex is the number of edges that meet there.\n\n- An **Euler trail** uses every edge exactly once.\n- An **Euler circuit** is an Euler trail that finishes where it started.\n\nCount the **odd** vertices (in a connected network):\n\n- **0** odd vertices: an Euler circuit exists, starting anywhere.\n- **2** odd vertices: an Euler trail exists, starting at one odd vertex and finishing at the other.\n- **More than 2**: neither exists.\n\nEach time a trail passes through a vertex it uses two edges (in and out), so only the start and finish can have odd degree.",
+  "workedExampleMd": "**Can you draw this network without lifting your pen or repeating an edge?**\n\n```visual\n{\"type\": \"network\", \"vertices\": [{\"label\": \"A\", \"x\": 0, \"y\": 0}, {\"label\": \"B\", \"x\": 4, \"y\": 0}, {\"label\": \"C\", \"x\": 4, \"y\": 4}, {\"label\": \"D\", \"x\": 0, \"y\": 4}, {\"label\": \"E\", \"x\": 2, \"y\": 6.5}], \"edges\": [{\"from\": \"A\", \"to\": \"B\"}, {\"from\": \"B\", \"to\": \"C\"}, {\"from\": \"C\", \"to\": \"D\"}, {\"from\": \"D\", \"to\": \"A\"}, {\"from\": \"A\", \"to\": \"C\"}, {\"from\": \"D\", \"to\": \"E\"}, {\"from\": \"C\", \"to\": \"E\"}]}\n```\n\n1. Degrees: A 3, B 2, C 4, D 3, E 2.\n2. Two odd vertices (A and D), so there is an Euler trail from A to D, but no circuit.\n3. One trail: A, B, C, A, D, C, E, D. That uses all 7 edges once.\n\n**In class:** have students label each vertex with its degree before trying to trace.",
+  "misconceptionIds": ["mis-euler-all-even"],
+  "checkItems": [
+    {
+      "id": "sec-euler-01-q1",
+      "stemMd": "Can you travel every edge of this network exactly once?\n\n```visual\n{\"type\": \"network\", \"vertices\": [{\"label\": \"P\", \"x\": 0, \"y\": 0}, {\"label\": \"Q\", \"x\": 4, \"y\": 0}, {\"label\": \"R\", \"x\": 4, \"y\": 4}, {\"label\": \"S\", \"x\": 0, \"y\": 4}], \"edges\": [{\"from\": \"P\", \"to\": \"Q\"}, {\"from\": \"Q\", \"to\": \"R\"}, {\"from\": \"R\", \"to\": \"S\"}, {\"from\": \"S\", \"to\": \"P\"}, {\"from\": \"P\", \"to\": \"R\"}]}\n```",
+      "type": "mcq",
+      "options": [
+        "Yes, starting at P and finishing at R (or the reverse)",
+        "No, because P and R have odd degree",
+        "Yes, starting and finishing at Q"
+      ],
+      "answer": "Yes, starting at P and finishing at R (or the reverse)",
+      "feedbackCorrect": "Yes. P and R have degree 3 and the others degree 2, so there is an Euler trail between P and R.",
+      "feedbackIncorrect": "Exactly two vertices are odd (P and R), so an Euler trail runs from one to the other: for example P, Q, R, S, P, R.",
+      "wrongAnswers": [
+        {
+          "answer": "No, because P and R have odd degree",
+          "misconceptionId": "mis-euler-all-even",
+          "feedback": "Two odd vertices are allowed for a trail: it starts at one and finishes at the other. P, Q, R, S, P, R uses every edge once."
+        },
+        {
+          "answer": "Yes, starting and finishing at Q",
+          "feedback": "Starting and finishing at the same place is a circuit, which needs every degree to be even. Here the trail must run between P and R."
+        }
+      ]
+    },
+    {
+      "id": "sec-euler-01-q2",
+      "stemMd": "Does this network have an Euler trail or an Euler circuit?\n\n```visual\n{\"type\": \"network\", \"vertices\": [{\"label\": \"W\", \"x\": 0, \"y\": 0}, {\"label\": \"X\", \"x\": 4, \"y\": 0}, {\"label\": \"Y\", \"x\": 4, \"y\": 4}, {\"label\": \"Z\", \"x\": 0, \"y\": 4}], \"edges\": [{\"from\": \"W\", \"to\": \"X\"}, {\"from\": \"X\", \"to\": \"Y\"}, {\"from\": \"Y\", \"to\": \"Z\"}, {\"from\": \"Z\", \"to\": \"W\"}, {\"from\": \"W\", \"to\": \"Y\"}, {\"from\": \"X\", \"to\": \"Z\"}]}\n```",
+      "type": "mcq",
+      "options": ["Neither", "An Euler circuit", "An Euler trail only"],
+      "answer": "Neither",
+      "feedbackCorrect": "Yes. All four vertices have degree 3, so there are four odd vertices.",
+      "feedbackIncorrect": "Every vertex has degree 3. With more than two odd vertices, there is neither a trail nor a circuit.",
+      "wrongAnswers": [
+        {
+          "answer": "An Euler circuit",
+          "feedback": "A circuit needs every degree to be even. Here every vertex has degree 3."
+        },
+        {
+          "answer": "An Euler trail only",
+          "feedback": "A trail needs exactly two odd vertices. Here all four are odd, so there is neither."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give groups maps of a few local streets as networks. They decide whether a street sweeper or a postie could cover each street once, and where they should start.",
+  "reflectPrompt": "Do your students know why the odd-vertex rule works, or only the rule? How could tracing with a pen help them explain it?",
+  "reviewedBy": null
+}

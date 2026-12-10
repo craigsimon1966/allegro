@@ -179,6 +179,17 @@ describe('maths visuals', () => {
     );
   });
 
+  it('draws straight segments for a travel graph', () => {
+    const r = parseVisual(
+      '{"type":"graph","xMin":0,"xMax":5,"yMin":0,"yMax":30,"segments":[{"x1":0,"y1":0,"x2":2,"y2":30},{"x1":2,"y1":30,"x2":3,"y2":30}]}',
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(describeVisual(r.spec)).toContain(
+      'a segment from (0, 0) to (2, 30), a segment from (2, 30) to (3, 30)',
+    );
+  });
+
   it('draws a circle with chords, a tangent and marked angles at named points', () => {
     const r = parseVisual(
       '{"type":"circle","points":[{"at":30,"label":"A"},{"at":150,"label":"B"},{"at":270,"label":"C"}],"centre":"O","segments":[["A","C"],["B","C"],["O","A"],["O","B"]],"angles":[{"at":"O","from":"A","to":"B","text":"2x"},{"at":"C","from":"A","to":"B","text":"x"}]}',

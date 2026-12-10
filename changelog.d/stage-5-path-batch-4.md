@@ -1,0 +1,3 @@
+- Five Draft units for NSW Stage 5 Path outcomes: travel graphs, Euler trails and circuits, conditional probability with Venn diagrams, statistical questions, and writing a congruence proof. Each has a new misconception linked to a wrong answer.
+- Graphs can now show straight segments, for travel graphs and other piecewise graphs.
+- New Year 10 lesson topic: networks.
