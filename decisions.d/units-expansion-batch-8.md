@@ -1,0 +1,5 @@
+## 10 Dec 2026: 100-unit expansion, batch 8 (Years 9 and 10)
+
+- **Where the new misconceptions come from (R10).** Adding equations by habit in elimination (common in senior algebra error studies), checking only the product when factorising, gradient as run over rise, reading a negative index as a negative number (widely reported in index and scientific notation studies), and treating compound interest as simple interest. Denise can reject any of them.
+- **Codes.** Simultaneous equations and monic factorising are on the NSW Path outcomes (MA5-EQU-P-02, MA5-ALG-P-01), which are the only NSW Stage 5 outcomes that cover them. The imported VIC list has no Year 9 scientific notation code, so `sec-sci-01` has no VIC code. `sec-compound-01` uses WA Year 10 Algebraic techniques (substituting into simple exponential formulas), the closest WA outcome.
+- **Demo week test.** With Year 9 and 10 linear units in the catalogue, a week built with no year levels can now include them, so the pathway test for demo teachers checks that their week with their own years is the same as before less the other-year units. Tammy's Year 8 week is unchanged.

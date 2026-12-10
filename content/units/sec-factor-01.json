@@ -1,0 +1,68 @@
+{
+  "id": "sec-factor-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Factorising quadratics: the sum decides the signs",
+  "domain": "CK",
+  "tags": ["algebra.techniques"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9", "10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9A02"],
+    "nsw": ["MA5-ALG-P-01"],
+    "vic": ["VC2M9A02", "VC2M10A04"],
+    "wa": ["Year 10 Algebraic techniques"]
+  },
+  "aitslStandards": [],
+  "hook": "A student factorises $x^2 - 2x - 15$ as $(x + 5)(x - 3)$. The product of 5 and $-3$ is right, but the sum is $+2$, not $-2$. Checking the sum, or expanding the answer, catches it every time.",
+  "coreIdeaMd": "To factorise $x^2 + bx + c$, find two numbers that **multiply to $c$** and **add to $b$**. Then $x^2 + bx + c = (x + p)(x + q)$.\n\nBoth conditions matter. Many pairs give the right product but only one gives the right sum, and the signs decide which.\n\nFor $x^2 - 2x - 15$ the product must be $-15$ and the sum $-2$:\n\n| Pair | Product | Sum |\n|---|---|---|\n| $1, -15$ | $-15$ | $-14$ |\n| $-1, 15$ | $-15$ | $14$ |\n| $3, -5$ | $-15$ | $-2$ ✓ |\n| $-3, 5$ | $-15$ | $2$ |\n\nSo $x^2 - 2x - 15 = (x + 3)(x - 5)$.\n\n**Expand to check.** $(x + 3)(x - 5) = x^2 - 5x + 3x - 15 = x^2 - 2x - 15$. ✓",
+  "workedExampleMd": "**Factorise $x^2 + 4x - 21$.**\n\n1. We need two numbers with product $-21$ and sum $4$.\n2. The product is negative, so one number is positive and one is negative.\n3. The sum is positive, so the larger number (in size) is positive.\n4. Factor pairs of 21 are 1 and 21, or 3 and 7. The pair 7 and $-3$ has sum 4. ✓\n5. So $x^2 + 4x - 21 = (x + 7)(x - 3)$.\n6. **Check:** $(x + 7)(x - 3) = x^2 - 3x + 7x - 21 = x^2 + 4x - 21$. ✓\n\n**In class:** ask students to say both conditions aloud (\"multiply to $-21$, add to 4\") before they search.",
+  "misconceptionIds": ["mis-factor-sign"],
+  "checkItems": [
+    {
+      "id": "sec-factor-01-q1",
+      "stemMd": "Factorise $x^2 + x - 12$.",
+      "type": "mcq",
+      "options": ["$(x + 4)(x - 3)$", "$(x - 4)(x + 3)$", "$(x + 6)(x - 2)$"],
+      "answer": "$(x + 4)(x - 3)$",
+      "feedbackCorrect": "Yes. 4 and $-3$ multiply to $-12$ and add to 1.",
+      "feedbackIncorrect": "Find two numbers that multiply to $-12$ and add to 1: 4 and $-3$. So $(x + 4)(x - 3)$.",
+      "wrongAnswers": [
+        {
+          "answer": "$(x - 4)(x + 3)$",
+          "misconceptionId": "mis-factor-sign",
+          "feedback": "$-4$ and 3 multiply to $-12$, but they add to $-1$. Expanding gives $x^2 - x - 12$. Swap the signs: $(x + 4)(x - 3)$."
+        },
+        {
+          "answer": "$(x + 6)(x - 2)$",
+          "feedback": "6 and $-2$ multiply to $-12$ but add to 4. The middle term needs a sum of 1, so the pair is 4 and $-3$."
+        }
+      ]
+    },
+    {
+      "id": "sec-factor-01-q2",
+      "stemMd": "Factorise $x^2 - 5x - 14$.",
+      "type": "mcq",
+      "options": ["$(x - 7)(x + 2)$", "$(x + 7)(x - 2)$", "$(x - 14)(x + 1)$"],
+      "answer": "$(x - 7)(x + 2)$",
+      "feedbackCorrect": "Yes. $-7$ and 2 multiply to $-14$ and add to $-5$.",
+      "feedbackIncorrect": "We need product $-14$ and sum $-5$: $-7$ and 2. So $(x - 7)(x + 2)$.",
+      "wrongAnswers": [
+        {
+          "answer": "$(x + 7)(x - 2)$",
+          "misconceptionId": "mis-factor-sign",
+          "feedback": "7 and $-2$ multiply to $-14$ but add to $+5$. Expanding gives $x^2 + 5x - 14$. The signs need swapping: $(x - 7)(x + 2)$."
+        },
+        {
+          "answer": "$(x - 14)(x + 1)$",
+          "feedback": "$-14$ and 1 multiply to $-14$ but add to $-13$. The pair that adds to $-5$ is $-7$ and 2."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Set four quadratics whose constant terms are all $-24$ but whose middle terms differ ($+2x$, $-2x$, $+5x$, $-10x$). Students build the product-and-sum table once and use it for all four, then expand each answer to check.",
+  "reflectPrompt": "Do your students expand their factorised answers to check them? What would make that check a habit rather than an extra step?",
+  "reviewedBy": null
+}

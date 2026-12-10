@@ -1,0 +1,68 @@
+{
+  "id": "sec-compound-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Compound interest: each year's interest grows",
+  "domain": "CK",
+  "tags": ["algebra.non-linear"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M10A04"],
+    "nsw": ["MA5-FIN-C-02"],
+    "vic": ["VC2M10A15"],
+    "wa": ["Year 10 Algebraic techniques"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask a Year 10 class what 5% a year compounded for 3 years adds up to, and many say 15%. That is simple interest. With compounding, each year's 5% is taken from a bigger balance, so the total is more than 15%. Over a few years the gap is small; over a working life it is huge.",
+  "coreIdeaMd": "**Simple interest** is a percentage of the **original** amount each year, so it adds the same amount every year.\n\n**Compound interest** is a percentage of the **current balance** each year, so the interest itself earns interest. Each year the balance is multiplied by the same factor: for 5% a year, by 1.05.\n\n\\$1000 at 5% a year for 3 years:\n\n| Year | Simple interest balance | Compound interest balance |\n|---|---|---|\n| 0 | \\$1000 | \\$1000 |\n| 1 | \\$1050 | \\$1050 |\n| 2 | \\$1100 | \\$1102.50 |\n| 3 | \\$1150 | \\$1157.63 |\n\nThe compound balance after $n$ years is $A = P(1 + r)^n$, so here $A = 1000 \\times 1.05^3 \\approx 1157.63$. The total increase is about 15.8%, not 15%.\n\nThe gap grows with time: after 30 years simple interest gives \\$2500 and compound interest gives about \\$4322.",
+  "workedExampleMd": "**\\$4000 is invested at 6% a year, compounded yearly, for 2 years. Find the final balance.**\n\n1. Each year the balance is multiplied by $1 + 0.06 = 1.06$.\n2. After 1 year: $4000 \\times 1.06 = 4240$.\n3. After 2 years: $4240 \\times 1.06 = 4494.40$.\n4. Using the formula: $A = 4000 \\times 1.06^2 = 4494.40$. So the balance is \\$4494.40.\n5. **Compare:** simple interest would add 6% of \\$4000, which is \\$240, each year, giving \\$4480. Compound interest gives \\$14.40 more, because the second year's interest is 6% of \\$4240.\n\n**In class:** have students build the year-by-year table first, then see that the formula gives the same answer.",
+  "misconceptionIds": ["mis-compound-as-simple"],
+  "checkItems": [
+    {
+      "id": "sec-compound-01-q1",
+      "stemMd": "\\$2000 earns 5% a year interest, compounded yearly. What is the balance after 2 years?",
+      "type": "mcq",
+      "options": ["\\$2205", "\\$2200", "\\$2100"],
+      "answer": "\\$2205",
+      "feedbackCorrect": "Yes. $2000 \\times 1.05^2 = 2205$, so \\$2205.",
+      "feedbackIncorrect": "Multiply by 1.05 each year: $2000 \\times 1.05 = 2100$, then $2100 \\times 1.05 = 2205$. The balance is \\$2205.",
+      "wrongAnswers": [
+        {
+          "answer": "\\$2200",
+          "misconceptionId": "mis-compound-as-simple",
+          "feedback": "That adds 5% of \\$2000 twice, which is simple interest. With compounding, the second year's interest is 5% of \\$2100, which is \\$105. So the balance is \\$2205."
+        },
+        {
+          "answer": "\\$2100",
+          "feedback": "That is the balance after 1 year. After 2 years: $2100 \\times 1.05 = 2205$, so \\$2205."
+        }
+      ]
+    },
+    {
+      "id": "sec-compound-01-q2",
+      "stemMd": "An investment grows by 10% a year, compounded, for 2 years. What is the total percentage increase?",
+      "type": "mcq",
+      "options": ["21%", "20%", "1%"],
+      "answer": "21%",
+      "feedbackCorrect": "Yes. $1.1^2 = 1.21$, so the total increase is 21%.",
+      "feedbackIncorrect": "Each year multiplies by 1.1. Over 2 years that is $1.1^2 = 1.21$, an increase of 21%.",
+      "wrongAnswers": [
+        {
+          "answer": "20%",
+          "misconceptionId": "mis-compound-as-simple",
+          "feedback": "Adding 10% and 10% assumes the second year's interest is on the original amount. The second 10% is of a larger balance, so the total is $1.1^2 = 1.21$, a 21% increase."
+        },
+        {
+          "answer": "1%",
+          "feedback": "That multiplies 10% by 10%. Each year multiplies the balance by 1.1, so over 2 years the factor is $1.21$, a 21% increase."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Have students set up a spreadsheet with two columns, simple and compound, for \\$1000 at 7% a year over 40 years. Ask them to predict the year the compound balance is double the simple one, then find it.",
+  "reflectPrompt": "Do your students meet compound interest as a formula or as a repeated multiplication? Where could a year-by-year table come before the formula?",
+  "reviewedBy": null
+}
