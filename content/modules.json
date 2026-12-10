@@ -164,6 +164,9 @@
         "sec-index-02",
         "sec-prob-01",
         "sec-sim-01",
+        "sec-box-01",
+        "sec-trig-02",
+        "sec-quad-01",
         "sec-simul-01",
         "sec-factor-01",
         "sec-grad-01",
@@ -182,7 +185,9 @@
         "sen-stat-01",
         "sen-net-01",
         "sen-fin-02",
-        "sen-stat-02"
+        "sen-stat-02",
+        "sen-gst-01",
+        "sen-tax-01"
       ]
     }
   ]

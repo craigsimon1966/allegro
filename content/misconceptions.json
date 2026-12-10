@@ -561,6 +561,46 @@
       "diagnosticQuestion": "A die is rolled 12 times and shows a six 4 times. Does that mean the chance of a six is $\\frac{1}{3}$? Explain."
     },
     {
+      "id": "mis-box-length-more-data",
+      "topicTag": "statistics.probability",
+      "studentSays": "The top whisker is the longest part, so most of the data is up there.",
+      "whyItHappens": "In most graphs a longer bar means more, so students read a longer section of a box plot as holding more data. In a box plot each of the four sections holds about a quarter of the data; length shows how spread out that quarter is, not how many values it has.",
+      "howToRespond": "Build a box plot from a small ordered data set written on cards, and split the cards into four equal piles at the quartiles. Lay each pile under its section. The piles are the same size, whatever the length. Ask: where are the values packed closely, and where are they spread out?",
+      "diagnosticQuestion": "In a box plot, the left whisker runs from 10 to 30 and the box runs from 30 to 34. Which holds more of the data?"
+    },
+    {
+      "id": "mis-inverse-trig-reciprocal",
+      "topicTag": "measurement.trigonometry",
+      "studentSays": "$\\sin^{-1}(0.6)$ means $\\frac{1}{\\sin(0.6)}$.",
+      "whyItHappens": "In index notation, a power of $-1$ means the reciprocal ($x^{-1} = \\frac{1}{x}$), so students read $\\sin^{-1}$ the same way. The notation for the inverse function looks the same but means \"the angle whose sine is ...\". Calculators add to the confusion with a SHIFT key that does not show what it means.",
+      "howToRespond": "Say $\\sin^{-1}$ aloud as \"the angle whose sine is\". Check by going back: if $\\theta = \\sin^{-1}(0.6) \\approx 36.9°$, then $\\sin(36.9°) \\approx 0.6$. A reciprocal would give a number, not an angle, and $\\frac{1}{\\sin(0.6)}$ cannot be undone that way.",
+      "diagnosticQuestion": "What does $\\cos^{-1}(0.5)$ mean? Find it and check your answer by taking the cosine."
+    },
+    {
+      "id": "mis-square-root-one-answer",
+      "topicTag": "algebra.non-linear",
+      "studentSays": "$x^2 = 25$, so $x = 5$.",
+      "whyItHappens": "Students learn that the square root of 25 is 5 (the positive square root) and treat solving $x^2 = 25$ as pressing the square root key. They forget that a negative number squared is also positive, so $-5$ works too.",
+      "howToRespond": "Ask students to test $-5$: $(-5)^2 = 25$, so it is also a solution. Show the graph of $y = x^2$ crossing the line $y = 25$ in two places. Write the answer as $x = 5$ or $x = -5$ (or $x = \\pm 5$) every time.",
+      "diagnosticQuestion": "Solve $x^2 = 36$. Check each answer by squaring it."
+    },
+    {
+      "id": "mis-gst-subtract-10",
+      "topicTag": "senior.financial",
+      "studentSays": "The price is \\$132 including GST, so the GST is 10% of \\$132, which is \\$13.20.",
+      "whyItHappens": "GST is 10% of the price before tax, but students take 10% of the price they can see, which already includes the GST. Adding 10% and then taking 10% off do not undo each other, because the two percentages are of different amounts.",
+      "howToRespond": "Draw the GST-inclusive price as a bar of 11 equal parts: 10 parts are the price before GST and 1 part is the GST. So the GST is $\\frac{1}{11}$ of the GST-inclusive price, and the price before GST is $\\frac{10}{11}$ of it. Check by adding 10% back on.",
+      "diagnosticQuestion": "A jacket costs \\$165 including GST. How much of that is GST? Check your answer."
+    },
+    {
+      "id": "mis-tax-whole-income-top-rate",
+      "topicTag": "senior.financial",
+      "studentSays": "If my pay rise puts me in the next tax bracket, all my income gets taxed at the higher rate, so I'll take home less.",
+      "whyItHappens": "Students hear about tax brackets as \"which bracket you are in\", as if the bracket sets one rate for the whole income. Australian income tax is marginal: each rate applies only to the part of the income inside its bracket.",
+      "howToRespond": "Draw income as a bar cut at the bracket thresholds, with each piece labelled with its own rate. Work out the tax on each piece and add. Then add \\$1000 to the income and show that only the last piece grows.",
+      "diagnosticQuestion": "In a simplified tax table, income up to \\$50 000 is taxed at 20% above a tax-free \\$20 000, and income over \\$50 000 at 30%. If income rises from \\$49 000 to \\$51 000, how much extra tax is paid?"
+    },
+    {
       "id": "mis-elimination-fixed-rule",
       "topicTag": "algebra.linear",
       "studentSays": "I added the two equations to get rid of the $x$ terms: $3x + 3x$ and then they cancel.",

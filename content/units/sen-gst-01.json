@@ -1,0 +1,66 @@
+{
+  "id": "sen-gst-01",
+  "moduleId": "mod-senior-general",
+  "title": "GST: one-eleventh of the price you pay",
+  "domain": "CK",
+  "tags": ["senior.financial"],
+  "audience": ["secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["11"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": [],
+    "nsw": ["MST-11-04"]
+  },
+  "aitslStandards": [],
+  "hook": "A receipt says \\$132 including GST. Ask a Year 11 class how much GST was paid and many say \\$13.20, which is 10% of \\$132. GST is 10% of the price **before** GST, so it is one-eleventh of the price that includes it. The answer is \\$12.",
+  "coreIdeaMd": "In Australia, **GST** (goods and services tax) is 10% of the price before GST. So:\n\n- Price including GST $=$ price before GST $\\times 1.1$.\n- To go back, **divide by 1.1**, not subtract 10%.\n\nA **bar model** shows why. The price before GST is 10 equal parts and the GST is 1 more part of the same size. The GST-inclusive price is 11 parts, so:\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"parts\": [{\"size\": 1, \"label\": \"$12\"}, {\"size\": 1, \"label\": \"$12\"}, {\"size\": 1, \"label\": \"$12\"}, {\"size\": 1, \"label\": \"$12\"}, {\"size\": 1, \"label\": \"$12\"}, {\"size\": 1, \"label\": \"$12\"}, {\"size\": 1, \"label\": \"$12\"}, {\"size\": 1, \"label\": \"$12\"}, {\"size\": 1, \"label\": \"$12\"}, {\"size\": 1, \"label\": \"$12\"}, {\"size\": 1, \"label\": \"$12\", \"shaded\": true}]}], \"total\": \"$132 including GST\"}\n```\n\n- GST $= \\frac{1}{11}$ of the GST-inclusive price: $132 \\div 11 = 12$.\n- Price before GST $= \\frac{10}{11}$ of it: $132 - 12 = 120$.\n\nTaking 10% of \\$132 gives \\$13.20, which is too much, because that 10% is of an amount that already includes the tax.",
+  "workedExampleMd": "**A tradesperson's invoice is \\$990 including GST. Find the GST and the price before GST.**\n\n1. The GST-inclusive price is 11 parts: $990 \\div 11 = 90$. So the GST is \\$90.\n2. The price before GST is 10 parts: $10 \\times 90 = 900$, or $990 - 90 = 900$. So the price before GST is \\$900.\n3. **Check:** 10% of \\$900 is \\$90, and $900 + 90 = 990$. ✓\n4. Subtracting 10% of \\$990 (\\$99) would give \\$891, and 10% of \\$891 is \\$89.10, not \\$99. The check fails.\n\n**In class:** always finish with the check: add 10% back on and see if you return to the receipt price.",
+  "misconceptionIds": ["mis-gst-subtract-10"],
+  "checkItems": [
+    {
+      "id": "sen-gst-01-q1",
+      "stemMd": "A price is \\$220 including GST. How much GST is included?",
+      "type": "mcq",
+      "options": ["\\$20", "\\$22", "\\$200"],
+      "answer": "\\$20",
+      "feedbackCorrect": "Yes. The GST is one-eleventh of the GST-inclusive price: $220 \\div 11 = 20$.",
+      "feedbackIncorrect": "The GST-inclusive price is 11 equal parts, and the GST is one of them: $220 \\div 11 = 20$. Check: 10% of \\$200 is \\$20. ✓",
+      "wrongAnswers": [
+        {
+          "answer": "\\$22",
+          "misconceptionId": "mis-gst-subtract-10",
+          "feedback": "\\$22 is 10% of \\$220, but GST is 10% of the price before GST. Divide by 11: the GST is \\$20, and 10% of \\$200 is \\$20. ✓"
+        },
+        {
+          "answer": "\\$200",
+          "feedback": "\\$200 is the price before GST. The GST is the difference: \\$20."
+        }
+      ]
+    },
+    {
+      "id": "sen-gst-01-q2",
+      "stemMd": "A receipt shows \\$99 including GST. What was the price before GST?",
+      "type": "mcq",
+      "options": ["\\$90", "\\$89.10", "\\$9"],
+      "answer": "\\$90",
+      "feedbackCorrect": "Yes. $99 \\div 1.1 = 90$. Check: \\$90 plus 10% is \\$99. ✓",
+      "feedbackIncorrect": "Divide by 1.1 to remove GST: $99 \\div 1.1 = 90$. Adding 10% back gives \\$99. ✓",
+      "wrongAnswers": [
+        {
+          "answer": "\\$89.10",
+          "misconceptionId": "mis-gst-subtract-10",
+          "feedback": "That takes 10% of \\$99 off. But \\$89.10 plus 10% is \\$98.01, not \\$99. Divide by 1.1 instead: \\$90."
+        },
+        {
+          "answer": "\\$9",
+          "feedback": "\\$9 is the GST. The price before GST is $99 - 9 = 90$ dollars."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Bring in a few real receipts or invoices that show the GST amount. Students work out the GST from the total by dividing by 11, then compare with the printed GST. Ask anyone who got 10% of the total to add 10% back on and see what happens.",
+  "reflectPrompt": "Do your students check GST answers by adding the 10% back on? Where else in the course does taking a percentage off fail to undo adding it?",
+  "reviewedBy": null
+}
