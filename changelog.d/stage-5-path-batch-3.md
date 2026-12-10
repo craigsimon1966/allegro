@@ -1,0 +1,1 @@
+- Five Draft units for NSW Stage 5 Path outcomes on functions and graphs: function notation, midpoint and distance, translating parabolas, sine and cosine of obtuse angles, and direct and inverse variation. Each has a new misconception linked to a wrong answer.

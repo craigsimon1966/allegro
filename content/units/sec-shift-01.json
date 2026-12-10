@@ -1,0 +1,66 @@
+{
+  "id": "sec-shift-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Moving a parabola: the bracket works backwards",
+  "domain": "CK",
+  "tags": ["algebra.non-linear"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9", "10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9A06"],
+    "nsw": ["MA5-NLI-P-01"]
+  },
+  "aitslStandards": [],
+  "hook": "Show Year 10 students $y = (x - 2)^2$ and ask which way the parabola has moved. Many say left, because of the minus sign. Asking where the bracket equals zero puts the vertex at $x = 2$, to the right.",
+  "coreIdeaMd": "Starting from $y = x^2$ (vertex at the origin), the graph of $y = (x - h)^2 + k$ is the same parabola **translated**:\n\n- $h$ units **horizontally**: right if $h$ is positive. The vertex is where the bracket is zero, $x = h$.\n- $k$ units **vertically**: up if $k$ is positive.\n\nSo $y = (x - 2)^2 + 1$ has its vertex at $(2, 1)$, and $y = (x + 3)^2 - 4$, which is $(x - (-3))^2 - 4$, has its vertex at $(-3, -4)$.\n\nOutside the bracket, the sign matches the direction. Inside, it seems reversed, because the vertex is where the bracket equals zero.",
+  "workedExampleMd": "**Describe how $y = x^2$ moves to give $y = (x - 2)^2 + 1$.**\n\n```visual\n{\"type\": \"graph\", \"xMin\": -3, \"xMax\": 5, \"yMin\": -1, \"yMax\": 10, \"curves\": [{\"kind\": \"quadratic\", \"a\": 1, \"b\": 0, \"c\": 0, \"label\": \"y = x²\"}, {\"kind\": \"quadratic\", \"a\": 1, \"b\": -4, \"c\": 5, \"label\": \"y = (x − 2)² + 1\"}], \"points\": [{\"x\": 2, \"y\": 1, \"label\": \"(2, 1)\"}]}\n```\n\n1. The bracket $(x - 2)$ is zero when $x = 2$, so the vertex moves to $x = 2$: 2 units right.\n2. The $+1$ outside moves the graph up 1.\n3. Vertex: $(2, 1)$. The shape is unchanged.\n\n**Check:** at $x = 2$, $y = 0^2 + 1 = 1$, the lowest value $y$ can take.\n\n**In class:** use graphing software with sliders for $h$ and $k$, and have students predict before they drag.",
+  "misconceptionIds": ["mis-shift-sign"],
+  "checkItems": [
+    {
+      "id": "sec-shift-01-q1",
+      "stemMd": "What is the vertex of $y = (x + 3)^2 - 4$?",
+      "type": "mcq",
+      "options": ["(−3, −4)", "(3, −4)", "(−3, 4)"],
+      "answer": "(−3, −4)",
+      "feedbackCorrect": "Yes. The bracket is zero when $x = -3$, and the $-4$ moves the graph down 4.",
+      "feedbackIncorrect": "The bracket $(x + 3)$ is zero at $x = -3$; the $-4$ is the vertical shift. Vertex $(-3, -4)$.",
+      "wrongAnswers": [
+        {
+          "answer": "(3, −4)",
+          "misconceptionId": "mis-shift-sign",
+          "feedback": "$(x + 3)$ is zero when $x = -3$, not 3. The graph has moved 3 units left, so the vertex is $(-3, -4)$."
+        },
+        {
+          "answer": "(−3, 4)",
+          "feedback": "The $-4$ outside the bracket moves the graph down, so the vertex's $y$-value is $-4$."
+        }
+      ]
+    },
+    {
+      "id": "sec-shift-01-q2",
+      "stemMd": "The graph of $y = x^2$ is translated 4 units to the right. What is its new equation?",
+      "type": "mcq",
+      "options": ["$y = (x - 4)^2$", "$y = (x + 4)^2$", "$y = x^2 + 4$"],
+      "answer": "$y = (x - 4)^2$",
+      "feedbackCorrect": "Yes. The new vertex is at $x = 4$, where $(x - 4)$ is zero.",
+      "feedbackIncorrect": "Moving right 4 puts the vertex at $x = 4$, so the bracket is $(x - 4)$.",
+      "wrongAnswers": [
+        {
+          "answer": "$y = (x + 4)^2$",
+          "misconceptionId": "mis-shift-sign",
+          "feedback": "$(x + 4)$ is zero at $x = -4$, which moves the graph left. For right 4, use $(x - 4)^2$."
+        },
+        {
+          "answer": "$y = x^2 + 4$",
+          "feedback": "Adding 4 outside moves the graph up 4, not right. For a horizontal shift, change the bracket: $(x - 4)^2$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "On graphing software, students type $y = (x - h)^2 + k$ with sliders. They predict the vertex for five pairs of values before moving the sliders, and score their predictions.",
+  "reflectPrompt": "How do your students explain the \"backwards\" sign in the bracket? Could \"where is the bracket zero?\" work for them?",
+  "reviewedBy": null
+}

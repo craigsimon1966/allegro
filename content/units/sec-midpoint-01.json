@@ -1,0 +1,65 @@
+{
+  "id": "sec-midpoint-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Midpoint and distance: average, don't halve the gap",
+  "domain": "CK",
+  "tags": ["algebra.linear"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9A03"],
+    "nsw": ["MA5-LIN-P-01"]
+  },
+  "aitslStandards": [],
+  "hook": "Asked for the midpoint of two points, many Year 9 students halve the difference between the coordinates. They get half the gap, not the position halfway. Plotting the answer shows it isn't between the points at all.",
+  "coreIdeaMd": "The **midpoint** of an interval is halfway between its endpoints. Each coordinate is the **average** of the endpoints' coordinates:\n\n$M = \\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)$\n\nThe **distance** between two points comes from Pythagoras: the horizontal and vertical gaps are the shorter sides of a right-angled triangle.\n\n$d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$\n\nHalving the gap $\\frac{x_2 - x_1}{2}$ gives half the horizontal distance, which is a length, not a coordinate.",
+  "workedExampleMd": "**For A(2, 7) and B(8, −3), find the midpoint M and the length AB.**\n\n```visual\n{\"type\": \"graph\", \"xMin\": -2, \"xMax\": 10, \"yMin\": -4, \"yMax\": 8, \"points\": [{\"x\": 2, \"y\": 7, \"label\": \"A(2, 7)\"}, {\"x\": 8, \"y\": -3, \"label\": \"B(8, −3)\"}, {\"x\": 5, \"y\": 2, \"label\": \"M\"}]}\n```\n\n1. Midpoint: $\\left(\\frac{2 + 8}{2}, \\frac{7 + (-3)}{2}\\right) = (5, 2)$.\n2. **Check on the graph:** M sits halfway along AB.\n3. Gaps: across $8 - 2 = 6$, down $-3 - 7 = -10$.\n4. $AB = \\sqrt{6^2 + (-10)^2} = \\sqrt{136} \\approx 11.7$ units.\n\n**In class:** have students plot every midpoint they calculate. A midpoint that isn't between the points shows an error straight away.",
+  "misconceptionIds": ["mis-midpoint-subtract"],
+  "checkItems": [
+    {
+      "id": "sec-midpoint-01-q1",
+      "stemMd": "Find the midpoint of P(−4, 1) and Q(6, 9).\n\n```visual\n{\"type\": \"graph\", \"xMin\": -5, \"xMax\": 7, \"yMin\": -1, \"yMax\": 10, \"points\": [{\"x\": -4, \"y\": 1, \"label\": \"P\"}, {\"x\": 6, \"y\": 9, \"label\": \"Q\"}]}\n```",
+      "type": "mcq",
+      "options": ["(1, 5)", "(5, 4)", "(2, 10)"],
+      "answer": "(1, 5)",
+      "feedbackCorrect": "Yes. $\\left(\\frac{-4 + 6}{2}, \\frac{1 + 9}{2}\\right) = (1, 5)$.",
+      "feedbackIncorrect": "Average the coordinates: $\\left(\\frac{-4 + 6}{2}, \\frac{1 + 9}{2}\\right) = (1, 5)$.",
+      "wrongAnswers": [
+        {
+          "answer": "(5, 4)",
+          "misconceptionId": "mis-midpoint-subtract",
+          "feedback": "That halves the gaps: $\\frac{6 - (-4)}{2} = 5$ and $\\frac{9 - 1}{2} = 4$. Those are half-lengths. Average the coordinates instead: (1, 5)."
+        },
+        {
+          "answer": "(2, 10)",
+          "feedback": "That adds the coordinates without halving. Divide each sum by 2: (1, 5)."
+        }
+      ]
+    },
+    {
+      "id": "sec-midpoint-01-q2",
+      "stemMd": "Find the distance between (1, 2) and (4, 6).",
+      "type": "mcq",
+      "options": ["5", "7", "25"],
+      "answer": "5",
+      "feedbackCorrect": "Yes. The gaps are 3 and 4, so $d = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$.",
+      "feedbackIncorrect": "Use Pythagoras: $d = \\sqrt{3^2 + 4^2} = 5$.",
+      "wrongAnswers": [
+        {
+          "answer": "7",
+          "feedback": "That adds the gaps, $3 + 4$. The distance is the hypotenuse: $\\sqrt{3^2 + 4^2} = 5$."
+        },
+        {
+          "answer": "25",
+          "feedback": "That is $d^2$. Take the square root: $d = \\sqrt{25} = 5$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give pairs a set of points on a grid. One finds midpoints by formula, the other by counting on the grid; they compare and resolve any differences.",
+  "reflectPrompt": "Do your students check coordinate answers by plotting them? Which task next lesson could build that habit?",
+  "reviewedBy": null
+}

@@ -1,0 +1,65 @@
+{
+  "id": "sec-obtuse-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Trig of obtuse angles: cosine turns negative",
+  "domain": "CK",
+  "tags": ["measurement.trigonometry"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": [],
+    "nsw": ["MA5-TRG-P-02"]
+  },
+  "aitslStandards": [],
+  "hook": "Students who learn $\\sin 150° = \\sin 30°$ often assume $\\cos 150° = \\cos 30°$ too. On the unit circle the point for 150° is on the left, so its cosine, the $x$-coordinate, is negative.",
+  "coreIdeaMd": "On the **unit circle** (radius 1, centre at the origin), the point at angle $\\theta$ from the positive $x$-axis is $(\\cos \\theta, \\sin \\theta)$. This defines sine and cosine for any angle, not just acute ones.\n\nFor an **obtuse** angle (between 90° and 180°), the point is in the second quadrant:\n\n- its $y$-coordinate is positive, so $\\sin \\theta > 0$, and $\\sin \\theta = \\sin(180° - \\theta)$;\n- its $x$-coordinate is negative, so $\\cos \\theta < 0$, and $\\cos \\theta = -\\cos(180° - \\theta)$.\n\nSo two angles in a triangle can share a sine value (one acute, one obtuse), but never a cosine value.",
+  "workedExampleMd": "**Find $\\sin 150°$ and $\\cos 150°$ from the 30° values.**\n\n```visual\n{\"type\": \"circle\", \"points\": [{\"at\": 0, \"label\": \"X\"}, {\"at\": 30, \"label\": \"A\"}, {\"at\": 150, \"label\": \"B\"}, {\"at\": 180, \"label\": \"Y\"}], \"centre\": \"O\", \"segments\": [[\"X\", \"Y\"], [\"O\", \"A\"], [\"O\", \"B\"]], \"angles\": [{\"at\": \"O\", \"from\": \"X\", \"to\": \"A\", \"text\": \"30°\"}, {\"at\": \"O\", \"from\": \"Y\", \"to\": \"B\", \"text\": \"30°\"}]}\n```\n\n1. A is at 30° and B at $180° - 30° = 150°$, measured from OX. B is the reflection of A in the vertical axis.\n2. Same height: $\\sin 150° = \\sin 30° = 0.5$.\n3. Opposite side of the vertical axis: $\\cos 150° = -\\cos 30° \\approx -0.866$.\n\n**Check with a calculator:** $\\cos 150° \\approx -0.866$.\n\n**In class:** have students mark the point on a unit circle and say \"left means negative cosine\" before writing any value.",
+  "misconceptionIds": ["mis-obtuse-cos-positive"],
+  "checkItems": [
+    {
+      "id": "sec-obtuse-01-q1",
+      "stemMd": "Given $\\cos 60° = 0.5$, find $\\cos 120°$.\n\n```visual\n{\"type\": \"circle\", \"points\": [{\"at\": 0, \"label\": \"X\"}, {\"at\": 120, \"label\": \"P\"}], \"centre\": \"O\", \"segments\": [[\"O\", \"X\"], [\"O\", \"P\"]], \"angles\": [{\"at\": \"O\", \"from\": \"X\", \"to\": \"P\", \"text\": \"120°\"}]}\n```",
+      "type": "mcq",
+      "options": ["−0.5", "0.5", "−0.866"],
+      "answer": "−0.5",
+      "feedbackCorrect": "Yes. The point for 120° is left of the vertical axis, so $\\cos 120° = -\\cos 60° = -0.5$.",
+      "feedbackIncorrect": "120° is obtuse, so its cosine is negative: $\\cos 120° = -\\cos 60° = -0.5$.",
+      "wrongAnswers": [
+        {
+          "answer": "0.5",
+          "misconceptionId": "mis-obtuse-cos-positive",
+          "feedback": "The point for 120° is on the left of the vertical axis, so its $x$-coordinate (the cosine) is negative: $-0.5$."
+        },
+        {
+          "answer": "−0.866",
+          "feedback": "That is $-\\cos 30°$. Since $180° - 120° = 60°$, $\\cos 120° = -\\cos 60° = -0.5$."
+        }
+      ]
+    },
+    {
+      "id": "sec-obtuse-01-q2",
+      "stemMd": "Which angle has the same **sine** as 40°?",
+      "type": "mcq",
+      "options": ["140°", "50°", "220°"],
+      "answer": "140°",
+      "feedbackCorrect": "Yes. $\\sin(180° - 40°) = \\sin 40°$, so $\\sin 140° = \\sin 40°$.",
+      "feedbackIncorrect": "Sine is the same for $\\theta$ and $180° - \\theta$: $180° - 40° = 140°$.",
+      "wrongAnswers": [
+        {
+          "answer": "50°",
+          "feedback": "$\\sin 50° = \\cos 40°$, not $\\sin 40°$. The angle with the same sine is $180° - 40° = 140°$."
+        },
+        {
+          "answer": "220°",
+          "feedback": "The point for 220° is below the $x$-axis, so its sine is negative. The match is $180° - 40° = 140°$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give pairs a large unit circle on paper. They mark angles in 30° steps, read off approximate coordinates, and compare with calculator values of sine and cosine.",
+  "reflectPrompt": "Do your students see sine and cosine as coordinates, or only as triangle ratios? Where could the unit circle help next lesson?",
+  "reviewedBy": null
+}

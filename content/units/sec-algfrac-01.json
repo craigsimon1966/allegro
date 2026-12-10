@@ -1,0 +1,65 @@
+{
+  "id": "sec-algfrac-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Algebraic fractions: factorise before you cancel",
+  "domain": "CK",
+  "tags": ["algebra.techniques"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M10A01"],
+    "nsw": ["MA5-ALG-P-02"]
+  },
+  "aitslStandards": [],
+  "hook": "Show Year 10 students $\\frac{4x + 8}{4}$ and many cross out the 4s to get $x + 8$. Cancelling feels like crossing out matching numbers. Substituting a number shows it's wrong, and factorising first shows what can cancel.",
+  "coreIdeaMd": "An **algebraic fraction** has a pronumeral in the numerator or denominator. To simplify, divide the numerator and denominator by a **common factor**: something that multiplies the whole of each.\n\nA term inside a sum is not a factor of the sum. So **factorise first**, then cancel whole factors:\n\n$\\frac{4x + 8}{4} = \\frac{4(x + 2)}{4} = x + 2$\n\nTo add or subtract algebraic fractions, use a common denominator, as with number fractions: $\\frac{x}{3} + \\frac{x}{4} = \\frac{4x}{12} + \\frac{3x}{12} = \\frac{7x}{12}$.\n\n**Check** any simplification by substituting a value.",
+  "workedExampleMd": "**Simplify $\\frac{3x + 12}{6}$.**\n\n1. Factorise the numerator: $3x + 12 = 3(x + 4)$.\n2. The common factor of $3(x + 4)$ and 6 is 3: $\\frac{3(x + 4)}{6} = \\frac{x + 4}{2}$.\n3. **Check** with $x = 2$: $\\frac{3 \\times 2 + 12}{6} = \\frac{18}{6} = 3$ and $\\frac{2 + 4}{2} = 3$. They match.\n\n**Not allowed:** cancelling the 12 with the 6 to get $\\frac{3x + 2}{1}$, because 12 is a term, not a factor.\n\n**In class:** ask \"Is it multiplying everything?\" before any cancelling.",
+  "misconceptionIds": ["mis-cancel-terms"],
+  "checkItems": [
+    {
+      "id": "sec-algfrac-01-q1",
+      "stemMd": "Simplify $\\frac{4x + 8}{4}$.",
+      "type": "mcq",
+      "options": ["$x + 2$", "$x + 8$", "$4x + 2$"],
+      "answer": "$x + 2$",
+      "feedbackCorrect": "Yes. $\\frac{4(x + 2)}{4} = x + 2$.",
+      "feedbackIncorrect": "Factorise first: $\\frac{4(x + 2)}{4} = x + 2$.",
+      "wrongAnswers": [
+        {
+          "answer": "$x + 8$",
+          "misconceptionId": "mis-cancel-terms",
+          "feedback": "That cancels the 4 from $4x$ only. The 4 divides the whole numerator: $\\frac{4(x + 2)}{4} = x + 2$. Check with $x = 3$: $\\frac{20}{4} = 5$, not 11."
+        },
+        {
+          "answer": "$4x + 2$",
+          "feedback": "That divides only the 8 by 4. Both terms are divided: $\\frac{4x}{4} + \\frac{8}{4} = x + 2$."
+        }
+      ]
+    },
+    {
+      "id": "sec-algfrac-01-q2",
+      "stemMd": "Simplify $\\frac{x}{3} + \\frac{x}{5}$.",
+      "type": "mcq",
+      "options": ["$\\frac{8x}{15}$", "$\\frac{2x}{8}$", "$\\frac{2x}{15}$"],
+      "answer": "$\\frac{8x}{15}$",
+      "feedbackCorrect": "Yes. $\\frac{5x}{15} + \\frac{3x}{15} = \\frac{8x}{15}$.",
+      "feedbackIncorrect": "Use the common denominator 15: $\\frac{5x}{15} + \\frac{3x}{15} = \\frac{8x}{15}$.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\frac{2x}{8}$",
+          "feedback": "That adds the numerators and the denominators. Use a common denominator: $\\frac{5x}{15} + \\frac{3x}{15} = \\frac{8x}{15}$."
+        },
+        {
+          "answer": "$\\frac{2x}{15}$",
+          "feedback": "The denominator is right, but each numerator must be multiplied too: $\\frac{x}{3} = \\frac{5x}{15}$ and $\\frac{x}{5} = \\frac{3x}{15}$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give pairs six \"simplifications\", half correct and half not. They test each with two values of $x$, sort them, and explain the error in each wrong one.",
+  "reflectPrompt": "Do your students check algebra by substituting numbers? Where in your next lesson could that habit catch an error?",
+  "reviewedBy": null
+}

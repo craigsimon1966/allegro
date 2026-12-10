@@ -807,6 +807,86 @@
       "whyItHappens": "Students remember that the two angles are linked by the same arc and assume linked means equal. The centre is closer to the arc, so the angle there opens wider: it is double.",
       "howToRespond": "Use dynamic geometry: drag the point on the circumference and watch the angle stay the same while the centre angle stays exactly double. Have students state the theorem in full: \"The angle at the centre is twice the angle at the circumference standing on the same arc.\"",
       "diagnosticQuestion": "The angle at the centre standing on arc AB is 110°. What is the angle at the circumference standing on the same arc?"
+    },
+    {
+      "id": "mis-cancel-terms",
+      "topicTag": "algebra.techniques",
+      "studentSays": "$\\frac{4x + 8}{4} = x + 8$, because the 4s cancel.",
+      "whyItHappens": "Cancelling looks like crossing out matching numbers, so students cross out a 4 wherever they see one. Only a common factor of the whole numerator and the whole denominator can be divided out; a term inside a sum can't.",
+      "howToRespond": "Factorise first, then cancel: $\\frac{4x + 8}{4} = \\frac{4(x + 2)}{4} = x + 2$. Check by substituting a value: with $x = 3$, $\\frac{20}{4} = 5$, but $3 + 8 = 11$.",
+      "diagnosticQuestion": "Simplify $\\frac{6x + 9}{3}$. Then check your answer with $x = 2$."
+    },
+    {
+      "id": "mis-negative-index-coefficient",
+      "topicTag": "algebra.techniques",
+      "studentSays": "$4a^{-2} = \\frac{1}{4a^2}$",
+      "whyItHappens": "Students learn that a negative index means \"one over\", and apply it to the whole term. The index belongs only to the base it is attached to, so the 4 stays in the numerator.",
+      "howToRespond": "Rewrite with brackets and a multiplication sign: $4a^{-2} = 4 \\times a^{-2} = 4 \\times \\frac{1}{a^2} = \\frac{4}{a^2}$. Contrast with $(4a)^{-2} = \\frac{1}{16a^2}$, where the index applies to the bracket.",
+      "diagnosticQuestion": "Write $3x^{-1}$ and $(3x)^{-1}$ with positive indices. Are they equal?"
+    },
+    {
+      "id": "mis-surd-add-under-root",
+      "topicTag": "number.real",
+      "studentSays": "$\\sqrt{8} + \\sqrt{18} = \\sqrt{26}$",
+      "whyItHappens": "Adding under one root sign looks like collecting like terms, and it mirrors rules that do work, such as $\\sqrt{a} \\times \\sqrt{b} = \\sqrt{ab}$. Addition doesn't behave that way: $\\sqrt{9} + \\sqrt{16} = 7$, but $\\sqrt{25} = 5$.",
+      "howToRespond": "Test with perfect squares first: $\\sqrt{9} + \\sqrt{16} = 3 + 4 = 7$, not $\\sqrt{25} = 5$. Then treat surds like algebra: simplify each one, and add only like surds, as in $2\\sqrt{2} + 3\\sqrt{2} = 5\\sqrt{2}$, just as $2x + 3x = 5x$.",
+      "diagnosticQuestion": "Is $\\sqrt{36} + \\sqrt{64}$ equal to $\\sqrt{100}$? Work out both."
+    },
+    {
+      "id": "mis-log-of-sum",
+      "topicTag": "number.real",
+      "studentSays": "$\\log_3 9 + \\log_3 27 = \\log_3 36$",
+      "whyItHappens": "Students see two logs with the same base being added and combine what is inside the same way. The law $\\log a + \\log b = \\log ab$ comes from adding indices when multiplying powers, so adding logs means multiplying, not adding, the numbers inside.",
+      "howToRespond": "Work out each log as an index first: $\\log_3 9 = 2$ and $\\log_3 27 = 3$, so the sum is 5. Then show $3^5 = 243 = 9 \\times 27$, linking the log law to the index law $3^2 \\times 3^3 = 3^5$.",
+      "diagnosticQuestion": "Evaluate $\\log_2 4 + \\log_2 8$. Is it $\\log_2 12$ or $\\log_2 32$?"
+    },
+    {
+      "id": "mis-factor-theorem-sign",
+      "topicTag": "algebra.non-linear",
+      "studentSays": "$P(2) = 0$, so $(x + 2)$ is a factor.",
+      "whyItHappens": "Students link the number 2 with the factor and write the sign they see. The factor theorem says $P(a) = 0$ means $(x - a)$ is a factor, because $x - a$ is zero when $x = a$.",
+      "howToRespond": "Ask: what value of $x$ makes the factor equal zero? $(x - 2) = 0$ when $x = 2$. Have students check every factor they write by substituting the value back in.",
+      "diagnosticQuestion": "$P(-3) = 0$ for a polynomial $P(x)$. Write the factor this gives you."
+    },
+    {
+      "id": "mis-fx-plus-shift",
+      "topicTag": "algebra.non-linear",
+      "studentSays": "If $f(x) = x^2 - 3$, then $f(x + 2) = x^2 - 3 + 2 = x^2 - 1$.",
+      "whyItHappens": "Function notation looks like ordinary brackets, so students treat $f(x + 2)$ as $f(x)$ with 2 added on. The brackets hold the input: everything inside replaces $x$ in the rule.",
+      "howToRespond": "Use a function machine: the input goes in the bracket and replaces every $x$. Write $f(\\square) = \\square^2 - 3$, then put $(x + 2)$ in each box. Compare $f(x + 2)$ and $f(x) + 2$ with a number, such as $x = 1$.",
+      "diagnosticQuestion": "If $g(x) = 2x + 1$, find $g(x + 4)$ and $g(x) + 4$. Are they the same?"
+    },
+    {
+      "id": "mis-midpoint-subtract",
+      "topicTag": "algebra.linear",
+      "studentSays": "The midpoint of $(2, 7)$ and $(8, -3)$ is $\\left(\\frac{8 - 2}{2}, \\frac{-3 - 7}{2}\\right) = (3, -5)$.",
+      "whyItHappens": "Students know the midpoint is \"halfway\", and halve the distance between the coordinates. That gives the half-length, not the position. The midpoint is the average of the coordinates.",
+      "howToRespond": "Plot both points and the claimed midpoint: $(3, -5)$ is clearly not between them. Show that halfway between 2 and 8 is 5, the average $\\frac{2 + 8}{2}$, and build $M = \\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)$ from that.",
+      "diagnosticQuestion": "Find the midpoint of $(1, 4)$ and $(9, 10)$. Plot all three points to check."
+    },
+    {
+      "id": "mis-shift-sign",
+      "topicTag": "algebra.non-linear",
+      "studentSays": "$y = (x - 2)^2$ is $y = x^2$ moved 2 units left, because of the minus sign.",
+      "whyItHappens": "Students read the sign as a direction, as they do with $+c$ moving a graph up. Inside the bracket the effect is reversed: the vertex is where $x - 2 = 0$, at $x = 2$.",
+      "howToRespond": "Ask where the bracket is zero: $(x - 2) = 0$ when $x = 2$, so the vertex is at $x = 2$. Build a table of values for $y = x^2$ and $y = (x - 2)^2$ side by side, and check on graphing software.",
+      "diagnosticQuestion": "Where is the vertex of $y = (x + 5)^2$? Which way has $y = x^2$ moved?"
+    },
+    {
+      "id": "mis-obtuse-cos-positive",
+      "topicTag": "measurement.trigonometry",
+      "studentSays": "$\\cos 120° = 0.5$, the same as $\\cos 60°$.",
+      "whyItHappens": "Students learn that $\\sin(180° - \\theta) = \\sin \\theta$ and apply it to cosine too. On the unit circle, an obtuse angle's point is left of the vertical axis, so its $x$-coordinate (the cosine) is negative.",
+      "howToRespond": "Draw the unit circle: the point for $\\theta$ is $(\\cos \\theta, \\sin \\theta)$. For 120°, the point is in the second quadrant, so $\\cos 120°$ is negative and $\\sin 120°$ is positive. Check with a calculator.",
+      "diagnosticQuestion": "Without a calculator, is $\\cos 150°$ positive or negative? Is $\\sin 150°$?"
+    },
+    {
+      "id": "mis-inverse-as-linear",
+      "topicTag": "algebra.non-linear",
+      "studentSays": "3 pumps take 8 hours, so 6 pumps take $8 - 3 = 5$ hours.",
+      "whyItHappens": "Students know more pumps means less time and reach for subtraction, a linear decrease. In inverse variation the product stays the same: doubling one quantity halves the other.",
+      "howToRespond": "Find the constant first: $3 \\times 8 = 24$ pump-hours. Then 6 pumps take $24 \\div 6 = 4$ hours. Sketch the hyperbola $t = \\frac{24}{n}$ to show the curve, not a straight line.",
+      "diagnosticQuestion": "4 painters take 9 days to paint a school. How long would 6 painters take, at the same rate?"
     }
   ]
 }

@@ -1,0 +1,66 @@
+{
+  "id": "sec-poly-01",
+  "moduleId": "mod-years-9-10",
+  "title": "The factor theorem: P(a) = 0 gives the factor (x - a)",
+  "domain": "CK",
+  "tags": ["algebra.non-linear"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": [],
+    "nsw": ["MA5-POL-P-01"]
+  },
+  "aitslStandards": [],
+  "hook": "Students who find $P(2) = 0$ often write $(x + 2)$ as a factor. They copy the number and the sign they see. Asking \"what makes this factor zero?\" fixes the sign every time.",
+  "coreIdeaMd": "A **polynomial** $P(x)$ is a sum of terms with whole-number powers of $x$, such as $P(x) = x^3 - 2x^2 - 5x + 6$.\n\n**Remainder theorem:** when $P(x)$ is divided by $(x - a)$, the remainder is $P(a)$.\n\n**Factor theorem:** if $P(a) = 0$, then $(x - a)$ is a factor. The factor is zero exactly when $x = a$.\n\nSo $P(2) = 0$ gives the factor $(x - 2)$, and $P(-3) = 0$ gives $(x + 3)$.\n\nOn the graph of $y = P(x)$, each factor $(x - a)$ shows up as an $x$-intercept at $x = a$.",
+  "workedExampleMd": "**Show that $(x - 1)$ is a factor of $P(x) = x^3 - 2x^2 - 5x + 6$, then find the other factors.**\n\n```visual\n{\"type\": \"graph\", \"xMin\": -3, \"xMax\": 4, \"yMin\": -10, \"yMax\": 10, \"curves\": [{\"kind\": \"cubic\", \"a\": 1, \"b\": -2, \"c\": -5, \"d\": 6, \"label\": \"y = P(x)\"}], \"points\": [{\"x\": -2, \"y\": 0}, {\"x\": 1, \"y\": 0}, {\"x\": 3, \"y\": 0}]}\n```\n\n1. $P(1) = 1 - 2 - 5 + 6 = 0$, so $(x - 1)$ is a factor.\n2. Try other factors of 6: $P(3) = 27 - 18 - 15 + 6 = 0$, so $(x - 3)$ is a factor.\n3. $P(-2) = -8 - 8 + 10 + 6 = 0$, so $(x + 2)$ is a factor.\n4. $P(x) = (x - 1)(x - 3)(x + 2)$. The graph crosses the $x$-axis at 1, 3 and $-2$.\n\n**In class:** for each factor, ask \"what value of $x$ makes this zero?\" and check it against the graph.",
+  "misconceptionIds": ["mis-factor-theorem-sign"],
+  "checkItems": [
+    {
+      "id": "sec-poly-01-q1",
+      "stemMd": "For $P(x) = x^3 + 2x^2 - 5x - 6$, $P(2) = 0$. Which is a factor of $P(x)$?",
+      "type": "mcq",
+      "options": ["$(x - 2)$", "$(x + 2)$", "$(x - 6)$"],
+      "answer": "$(x - 2)$",
+      "feedbackCorrect": "Yes. $P(2) = 0$, and $(x - 2)$ is zero when $x = 2$.",
+      "feedbackIncorrect": "$P(a) = 0$ gives the factor $(x - a)$, so $(x - 2)$.",
+      "wrongAnswers": [
+        {
+          "answer": "$(x + 2)$",
+          "misconceptionId": "mis-factor-theorem-sign",
+          "feedback": "$(x + 2)$ is zero when $x = -2$, not 2. Since $P(2) = 0$, the factor is $(x - 2)$."
+        },
+        {
+          "answer": "$(x - 6)$",
+          "feedback": "6 comes from the constant term. The factor theorem uses the value that makes $P(x) = 0$: here $x = 2$, giving $(x - 2)$."
+        }
+      ]
+    },
+    {
+      "id": "sec-poly-01-q2",
+      "stemMd": "What is the remainder when $P(x) = x^3 + x^2 - 4$ is divided by $(x - 2)$?",
+      "type": "mcq",
+      "options": ["8", "$-8$", "0"],
+      "answer": "8",
+      "feedbackCorrect": "Yes. By the remainder theorem, the remainder is $P(2) = 8 + 4 - 4 = 8$.",
+      "feedbackIncorrect": "Dividing by $(x - 2)$ leaves the remainder $P(2) = 8 + 4 - 4 = 8$.",
+      "wrongAnswers": [
+        {
+          "answer": "$-8$",
+          "misconceptionId": "mis-factor-theorem-sign",
+          "feedback": "That is $P(-2)$. Dividing by $(x - 2)$ means substituting $x = 2$: $P(2) = 8$."
+        },
+        {
+          "answer": "0",
+          "feedback": "A remainder of 0 would mean $(x - 2)$ is a factor. $P(2) = 8$, so it isn't."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give groups a cubic and its graph on graphing software. They read the $x$-intercepts, write the factors, and check each with the factor theorem before expanding to confirm.",
+  "reflectPrompt": "How do your students connect factors and $x$-intercepts? Where could the graph help them check their signs?",
+  "reviewedBy": null
+}

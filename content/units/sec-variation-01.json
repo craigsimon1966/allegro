@@ -1,0 +1,66 @@
+{
+  "id": "sec-variation-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Inverse variation: the product stays the same",
+  "domain": "CK",
+  "tags": ["algebra.non-linear"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9", "10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9M05"],
+    "nsw": ["MA5-RAT-P-01"],
+    "vic": ["VC2M10A15"]
+  },
+  "aitslStandards": [],
+  "hook": "If 3 pumps empty a tank in 8 hours, how long do 6 pumps take? Many Year 9 students subtract and say 5 hours. More pumps does mean less time, but it halves, not drops by a fixed amount. The product, pump-hours, is what stays the same.",
+  "coreIdeaMd": "In **direct variation**, $y = kx$: when $x$ doubles, $y$ doubles. The graph is a straight line through the origin.\n\nIn **inverse variation**, $y = \\frac{k}{x}$: when $x$ doubles, $y$ halves. The **product** $xy = k$ stays the same. The graph is a **hyperbola**, a curve that gets closer to the axes but never reaches them.\n\nTo solve an inverse variation problem, find the constant product $k$ first, then divide.",
+  "workedExampleMd": "**3 pumps empty a tank in 8 hours. How long do 6 pumps take, at the same rate?**\n\n```visual\n{\"type\": \"graph\", \"xMin\": 0, \"xMax\": 12, \"yMin\": 0, \"yMax\": 26, \"xLabel\": \"n\", \"yLabel\": \"t\", \"curves\": [{\"kind\": \"reciprocal\", \"a\": 24, \"b\": 0, \"c\": 0, \"label\": \"t = 24/n\"}], \"points\": [{\"x\": 3, \"y\": 8, \"label\": \"(3, 8)\"}, {\"x\": 6, \"y\": 4, \"label\": \"(6, 4)\"}]}\n```\n\n1. More pumps means less time, so this is inverse variation: $t = \\frac{k}{n}$.\n2. Constant: $k = 3 \\times 8 = 24$ pump-hours.\n3. 6 pumps: $t = \\frac{24}{6} = 4$ hours.\n4. **Check:** doubling the pumps halves the time, from 8 to 4.\n\n**In class:** for each problem, ask \"if one doubles, does the other double or halve?\" before choosing a method.",
+  "misconceptionIds": ["mis-inverse-as-linear"],
+  "checkItems": [
+    {
+      "id": "sec-variation-01-q1",
+      "stemMd": "4 painters take 9 days to paint a school. How long would 6 painters take, at the same rate?",
+      "type": "mcq",
+      "options": ["6 days", "7 days", "13.5 days"],
+      "answer": "6 days",
+      "feedbackCorrect": "Yes. $4 \\times 9 = 36$ painter-days, and $36 \\div 6 = 6$ days.",
+      "feedbackIncorrect": "Find the constant: $4 \\times 9 = 36$ painter-days. Then $36 \\div 6 = 6$ days.",
+      "wrongAnswers": [
+        {
+          "answer": "7 days",
+          "misconceptionId": "mis-inverse-as-linear",
+          "feedback": "That takes 2 days off for 2 more painters. In inverse variation the product stays the same: $36 \\div 6 = 6$ days."
+        },
+        {
+          "answer": "13.5 days",
+          "feedback": "That treats it as direct variation, so more painters take longer. More painters take less time: $36 \\div 6 = 6$ days."
+        }
+      ]
+    },
+    {
+      "id": "sec-variation-01-q2",
+      "stemMd": "$y$ varies directly with $x$, and $y = 15$ when $x = 3$. Find $y$ when $x = 7$.",
+      "type": "mcq",
+      "options": ["35", "6.43", "19"],
+      "answer": "35",
+      "feedbackCorrect": "Yes. The constant is $15 \\div 3 = 5$, so the rule is $y = 5x$, and $5 \\times 7 = 35$.",
+      "feedbackIncorrect": "Direct variation: the rule is $y = 5x$, so when $x = 7$ the answer is $5 \\times 7 = 35$.",
+      "wrongAnswers": [
+        {
+          "answer": "6.43",
+          "feedback": "That treats it as inverse variation ($15 \\times 3 \\div 7$). Direct variation means the rule is $y = 5x$, giving 35."
+        },
+        {
+          "answer": "19",
+          "feedback": "That adds 4 because $x$ went up by 4. In direct variation the rule is $y = 5x$, so the answer is $5 \\times 7 = 35$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give groups six situations (for example, speed and travel time, number of tickets and total cost). They decide whether each is direct, inverse or neither, and sketch the graph shape.",
+  "reflectPrompt": "How do your students decide which kind of variation a problem shows? Which real situation could make inverse variation feel natural?",
+  "reviewedBy": null
+}

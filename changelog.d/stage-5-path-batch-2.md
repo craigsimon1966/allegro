@@ -1,0 +1,1 @@
+- Five Draft units for NSW Stage 5 Path outcomes in algebra and number: algebraic fractions, negative indices, surds, the laws of logarithms, and the factor theorem. Each has a new misconception linked to a wrong answer.

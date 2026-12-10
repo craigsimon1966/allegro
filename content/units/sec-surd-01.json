@@ -1,0 +1,65 @@
+{
+  "id": "sec-surd-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Surds: add only like surds",
+  "domain": "CK",
+  "tags": ["number.real"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": [],
+    "nsw": ["MA5-IND-P-02"]
+  },
+  "aitslStandards": [],
+  "hook": "Asked to simplify $\\sqrt{8} + \\sqrt{18}$, many Year 10 students write $\\sqrt{26}$. It looks like collecting terms. A quick test with perfect squares, $\\sqrt{9} + \\sqrt{16}$, shows it can't be right.",
+  "coreIdeaMd": "A **surd** is an irrational square root, such as $\\sqrt{2}$ or $\\sqrt{12}$.\n\n- **Multiplying** works under one root: $\\sqrt{a} \\times \\sqrt{b} = \\sqrt{ab}$.\n- **Adding** does not: $\\sqrt{a} + \\sqrt{b} \\neq \\sqrt{a + b}$. Test: $\\sqrt{9} + \\sqrt{16} = 7$, but $\\sqrt{25} = 5$.\n\nTo **simplify** a surd, take out the largest square factor: $\\sqrt{12} = \\sqrt{4 \\times 3} = 2\\sqrt{3}$.\n\n**Like surds** have the same number under the root, and add like like terms in algebra: $2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}$, just as $2x + 3x = 5x$.",
+  "workedExampleMd": "**Simplify $\\sqrt{12} + \\sqrt{27}$.**\n\n1. $\\sqrt{12} = \\sqrt{4 \\times 3} = 2\\sqrt{3}$.\n2. $\\sqrt{27} = \\sqrt{9 \\times 3} = 3\\sqrt{3}$.\n3. They are like surds: $2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}$.\n\n**Check with a calculator:** $\\sqrt{12} + \\sqrt{27} \\approx 8.66$ and $5\\sqrt{3} \\approx 8.66$. But $\\sqrt{39} \\approx 6.24$.\n\n**In class:** have students list the square numbers to 100 so they can spot square factors quickly.",
+  "misconceptionIds": ["mis-surd-add-under-root"],
+  "checkItems": [
+    {
+      "id": "sec-surd-01-q1",
+      "stemMd": "Simplify $\\sqrt{8} + \\sqrt{18}$.",
+      "type": "mcq",
+      "options": ["$5\\sqrt{2}$", "$\\sqrt{26}$", "$6\\sqrt{2}$"],
+      "answer": "$5\\sqrt{2}$",
+      "feedbackCorrect": "Yes. $\\sqrt{8} = 2\\sqrt{2}$ and $\\sqrt{18} = 3\\sqrt{2}$, so the sum is $5\\sqrt{2}$.",
+      "feedbackIncorrect": "Simplify each surd first: $2\\sqrt{2} + 3\\sqrt{2} = 5\\sqrt{2}$.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\sqrt{26}$",
+          "misconceptionId": "mis-surd-add-under-root",
+          "feedback": "Surds can't be added under one root sign: $\\sqrt{9} + \\sqrt{16} = 7$, not $\\sqrt{25}$. Simplify each: $2\\sqrt{2} + 3\\sqrt{2} = 5\\sqrt{2}$."
+        },
+        {
+          "answer": "$6\\sqrt{2}$",
+          "feedback": "That multiplies the 2 and 3 instead of adding them. $2\\sqrt{2} + 3\\sqrt{2} = 5\\sqrt{2}$."
+        }
+      ]
+    },
+    {
+      "id": "sec-surd-01-q2",
+      "stemMd": "Simplify $\\sqrt{50}$.",
+      "type": "mcq",
+      "options": ["$5\\sqrt{2}$", "$25\\sqrt{2}$", "$2\\sqrt{5}$"],
+      "answer": "$5\\sqrt{2}$",
+      "feedbackCorrect": "Yes. $\\sqrt{50} = \\sqrt{25 \\times 2} = 5\\sqrt{2}$.",
+      "feedbackIncorrect": "The largest square factor of 50 is 25: $\\sqrt{25} \\times \\sqrt{2} = 5\\sqrt{2}$.",
+      "wrongAnswers": [
+        {
+          "answer": "$25\\sqrt{2}$",
+          "feedback": "The 25 comes out as its square root: $\\sqrt{25} = 5$, so $\\sqrt{50} = 5\\sqrt{2}$."
+        },
+        {
+          "answer": "$2\\sqrt{5}$",
+          "feedback": "That swaps the numbers. $2\\sqrt{5} = \\sqrt{20}$. $\\sqrt{50} = \\sqrt{25 \\times 2} = 5\\sqrt{2}$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give groups cards with surd sums, some like and some unlike. They simplify each surd, then sort the cards into \"can be combined\" and \"can't be combined\", checking with a calculator.",
+  "reflectPrompt": "Which rules for surds do your students over-apply? How could testing with perfect squares become a habit?",
+  "reviewedBy": null
+}
