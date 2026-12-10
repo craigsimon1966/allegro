@@ -1,0 +1,66 @@
+{
+  "id": "sec-sphere-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Surface area of spheres and cones",
+  "domain": "CK",
+  "tags": ["measurement.solids"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M10M01"],
+    "nsw": ["MA5-ARE-P-01"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask a Year 10 class for the surface area of a ball with radius 6 cm and many write $\\pi \\times 6^2$. It's the circle formula they know best, and the ball looks like a circle on the page. An orange and its peel show why the answer is four times bigger.",
+  "coreIdeaMd": "The **surface area of a sphere** is four times the area of a circle with the same radius: $SA = 4\\pi r^2$. (Peel an orange: the peel covers about four circles traced around it.)\n\nA **cone** has a curved surface and a circular base. The curved surface is $\\pi r l$, where $l$ is the **slant height** (from the tip down the side to the edge of the base), not the perpendicular height $h$.\n\nClosed cone: $SA = \\pi r l + \\pi r^2$. If you know $h$ and $r$, find $l$ with Pythagoras: $l^2 = r^2 + h^2$.",
+  "workedExampleMd": "**Find the surface area of a sphere with radius 5 cm, to one decimal place.**\n\n```visual\n{\"type\": \"solid\", \"shape\": \"sphere\", \"size\": [5], \"labels\": [\"5 cm\"]}\n```\n\n1. $SA = 4\\pi r^2 = 4 \\times \\pi \\times 5^2 = 100\\pi$.\n2. $100\\pi \\approx 314.2$ cm².\n\n**Check the size:** a circle with radius 5 cm has area $25\\pi \\approx 78.5$ cm². The sphere is four of those.\n\n**In class:** trace around an orange several times on paper, then peel it and fill the circles with peel.",
+  "misconceptionIds": ["mis-sphere-area-pi-r2"],
+  "checkItems": [
+    {
+      "id": "sec-sphere-01-q1",
+      "stemMd": "Find the surface area of a sphere with radius 6 cm, to one decimal place.\n\n```visual\n{\"type\": \"solid\", \"shape\": \"sphere\", \"size\": [6], \"labels\": [\"6 cm\"]}\n```",
+      "type": "mcq",
+      "options": ["452.4 cm²", "113.1 cm²", "904.8 cm²"],
+      "answer": "452.4 cm²",
+      "feedbackCorrect": "Yes. $SA = 4\\pi \\times 6^2 = 144\\pi \\approx 452.4$ cm².",
+      "feedbackIncorrect": "Use $SA = 4\\pi r^2 = 4\\pi \\times 36 \\approx 452.4$ cm².",
+      "wrongAnswers": [
+        {
+          "answer": "113.1 cm²",
+          "misconceptionId": "mis-sphere-area-pi-r2",
+          "feedback": "That is $\\pi r^2$, the area of one circle. A sphere's surface is four of them: $4\\pi \\times 6^2 \\approx 452.4$ cm²."
+        },
+        {
+          "answer": "904.8 cm²",
+          "feedback": "That is the volume, $\\frac{4}{3}\\pi r^3$ (in cm³). Surface area is $4\\pi r^2 \\approx 452.4$ cm²."
+        }
+      ]
+    },
+    {
+      "id": "sec-sphere-01-q2",
+      "stemMd": "A closed cone has radius 5 cm, perpendicular height 12 cm and slant height 13 cm. Find its total surface area, to one decimal place.\n\n```visual\n{\"type\": \"solid\", \"shape\": \"cone\", \"size\": [5, 12], \"labels\": [\"5 cm\", \"12 cm\", \"13 cm\"]}\n```",
+      "type": "mcq",
+      "options": ["282.7 cm²", "204.2 cm²", "267.0 cm²"],
+      "answer": "282.7 cm²",
+      "feedbackCorrect": "Yes. $\\pi \\times 5 \\times 13 + \\pi \\times 5^2 = 65\\pi + 25\\pi = 90\\pi \\approx 282.7$ cm².",
+      "feedbackIncorrect": "Add the curved surface $\\pi r l = 65\\pi$ and the base $\\pi r^2 = 25\\pi$: $90\\pi \\approx 282.7$ cm².",
+      "wrongAnswers": [
+        {
+          "answer": "204.2 cm²",
+          "feedback": "That is only the curved surface, $65\\pi$. A closed cone has a circular base too: $65\\pi + 25\\pi \\approx 282.7$ cm²."
+        },
+        {
+          "answer": "267.0 cm²",
+          "misconceptionId": "mis-slant-height",
+          "feedback": "That uses the perpendicular height 12 cm in $\\pi r l$. The curved surface needs the slant height, 13 cm: $65\\pi + 25\\pi \\approx 282.7$ cm²."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Bring in oranges. Groups measure the radius, trace four circles of that radius, then peel the orange and see whether the peel fills them. Compare with $4\\pi r^2$.",
+  "reflectPrompt": "Which formulas do your students reuse in the wrong place? How could a physical model help them remember $4\\pi r^2$?",
+  "reviewedBy": null
+}

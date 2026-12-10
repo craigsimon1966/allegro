@@ -173,7 +173,10 @@
         "sec-sci-01",
         "sec-compound-01",
         "sec-equ3-01",
-        "sec-elev-01"
+        "sec-elev-01",
+        "sec-arearule-01",
+        "sec-congruent-01",
+        "sec-circle-01"
       ]
     },
     {
@@ -190,7 +193,9 @@
         "sec-real-01",
         "sec-log-01",
         "sec-display-01",
-        "sec-relfreq-01"
+        "sec-relfreq-01",
+        "sec-sphere-01",
+        "sec-pyramid-01"
       ]
     },
     {

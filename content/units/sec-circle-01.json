@@ -1,0 +1,66 @@
+{
+  "id": "sec-circle-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Circle theorems: the angle at the centre is double",
+  "domain": "CK",
+  "tags": ["geometry.reasoning"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M10SP01"],
+    "nsw": ["MA5-CIR-P-01"]
+  },
+  "aitslStandards": [],
+  "hook": "Students meeting circle theorems often treat the angle at the centre and the angle at the circumference as equal, because they \"stand on the same arc\". Dynamic geometry shows the centre angle is always exactly double, whatever you drag.",
+  "coreIdeaMd": "An angle **stands on** an arc when its two arms end at the arc's endpoints.\n\n**Theorem:** the angle at the centre is **twice** the angle at the circumference standing on the same arc. In the diagram below, $\\angle AOB = 2 \\times \\angle ACB$.\n\nA special case: an angle standing on a **diameter** (the angle in a semicircle) is 90°, because the angle at the centre is a straight angle, 180°.\n\nWhen you use a theorem, write its reason next to the step.",
+  "workedExampleMd": "**Find $\\angle AOB$.**\n\n```visual\n{\"type\": \"circle\", \"points\": [{\"at\": 20, \"label\": \"A\"}, {\"at\": 160, \"label\": \"B\"}, {\"at\": 270, \"label\": \"C\"}], \"centre\": \"O\", \"segments\": [[\"A\", \"C\"], [\"B\", \"C\"], [\"O\", \"A\"], [\"O\", \"B\"]], \"angles\": [{\"at\": \"O\", \"from\": \"A\", \"to\": \"B\", \"text\": \"?\"}, {\"at\": \"C\", \"from\": \"A\", \"to\": \"B\", \"text\": \"35°\"}]}\n```\n\n1. $\\angle AOB$ (at the centre) and $\\angle ACB$ (at the circumference) both stand on arc AB.\n2. The angle at the centre is twice the angle at the circumference on the same arc.\n3. $\\angle AOB = 2 \\times 35° = 70°$.\n\n**Reason written in full:** \"angle at the centre is twice the angle at the circumference standing on the same arc\".\n\n**In class:** on dynamic geometry software, drag C around the circle and watch both angles.",
+  "misconceptionIds": ["mis-centre-equals-circumference"],
+  "checkItems": [
+    {
+      "id": "sec-circle-01-q1",
+      "stemMd": "Find $x$.\n\n```visual\n{\"type\": \"circle\", \"points\": [{\"at\": 35, \"label\": \"P\"}, {\"at\": 145, \"label\": \"Q\"}, {\"at\": 250, \"label\": \"R\"}], \"centre\": \"O\", \"segments\": [[\"P\", \"R\"], [\"Q\", \"R\"], [\"O\", \"P\"], [\"O\", \"Q\"]], \"angles\": [{\"at\": \"O\", \"from\": \"P\", \"to\": \"Q\", \"text\": \"110°\"}, {\"at\": \"R\", \"from\": \"P\", \"to\": \"Q\", \"text\": \"x\"}]}\n```",
+      "type": "mcq",
+      "options": ["55°", "110°", "220°"],
+      "answer": "55°",
+      "feedbackCorrect": "Yes. The angle at the circumference is half the angle at the centre: $110° \\div 2 = 55°$.",
+      "feedbackIncorrect": "Both angles stand on arc PQ. The angle at the circumference is half: $x = 55°$.",
+      "wrongAnswers": [
+        {
+          "answer": "110°",
+          "misconceptionId": "mis-centre-equals-circumference",
+          "feedback": "The angles stand on the same arc but are not equal. The angle at the centre is twice the angle at the circumference, so $x = 55°$."
+        },
+        {
+          "answer": "220°",
+          "feedback": "That doubles instead of halving. The angle at the centre is the larger one: $x = 110° \\div 2 = 55°$."
+        }
+      ]
+    },
+    {
+      "id": "sec-circle-01-q2",
+      "stemMd": "AB is a diameter of the circle. Find $y$.\n\n```visual\n{\"type\": \"circle\", \"points\": [{\"at\": 0, \"label\": \"A\"}, {\"at\": 180, \"label\": \"B\"}, {\"at\": 110, \"label\": \"C\"}], \"centre\": \"O\", \"segments\": [[\"A\", \"B\"], [\"A\", \"C\"], [\"B\", \"C\"]], \"angles\": [{\"at\": \"C\", \"from\": \"A\", \"to\": \"B\", \"text\": \"y\"}]}\n```",
+      "type": "mcq",
+      "options": ["90°", "180°", "45°"],
+      "answer": "90°",
+      "feedbackCorrect": "Yes. The angle in a semicircle is 90°: it stands on a diameter, and the angle at the centre is 180°.",
+      "feedbackIncorrect": "An angle standing on a diameter is half of 180°, so $y = 90°$.",
+      "wrongAnswers": [
+        {
+          "answer": "180°",
+          "misconceptionId": "mis-centre-equals-circumference",
+          "feedback": "180° is the straight angle at the centre. The angle at the circumference is half of it: $y = 90°$."
+        },
+        {
+          "answer": "45°",
+          "feedback": "That halves 90° instead of 180°. The angle at the centre on a diameter is 180°, so $y = 90°$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Using GeoGebra or similar, students construct a circle, a centre angle and a circumference angle on the same arc. They drag points, record five pairs of angles, and write the rule in their own words before you name it.",
+  "reflectPrompt": "How do your students record reasons in geometry? Which circle theorem could they discover for themselves next lesson?",
+  "reviewedBy": null
+}

@@ -1,0 +1,73 @@
+{
+  "id": "sec-congruent-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Congruence tests: equal angles are not enough",
+  "domain": "CK",
+  "tags": ["geometry.reasoning"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M10SP01"],
+    "nsw": ["MA5-GEO-P-01"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask Year 10 students to list the congruence tests and AAA often appears beside SSS and SAS. Two triangles with the same angles look like twins, until you draw one twice the size of the other.",
+  "coreIdeaMd": "Two figures are **congruent** if one fits exactly on the other: same shape **and** same size. Two triangles are congruent if they match by one of these tests:\n\n- **SSS**: three pairs of equal sides.\n- **SAS**: two pairs of equal sides and the equal angles between them.\n- **AAS**: two pairs of equal angles and a pair of matching equal sides.\n- **RHS**: right angle, equal hypotenuses and one other pair of equal sides.\n\n**AAA** (three equal angles) fixes the shape but not the size, so it proves triangles are **similar**, not congruent. **SSA** (two sides and an angle that is not between them) is not a test either: it can give two different triangles.",
+  "workedExampleMd": "**Triangles ABC and DEF both have angles 50°, 60° and 70°. Are they congruent?**\n\n```visual\n{\"type\": \"triangle\", \"angles\": [50, 60, 70], \"vertices\": [\"A\", \"B\", \"C\"], \"angleLabels\": [\"50°\", \"60°\", \"70°\"]}\n```\n\n```visual\n{\"type\": \"triangle\", \"angles\": [50, 60, 70], \"vertices\": [\"D\", \"E\", \"F\"], \"angleLabels\": [\"50°\", \"60°\", \"70°\"], \"scale\": 0.5, \"rotate\": 25}\n```\n\n1. All three pairs of angles match, so the triangles have the same shape.\n2. No sides are given, and the drawings show DEF is smaller.\n3. AAA is not a congruence test, so they are **similar**, not necessarily congruent.\n4. If we also knew AB = DE, then AAS would prove them congruent.\n\n**In class:** have students state which test they use and list the matching parts in order, for example \"AAS: ∠A = ∠D, ∠B = ∠E, AB = DE\".",
+  "misconceptionIds": ["mis-aaa-congruent"],
+  "checkItems": [
+    {
+      "id": "sec-congruent-01-q1",
+      "stemMd": "Two triangles both have angles 35°, 65° and 80°. Nothing else is known. What can you conclude?",
+      "type": "mcq",
+      "options": [
+        "They are similar, but not necessarily congruent",
+        "They are congruent by AAA",
+        "They are neither similar nor congruent"
+      ],
+      "answer": "They are similar, but not necessarily congruent",
+      "feedbackCorrect": "Yes. Equal angles fix the shape, so they are similar. Without a pair of equal sides, the sizes could differ.",
+      "feedbackIncorrect": "Matching angles show similarity only. Congruence needs a pair of equal sides as well (AAS).",
+      "wrongAnswers": [
+        {
+          "answer": "They are congruent by AAA",
+          "misconceptionId": "mis-aaa-congruent",
+          "feedback": "AAA is not a congruence test. Triangles with the same angles can be different sizes, so they are similar, not necessarily congruent."
+        },
+        {
+          "answer": "They are neither similar nor congruent",
+          "feedback": "Three pairs of equal angles is exactly the condition for similar triangles."
+        }
+      ]
+    },
+    {
+      "id": "sec-congruent-01-q2",
+      "stemMd": "Which of these is **not** a test for congruent triangles?",
+      "type": "mcq",
+      "options": [
+        "SSA: two sides and an angle not between them",
+        "SAS: two sides and the angle between them",
+        "RHS: right angle, hypotenuse and one side"
+      ],
+      "answer": "SSA: two sides and an angle not between them",
+      "feedbackCorrect": "Yes. SSA can produce two different triangles, so it doesn't prove congruence.",
+      "feedbackIncorrect": "SSA is not a test: two sides and a non-included angle can make two different triangles.",
+      "wrongAnswers": [
+        {
+          "answer": "SAS: two sides and the angle between them",
+          "feedback": "SAS is a test: two sides and the angle between them fix the triangle exactly."
+        },
+        {
+          "answer": "RHS: right angle, hypotenuse and one side",
+          "feedback": "RHS is a test: with a right angle, the hypotenuse and one side fix the third side by Pythagoras."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give each pair three straws of set lengths and a protractor. Challenge them to build two different triangles from the same AAA, SAS and SSA information. Which conditions always give the same triangle?",
+  "reflectPrompt": "Do your students know why each test works, or only the list? How could building triangles help them see why AAA and SSA fail?",
+  "reviewedBy": null
+}
