@@ -1,0 +1,68 @@
+{
+  "id": "sec-sci-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Negative powers of 10 make small numbers, not negative ones",
+  "domain": "CK",
+  "tags": ["algebra.techniques"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9M02"],
+    "nsw": ["MA5-MAG-C-01"],
+    "vic": [],
+    "wa": ["Year 9 Algebraic techniques"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask a Year 9 class to write $3.2 \\times 10^{-4}$ as an ordinary number and some will write $-32\\,000$. The minus sign has always meant a negative number, so a negative index seems to make the number negative. The pattern of powers of 10 shows what it really means.",
+  "coreIdeaMd": "**Scientific notation** writes a number as a value from 1 to less than 10, times a power of 10: $3.2 \\times 10^{4} = 32\\,000$.\n\nA **negative index** does not make the number negative. It means **divide by 10** that many times. The pattern shows why:\n\n| Power | Value |\n|---|---|\n| $10^{2}$ | 100 |\n| $10^{1}$ | 10 |\n| $10^{0}$ | 1 |\n| $10^{-1}$ | $\\frac{1}{10} = 0.1$ |\n| $10^{-2}$ | $\\frac{1}{100} = 0.01$ |\n\nEach step down divides by 10. So $3.2 \\times 10^{-4}$ is 3.2 divided by 10 four times: $0.00032$. It is a **small positive** number.\n\nVery small measurements (the width of a hair, the size of a cell) use negative powers of 10. A negative number would make no sense as a length.",
+  "workedExampleMd": "**A red blood cell is about $7.5 \\times 10^{-6}$ m across. Write this as an ordinary number.**\n\n1. $10^{-6}$ means divide by 10 six times.\n2. Dividing by 10 moves each digit one place to the right, so move the digits of 7.5 six places right.\n3. $7.5 \\to 0.75 \\to 0.075 \\to 0.0075 \\to 0.00075 \\to 0.000075 \\to 0.0000075$.\n4. So the cell is about $0.0000075$ m across.\n5. **Check:** a cell is tiny, so the number should be small and positive. ✓\n\n**In class:** before converting, ask \"is this a big number or a small number?\" A negative index always gives a small one (between 0 and 1 for the power of 10).",
+  "misconceptionIds": ["mis-negative-index-negative"],
+  "checkItems": [
+    {
+      "id": "sec-sci-01-q1",
+      "stemMd": "Write $4.5 \\times 10^{-3}$ as an ordinary number.",
+      "type": "mcq",
+      "options": ["$0.0045$", "$-4500$", "$0.00045$"],
+      "answer": "$0.0045$",
+      "feedbackCorrect": "Yes. Dividing 4.5 by 10 three times gives $0.0045$.",
+      "feedbackIncorrect": "$10^{-3}$ means divide by 10 three times: $4.5 \\to 0.45 \\to 0.045 \\to 0.0045$.",
+      "wrongAnswers": [
+        {
+          "answer": "$-4500$",
+          "misconceptionId": "mis-negative-index-negative",
+          "feedback": "A negative index means divide by 10, not make the number negative. Dividing 4.5 by 10 three times gives $0.0045$."
+        },
+        {
+          "answer": "$0.00045$",
+          "feedback": "That divides by 10 four times. $10^{-3}$ is three times: $0.0045$."
+        }
+      ]
+    },
+    {
+      "id": "sec-sci-01-q2",
+      "stemMd": "A virus is $1.2 \\times 10^{-7}$ m across. Which is the same length?",
+      "type": "mcq",
+      "options": ["$0.00000012$ m", "$-12\\,000\\,000$ m", "$0.0000012$ m"],
+      "answer": "$0.00000012$ m",
+      "feedbackCorrect": "Yes. Dividing 1.2 by 10 seven times gives $0.00000012$ m.",
+      "feedbackIncorrect": "$10^{-7}$ means divide by 10 seven times, so the digits move seven places right: $0.00000012$ m.",
+      "wrongAnswers": [
+        {
+          "answer": "$-12\\,000\\,000$ m",
+          "misconceptionId": "mis-negative-index-negative",
+          "feedback": "A length cannot be negative. The negative index means divide by 10 seven times, giving a tiny positive length: $0.00000012$ m."
+        },
+        {
+          "answer": "$0.0000012$ m",
+          "feedback": "That moves the digits six places. $10^{-7}$ needs seven: $0.00000012$ m."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Build the powers of 10 table on the board from $10^{3}$ down to $10^{-3}$, with students saying \"divide by 10\" for each step. Then give a set of real measurements (a hair, a cell, a virus) in scientific notation to convert, and ask for each whether it is bigger or less than 1 before they convert.",
+  "reflectPrompt": "How do your students first meet negative indices: as a rule to apply, or as a continuation of a pattern? What would change if they built the table themselves?",
+  "reviewedBy": null
+}

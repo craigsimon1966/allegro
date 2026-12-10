@@ -1,0 +1,76 @@
+{
+  "id": "sec-simul-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Elimination: add or subtract to remove a variable",
+  "domain": "CK",
+  "tags": ["algebra.linear"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M10A02"],
+    "nsw": ["MA5-EQU-P-02"],
+    "vic": ["VC2M10A09"],
+    "wa": ["Year 10 Linear and non-linear equations and inequalities"]
+  },
+  "aitslStandards": [],
+  "hook": "A Year 10 student solving $3x + 2y = 17$ and $3x - y = 5$ adds the equations \"to get rid of $x$\" and ends up with $6x + y = 22$. Elimination is not a fixed move. You add or subtract depending on the signs of the terms you want to remove.",
+  "coreIdeaMd": "Two linear equations in $x$ and $y$ each describe a line. The **solution** is the point where the lines cross: the one pair of values that makes both equations true.\n\nIn **elimination**, we add or subtract the equations so that one variable disappears:\n\n- If the terms have the **same sign** (such as $3x$ and $3x$), **subtract**: $3x - 3x = 0$.\n- If they have **opposite signs** (such as $+2y$ and $-2y$), **add**: $2y + (-2y) = 0$.\n\nAdding $3x$ and $3x$ gives $6x$, which removes nothing.\n\nThe graph is the check. For $3x + 2y = 17$ and $3x - y = 5$ the lines cross at $(3, 4)$:\n\n```visual\n{\"type\": \"graph\", \"xMin\": -1, \"xMax\": 6, \"yMin\": -3, \"yMax\": 10, \"lines\": [{\"m\": -1.5, \"c\": 8.5}, {\"m\": 3, \"c\": -5}], \"points\": [{\"x\": 3, \"y\": 4, \"label\": \"(3, 4)\"}]}\n```",
+  "workedExampleMd": "**Solve $3x + 2y = 17$ and $3x - y = 5$.**\n\n1. Choose a variable to remove. Both equations have $3x$ with the same sign, so **subtract**.\n2. First minus second: $(3x + 2y) - (3x - y) = 17 - 5$.\n3. Simplify: $3x - 3x + 2y + y = 12$, so $3y = 12$ and $y = 4$.\n4. Substitute $y = 4$ into $3x - y = 5$: $3x - 4 = 5$, so $3x = 9$ and $x = 3$.\n5. **Check** in the other equation: $3(3) + 2(4) = 9 + 8 = 17$. ✓\n\nAdding the equations instead gives $6x + y = 22$: both variables are still there.\n\n**In class:** before students add or subtract, ask them to say which terms will cancel and why.",
+  "misconceptionIds": ["mis-elimination-fixed-rule"],
+  "checkItems": [
+    {
+      "id": "sec-simul-01-q1",
+      "stemMd": "Which step removes $x$ from $4x + y = 11$ and $4x - 3y = -1$?",
+      "type": "mcq",
+      "options": [
+        "Subtract the second equation from the first",
+        "Add the two equations",
+        "Multiply the first equation by 3"
+      ],
+      "answer": "Subtract the second equation from the first",
+      "feedbackCorrect": "Yes. Both have $4x$ with the same sign, so subtracting gives $4x - 4x = 0$ and leaves $4y = 12$.",
+      "feedbackIncorrect": "The $x$ terms are both $+4x$. Same signs means subtract: $4x - 4x = 0$.",
+      "wrongAnswers": [
+        {
+          "answer": "Add the two equations",
+          "misconceptionId": "mis-elimination-fixed-rule",
+          "feedback": "Adding gives $4x + 4x = 8x$, so $x$ is still there. The $x$ terms have the same sign, so subtract to remove them."
+        },
+        {
+          "answer": "Multiply the first equation by 3",
+          "feedback": "That would match the $y$ terms (as $3y$ and $-3y$), which is a different plan. To remove $x$ here, subtract: the $4x$ terms already match."
+        }
+      ]
+    },
+    {
+      "id": "sec-simul-01-q2",
+      "stemMd": "Which step removes a variable from $5x + 2y = 16$ and $3x - 2y = 0$?",
+      "type": "mcq",
+      "options": [
+        "Add the equations, which removes $y$",
+        "Subtract the equations, which removes $y$",
+        "Subtract the equations, which removes $x$"
+      ],
+      "answer": "Add the equations, which removes $y$",
+      "feedbackCorrect": "Yes. The $y$ terms have opposite signs, so adding gives $2y + (-2y) = 0$ and leaves $8x = 16$.",
+      "feedbackIncorrect": "Look at the signs: $+2y$ and $-2y$ are opposite, so adding removes $y$. Then $8x = 16$ and $x = 2$.",
+      "wrongAnswers": [
+        {
+          "answer": "Subtract the equations, which removes $y$",
+          "misconceptionId": "mis-elimination-fixed-rule",
+          "feedback": "Subtracting gives $2y - (-2y) = 4y$, which does not remove $y$. Opposite signs cancel when you add."
+        },
+        {
+          "answer": "Subtract the equations, which removes $x$",
+          "feedback": "Subtracting gives $5x - 3x = 2x$, so $x$ stays. Add instead, which removes $y$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give pairs four systems: two where adding removes a variable and two where subtracting does. Before solving, each pair writes \"add\" or \"subtract\" and which variable will vanish, then checks the solution on a graphing tool.",
+  "reflectPrompt": "When your students use elimination, do they choose add or subtract by looking at the signs, or by habit? How do your first examples shape that habit?",
+  "reviewedBy": null
+}
