@@ -1,0 +1,68 @@
+{
+  "id": "pri-dec-02",
+  "moduleId": "mod-primary-number",
+  "title": "Adding decimals: line up the places",
+  "domain": "CK",
+  "tags": ["number.place-value"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["6"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M6N04"],
+    "nsw": ["MA3-AR-01"],
+    "vic": ["VC2M6N04"],
+    "wa": ["Year 6 Calculating with number"]
+  },
+  "aitslStandards": [],
+  "hook": "A Year 6 student works out $6.4 + 3.25$ and writes 3.89. They lined the numbers up on the right, which always worked with whole numbers. With decimals it adds tenths to hundredths. An estimate first (about 6 add about 3) would show the answer is far too small.",
+  "coreIdeaMd": "To add or subtract, we combine **like places**: ones with ones, tenths with tenths, hundredths with hundredths. With whole numbers, lining up the right-hand digits does this. With decimals of different lengths it does not.\n\nThe safe rule is to **line up the decimal points**. Then every column holds one place value. An empty place can be filled with a zero, which does not change the value: $6.4 = 6.40$.\n\n| | Ones | . | Tenths | Hundredths |\n|---|---|---|---|---|\n| | 6 | . | 4 | 0 |\n| + | 3 | . | 2 | 5 |\n| | 9 | . | 6 | 5 |\n\nSo $6.4 + 3.25 = 9.65$.\n\n**Estimate first.** About 6 add about 3 is about 9. An answer of 3.89 is clearly wrong, while 9.65 fits.",
+  "workedExampleMd": "**Work out $12.5 + 3.75$.**\n\n1. Estimate: about 13 add about 4 is about 17.\n2. Line up the decimal points and fill the empty hundredths place with a zero: 12.50.\n\n| | Tens | Ones | . | Tenths | Hundredths |\n|---|---|---|---|---|---|\n| | 1 | 2 | . | 5 | 0 |\n| + | | 3 | . | 7 | 5 |\n| | 1 | 6 | . | 2 | 5 |\n\n3. Hundredths: $0 + 5 = 5$.\n4. Tenths: $5 + 7 = 12$ tenths. Write 2 and carry 1 one.\n5. Ones: $2 + 3 + 1 = 6$. Tens: 1.\n6. So $12.5 + 3.75 = 16.25$. **Check:** 16.25 is close to the estimate of 17. ✓\n\n**In class:** ask students to say the column names aloud as they add (\"hundredths, tenths, ones\") so the place values stay in view.",
+  "misconceptionIds": ["mis-decimal-align-right"],
+  "checkItems": [
+    {
+      "id": "pri-dec-02-q1",
+      "stemMd": "Work out $7.3 + 2.45$.",
+      "type": "mcq",
+      "options": ["9.75", "3.18", "97.5"],
+      "answer": "9.75",
+      "feedbackCorrect": "Yes. With the points lined up, $7.30 + 2.45 = 9.75$, close to the estimate of about 7 add about 2.",
+      "feedbackIncorrect": "Line up the decimal points and write 7.3 as 7.30. Then add each place: $7.30 + 2.45 = 9.75$.",
+      "wrongAnswers": [
+        {
+          "answer": "3.18",
+          "misconceptionId": "mis-decimal-align-right",
+          "feedback": "Lining up on the right put the 3 tenths under the 5 hundredths. Line up the points instead: $7.30 + 2.45 = 9.75$. An estimate of about 9 shows 3.18 is too small."
+        },
+        {
+          "answer": "97.5",
+          "feedback": "The digits are right but the point is in the wrong place. 7.3 add 2.45 is about 9, so the answer is 9.75."
+        }
+      ]
+    },
+    {
+      "id": "pri-dec-02-q2",
+      "stemMd": "Sam works out $15.6 + 4.28$. What should he get?",
+      "type": "mcq",
+      "options": ["19.88", "5.84", "19.34"],
+      "answer": "19.88",
+      "feedbackCorrect": "Yes. $15.60 + 4.28 = 19.88$, close to the estimate of about 16 add about 4.",
+      "feedbackIncorrect": "Line up the points: 15.60 and 4.28. Hundredths $0 + 8 = 8$, tenths $6 + 2 = 8$, ones $5 + 4 = 9$, tens 1. So 19.88.",
+      "wrongAnswers": [
+        {
+          "answer": "5.84",
+          "misconceptionId": "mis-decimal-align-right",
+          "feedback": "That lines up the last digits, so tenths are added to hundredths. Line up the points: $15.60 + 4.28 = 19.88$. An estimate of about 20 shows 5.84 is far too small."
+        },
+        {
+          "answer": "19.34",
+          "feedback": "The tenths and hundredths have been mixed up. Line up the points and add each column: $15.60 + 4.28 = 19.88$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give pairs a set of decimal additions with numbers of different lengths. Before they calculate, each pair writes an estimate. Then they line up the points on squared paper. Discuss any answer that is far from its estimate.",
+  "reflectPrompt": "When your students add decimals, do they estimate first? How would you know whether a correct answer came from lining up the points or from luck with numbers of the same length?",
+  "reviewedBy": null
+}

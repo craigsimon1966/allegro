@@ -1,0 +1,73 @@
+{
+  "id": "pri-angle-01",
+  "moduleId": "mod-primary-number",
+  "title": "Angle size is the turn, not the length of the arms",
+  "domain": "CK",
+  "tags": ["measurement.length-area-angles"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["5"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M5M04"],
+    "nsw": ["MA3-GM-03"],
+    "vic": ["VC2M5M04"],
+    "wa": ["Year 5 Two-dimensional space and structures"]
+  },
+  "aitslStandards": [],
+  "hook": "Show two angles, one with long arms and one with short arms, and ask which is larger. Many Year 5 students choose the one with longer arms. An angle is the amount of turn between two arms, and the length of the arms has nothing to do with it. A protractor makes that visible.",
+  "coreIdeaMd": "An **angle** is the amount of **turn** between two arms that meet at a point (the vertex). It is measured in **degrees** (°). A full turn is $360°$ and a right angle is $90°$.\n\nThe length of the arms does not change the angle. Making the arms longer just extends the lines; the opening between them stays the same.\n\nThese two triangles have the same angle at A, $40°$. One is drawn much bigger than the other:\n\n```visual\n{\"type\": \"triangle\", \"angles\": [40, 70, 70], \"vertices\": [\"A\", \"\", \"\"], \"angleLabels\": [\"40°\", \"\", \"\"], \"rotate\": 0, \"scale\": 0.35}\n```\n\n```visual\n{\"type\": \"triangle\", \"angles\": [40, 70, 70], \"vertices\": [\"A\", \"\", \"\"], \"angleLabels\": [\"40°\", \"\", \"\"], \"rotate\": 0, \"scale\": 1}\n```\n\nWhen measuring with a protractor, students can extend short arms with a ruler first. The reading does not change, which shows the angle does not depend on the arms.",
+  "workedExampleMd": "**Which angle at A is larger?**\n\n```visual\n{\"type\": \"triangle\", \"angles\": [65, 60, 55], \"vertices\": [\"A\", \"\", \"\"], \"angleLabels\": [\"\", \"\", \"\"], \"rotate\": 10, \"scale\": 0.4}\n```\n\n```visual\n{\"type\": \"triangle\", \"angles\": [35, 80, 65], \"vertices\": [\"A\", \"\", \"\"], \"angleLabels\": [\"\", \"\", \"\"], \"rotate\": -10, \"scale\": 1}\n```\n\n1. Look at the opening at A, not the length of the sides. The small triangle opens wider at A.\n2. Measure with a protractor: put the centre on A and the zero line along one arm. Read where the other arm crosses the scale.\n3. The angle at A in the small triangle is $65°$. The angle at A in the large triangle is $35°$.\n4. So the angle in the **small** triangle is larger, even though its arms are much shorter.\n\n**In class:** before measuring, have students predict which angle is larger and say why. Students who pick the large triangle are judging by arm length.",
+  "misconceptionIds": ["mis-angle-arm-length"],
+  "checkItems": [
+    {
+      "id": "pri-angle-01-q1",
+      "stemMd": "Lena says the angle at A in the large triangle is larger because its sides are longer. Is she right?\n\n```visual\n{\"type\": \"triangle\", \"angles\": [70, 50, 60], \"vertices\": [\"A\", \"\", \"\"], \"angleLabels\": [\"70°\", \"\", \"\"], \"rotate\": 0, \"scale\": 0.4}\n```\n\n```visual\n{\"type\": \"triangle\", \"angles\": [45, 75, 60], \"vertices\": [\"A\", \"\", \"\"], \"angleLabels\": [\"45°\", \"\", \"\"], \"rotate\": 15, \"scale\": 1}\n```",
+      "type": "mcq",
+      "options": [
+        "No, the angle in the small triangle is larger",
+        "Yes, longer sides make a larger angle",
+        "No, the angles are the same"
+      ],
+      "answer": "No, the angle in the small triangle is larger",
+      "feedbackCorrect": "Yes. $70°$ is a larger turn than $45°$. The length of the sides does not change the size of the angle.",
+      "feedbackIncorrect": "The angle is the turn at A. The small triangle has $70°$ at A and the large one has $45°$, so the small triangle's angle is larger.",
+      "wrongAnswers": [
+        {
+          "answer": "Yes, longer sides make a larger angle",
+          "misconceptionId": "mis-angle-arm-length",
+          "feedback": "Longer sides make the triangle bigger, not the angle. The angle is the turn at A: $70°$ in the small triangle and $45°$ in the large one, so the small one is larger."
+        },
+        {
+          "answer": "No, the angles are the same",
+          "feedback": "The labels show different turns: $70°$ and $45°$. The small triangle's angle at A is larger."
+        }
+      ]
+    },
+    {
+      "id": "pri-angle-01-q2",
+      "stemMd": "Two angles both measure $50°$. One is drawn with arms 3 cm long and the other with arms 9 cm long. Which angle is larger?",
+      "type": "mcq",
+      "options": ["They are the same size", "The one with 9 cm arms", "The one with 3 cm arms"],
+      "answer": "They are the same size",
+      "feedbackCorrect": "Yes. Both are a turn of $50°$. The arm length does not change the angle.",
+      "feedbackIncorrect": "An angle measures the turn between the arms. Both are $50°$, so they are the same size, whatever the length of the arms.",
+      "wrongAnswers": [
+        {
+          "answer": "The one with 9 cm arms",
+          "misconceptionId": "mis-angle-arm-length",
+          "feedback": "Longer arms make the drawing bigger, not the turn. Both angles are $50°$, so they are the same size."
+        },
+        {
+          "answer": "The one with 3 cm arms",
+          "misconceptionId": "mis-angle-arm-length",
+          "feedback": "Shorter arms can make an angle look sharper, but the turn is what counts. Both are $50°$, so they are the same size."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give pairs two geostrips joined with a split pin, and a second set with longer strips. One student makes an angle; the partner copies the same turn with the longer strips. They check with a protractor that the readings match.",
+  "reflectPrompt": "Do the angles in your worksheets always have arms of the same length? How could you mix them up so students have to look at the turn?",
+  "reviewedBy": null
+}

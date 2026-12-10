@@ -1,0 +1,5 @@
+## 10 Dec 2026: 100-unit expansion, batch 6 (Years 5 and 6)
+
+- **Where the new misconceptions come from (R10).** Lining decimals up on the right (Steinle and Stacey's decimal comparison and calculation studies), "add a zero" when multiplying a decimal by 10 (widely reported; the rule carried over from whole numbers), judging an angle by the length of its arms (Mitchelmore and White), reading a percentage as an amount instead of a part of the whole, and adding numerators and denominators (Hart's CSMS fraction items). Denise can reject any of them.
+- **Codes.** `pri-dec-02` uses NSW MA3-AR-01 for adding decimals and `pri-mult-02` uses MA3-MR-01 for multiplying decimals by 10 and 100, the Stage 3 addition and multiplication outcomes. The imported NSW list has no Stage 3 outcome whose text covers adding fractions, so `pri-frac-05` has no NSW code (left empty rather than guessed).
+- **Angles drawn to relative size.** `pri-angle-01` uses the new triangle `scale` so a small triangle with the larger angle sits next to a big triangle with the smaller angle, which is the point of the unit.

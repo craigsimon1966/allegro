@@ -126,7 +126,12 @@
         "pri-chance-02",
         "pri-ops-01",
         "pri-frac-04",
-        "pri-data-02"
+        "pri-data-02",
+        "pri-dec-02",
+        "pri-mult-02",
+        "pri-angle-01",
+        "pri-pct-01",
+        "pri-frac-05"
       ]
     },
     {

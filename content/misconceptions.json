@@ -479,6 +479,46 @@
       "whyItHappens": "In English the teen words say the ones first: \"four-teen\" sounds like 4 and then ten. Students write the digits in the order they hear them. Every other two-digit number (twenty-four, thirty-six) says the tens first, so the teens are the odd ones out, and students who have not yet linked the 1 in 14 to a ten have nothing to check against.",
       "howToRespond": "Build teen numbers with a full ten frame and some loose counters, and say them the \"tens way\" as well: \"one ten and four ones, fourteen\". Point to the full frame as you write the 1 and to the loose counters as you write the 4. Put 14 and 41 side by side and build both, so students see how different they are.",
       "diagnosticQuestion": "Say \"seventeen\". Ask the student to write it and then show it with ten frames."
+    },
+    {
+      "id": "mis-decimal-align-right",
+      "topicTag": "number.place-value",
+      "studentSays": "$6.4 + 3.25 = 3.89$, because I lined the numbers up on the right like always.",
+      "whyItHappens": "With whole numbers, lining up the right-hand digits always lines up ones with ones, so students learn \"line up on the right\" as the rule. With decimals that lines up tenths with hundredths. Students who see the digits as a string, not as place values, do not notice the mismatch.",
+      "howToRespond": "Write both numbers in a place value table with a column for ones, tenths and hundredths, so the decimal points sit in one column. Fill an empty place with a zero ($6.40$). Always estimate first: about 6 add about 3 is about 9, so 3.89 cannot be right.",
+      "diagnosticQuestion": "Work out $8.6 + 1.37$. Estimate first, then show how you lined up the numbers."
+    },
+    {
+      "id": "mis-times-ten-add-zero",
+      "topicTag": "number.multiplicative",
+      "studentSays": "$3.4 \\times 10 = 3.40$. You just add a zero.",
+      "whyItHappens": "With whole numbers, writing a zero on the end does multiply by 10 ($34 \\times 10 = 340$), so students learn it as a rule about digits. With a decimal, a zero on the end changes nothing: 3.40 is the same as 3.4. The rule worked for years, so students trust it.",
+      "howToRespond": "Use a place value chart and move the digits, not the point: each digit moves one place to the left when multiplying by 10. Check the size: 3.4 is about 3, so ten lots of it is about 30, not about 3. Retire the phrase \"add a zero\" and say \"each digit becomes ten times bigger\".",
+      "diagnosticQuestion": "Work out $0.7 \\times 10$ and $4.25 \\times 100$. How do you know your answers are the right size?"
+    },
+    {
+      "id": "mis-angle-arm-length",
+      "topicTag": "measurement.length-area-angles",
+      "studentSays": "The angle in the big triangle is bigger, because its lines are longer.",
+      "whyItHappens": "Students judge size by what they can see, and longer arms make an angle look bigger on the page. An angle measures the amount of turn between two arms, which is hidden in the picture. Many textbooks draw angles with arms of the same length, so students never see the two ideas pulled apart.",
+      "howToRespond": "Make an angle with two geostrips (or two pop sticks and a split pin) and open it a little. Then swap in longer strips with the same opening, and ask whether the turn changed. Lay a protractor over both: the reading is the same. Ask students to say \"the turn is the same, the arms are longer\".",
+      "diagnosticQuestion": "Draw two angles of $50°$, one with short arms and one with long arms. Ask: which angle is larger? How could you check?"
+    },
+    {
+      "id": "mis-percent-as-amount",
+      "topicTag": "number.fractions",
+      "studentSays": "10% off a \\$60 jacket saves \\$10.",
+      "whyItHappens": "Students see a percentage as a plain number and treat it as an amount of the same thing (dollars, people, kilograms). They have not linked \"per cent\" to \"out of 100\", so they do not see that a percentage is a part of the whole and changes when the whole changes.",
+      "howToRespond": "Draw the whole as a bar split into 10 equal parts, each 10%. Write the amount in each part ($60 \\div 10 = 6$). Then 10% is \\$6, 20% is \\$12, and so on. Compare 10% of \\$60 and 10% of \\$200 so students see the same percentage gives different amounts.",
+      "diagnosticQuestion": "What is 10% of \\$80? What is 10% of \\$300? Why are they different?"
+    },
+    {
+      "id": "mis-add-denominators",
+      "topicTag": "number.fractions",
+      "studentSays": "$\\frac{2}{5} + \\frac{1}{5} = \\frac{3}{10}$. You add the tops and add the bottoms.",
+      "whyItHappens": "Students treat a fraction as two separate whole numbers and apply whole-number addition to each. They have not yet seen that the denominator names the size of the pieces (fifths), which stays the same when pieces of the same size are put together.",
+      "howToRespond": "Model with fraction strips: lay 2 fifths and 1 fifth end to end and ask what size the pieces are now. They are still fifths, and there are 3 of them. Say it in words, \"2 fifths and 1 fifth is 3 fifths\", the way \"2 apples and 1 apple is 3 apples\". Check: $\\frac{3}{10}$ is less than $\\frac{2}{5}$, so adding cannot have made it smaller.",
+      "diagnosticQuestion": "Work out $\\frac{3}{7} + \\frac{2}{7}$ and show it on a fraction strip."
     }
   ]
 }

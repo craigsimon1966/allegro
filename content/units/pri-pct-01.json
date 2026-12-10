@@ -1,0 +1,68 @@
+{
+  "id": "pri-pct-01",
+  "moduleId": "mod-primary-number",
+  "title": "Percentage of an amount: a part of the whole",
+  "domain": "CK",
+  "tags": ["number.fractions"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["6"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M6N07"],
+    "nsw": ["MA3-RN-03"],
+    "vic": ["VC2M6N07"],
+    "wa": ["Year 6 Calculating with number"]
+  },
+  "aitslStandards": [],
+  "hook": "A jacket costs \\$60 and is 10% off. Ask a Year 6 class how much they save and some will say \\$10. They read the percentage as an amount of money. A percentage is a part of the whole, so the saving depends on the price.",
+  "coreIdeaMd": "**Per cent** means \"out of 100\". A percentage describes a **part of a whole**, not an amount on its own. 10% means 10 out of every 100, which is $\\frac{1}{10}$ of the whole.\n\nSo 10% of \\$60 is $\\frac{1}{10}$ of \\$60, which is \\$6. And 10% of \\$200 is \\$20. Same percentage, different amounts, because the wholes are different.\n\nA **bar model** shows this. The whole bar is \\$60, or 100%. Split it into 10 equal parts and each part is 10%, worth $60 \\div 10 = 6$ dollars:\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"parts\": [{\"size\": 1, \"label\": \"$6\", \"shaded\": true}, {\"size\": 1, \"label\": \"$6\"}, {\"size\": 1, \"label\": \"$6\"}, {\"size\": 1, \"label\": \"$6\"}, {\"size\": 1, \"label\": \"$6\"}, {\"size\": 1, \"label\": \"$6\"}, {\"size\": 1, \"label\": \"$6\"}, {\"size\": 1, \"label\": \"$6\"}, {\"size\": 1, \"label\": \"$6\"}, {\"size\": 1, \"label\": \"$6\"}]}], \"total\": \"$60 (100%)\"}\n```\n\nUseful benchmarks: 50% is a half, 25% is a quarter, 10% is a tenth, and 1% is a hundredth. Other percentages can be built from these, such as $20\\% = 2 \\times 10\\%$.",
+  "workedExampleMd": "**A \\$40 game is 25% off. How much is the saving, and what is the sale price?**\n\n1. 25% is a quarter of the whole.\n2. A quarter of \\$40 is $40 \\div 4 = 10$, so the saving is \\$10.\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"parts\": [{\"size\": 1, \"label\": \"$10\", \"shaded\": true}, {\"size\": 1, \"label\": \"$10\"}, {\"size\": 1, \"label\": \"$10\"}, {\"size\": 1, \"label\": \"$10\"}]}], \"total\": \"$40 (100%)\"}\n```\n\n3. The sale price is $40 - 10 = 30$ dollars.\n4. **Check:** the saving (\\$10) is not 25 dollars, because 25% is a part of \\$40, not a number of dollars.\n\n**In class:** ask students to name the whole first (\"25% of what?\") before they work anything out.",
+  "misconceptionIds": ["mis-percent-as-amount"],
+  "checkItems": [
+    {
+      "id": "pri-pct-01-q1",
+      "stemMd": "What is 10% of \\$80?",
+      "type": "mcq",
+      "options": ["\\$8", "\\$10", "\\$70"],
+      "answer": "\\$8",
+      "feedbackCorrect": "Yes. 10% is a tenth, and a tenth of \\$80 is \\$8.",
+      "feedbackIncorrect": "10% means 10 out of every 100, which is a tenth. $80 \\div 10 = 8$, so 10% of \\$80 is \\$8.",
+      "wrongAnswers": [
+        {
+          "answer": "\\$10",
+          "misconceptionId": "mis-percent-as-amount",
+          "feedback": "10% is a part of the \\$80, not 10 dollars. Split \\$80 into 10 equal parts: each is \\$8. So 10% of \\$80 is \\$8."
+        },
+        {
+          "answer": "\\$70",
+          "feedback": "\\$70 is \\$80 take away \\$10, but 10% of \\$80 is not \\$10. A tenth of \\$80 is \\$8."
+        }
+      ]
+    },
+    {
+      "id": "pri-pct-01-q2",
+      "stemMd": "A \\$50 shirt is 20% off. What is the sale price?",
+      "type": "mcq",
+      "options": ["\\$40", "\\$30", "\\$10"],
+      "answer": "\\$40",
+      "feedbackCorrect": "Yes. 20% of \\$50 is \\$10, so the sale price is \\$40.",
+      "feedbackIncorrect": "10% of \\$50 is \\$5, so 20% is \\$10. The sale price is $50 - 10 = 40$ dollars.",
+      "wrongAnswers": [
+        {
+          "answer": "\\$30",
+          "misconceptionId": "mis-percent-as-amount",
+          "feedback": "That takes 20 dollars off, but 20% is a part of \\$50. 10% of \\$50 is \\$5, so 20% is \\$10, and the sale price is \\$40."
+        },
+        {
+          "answer": "\\$10",
+          "feedback": "\\$10 is the saving, not the price. The shirt now costs $50 - 10 = 40$ dollars."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Bring in a few catalogue pages. Students pick an item with a percentage discount and draw a bar model split into tenths or quarters to find the saving. Ask a pair to explain why 20% off \\$50 and 20% off \\$300 save different amounts.",
+  "reflectPrompt": "When your students see a percentage, do they ask \"of what?\" How often do your examples use the same percentage on different wholes?",
+  "reviewedBy": null
+}
