@@ -887,6 +887,46 @@
       "whyItHappens": "Students know more pumps means less time and reach for subtraction, a linear decrease. In inverse variation the product stays the same: doubling one quantity halves the other.",
       "howToRespond": "Find the constant first: $3 \\times 8 = 24$ pump-hours. Then 6 pumps take $24 \\div 6 = 4$ hours. Sketch the hyperbola $t = \\frac{24}{n}$ to show the curve, not a straight line.",
       "diagnosticQuestion": "4 painters take 9 days to paint a school. How long would 6 painters take, at the same rate?"
+    },
+    {
+      "id": "mis-flat-means-moving",
+      "topicTag": "algebra.linear",
+      "studentSays": "The graph is flat between 2 and 3 hours, so the cyclist is riding along a flat road.",
+      "whyItHappens": "Students read a travel graph as a picture of the route, so flat means level ground and steep means a hill. On a distance-time graph, a flat section means the distance isn't changing: the cyclist has stopped.",
+      "howToRespond": "Have students act out a graph: walk, stop, walk back, while a partner plots distance from the wall against time. Then ask what each section's gradient (the speed) is: a gradient of 0 means a speed of 0.",
+      "diagnosticQuestion": "On a distance-time graph, one section goes from (1, 4) to (3, 4). How far does the person travel in those 2 hours?"
+    },
+    {
+      "id": "mis-euler-all-even",
+      "topicTag": "space.networks",
+      "studentSays": "Vertices P and R have odd degree, so you can't travel every edge exactly once.",
+      "whyItHappens": "Students learn that an Euler circuit needs every vertex to have even degree, and apply that rule to every route. An Euler trail, which can start and finish at different vertices, works with exactly two odd vertices: the start and the finish.",
+      "howToRespond": "Count the degrees together and sort networks into three groups: 0 odd vertices (circuit), 2 odd vertices (trail from one odd vertex to the other), more than 2 (neither). Have students trace each trail with a finger to confirm.",
+      "diagnosticQuestion": "A network has degrees 2, 3, 2, 3 and 2. Can you travel every edge exactly once? Where must you start?"
+    },
+    {
+      "id": "mis-conditional-whole-total",
+      "topicTag": "statistics.probability",
+      "studentSays": "$P(\\text{music} \\mid \\text{sport}) = \\frac{12}{60}$, the number who do both over everyone surveyed.",
+      "whyItHappens": "Students count the \"both\" region correctly but keep dividing by the whole group, as they do for every other probability. \"Given sport\" means the sample space shrinks to the sport players only.",
+      "howToRespond": "Before calculating, have students circle the \"given\" group in the Venn diagram or table and cross out everything else. The denominator is the total of the circled group.",
+      "diagnosticQuestion": "In a class of 30, 12 play netball and 4 of those also play soccer. What is $P(\\text{soccer} \\mid \\text{netball})$?"
+    },
+    {
+      "id": "mis-statistical-question-single-answer",
+      "topicTag": "statistics.probability",
+      "studentSays": "\"How many hours did I sleep last night?\" is a good statistical question for our class investigation.",
+      "whyItHappens": "Students think any question with a number answer is statistical. A statistical question expects the answers to vary across a group, so collecting data from many people is needed and the answer is a distribution.",
+      "howToRespond": "Sort questions into \"one answer\" and \"answers vary\". Rewrite each one-answer question so it asks about a group, for example \"How many hours do Year 9 students sleep on school nights?\"",
+      "diagnosticQuestion": "Which of these is a statistical question: \"How old is our principal?\" or \"How old are the teachers at our school?\" Why?"
+    },
+    {
+      "id": "mis-proof-circular",
+      "topicTag": "geometry.reasoning",
+      "studentSays": "I need to prove $\\angle B = \\angle C$. Step 1: $\\angle B = \\angle C$ (base angles of an isosceles triangle).",
+      "whyItHappens": "Students learn a list of facts and reach for the one that matches the conclusion. If the fact being used is the very thing to be proved, the argument goes in a circle and proves nothing.",
+      "howToRespond": "Have students write \"Given:\" and \"To prove:\" at the top, and check each reason against the \"To prove\" line: a reason may not be the conclusion itself. Model a proof where the conclusion appears only in the last line.",
+      "diagnosticQuestion": "To prove the base angles of an isosceles triangle are equal, which facts are you allowed to start from?"
     }
   ]
 }

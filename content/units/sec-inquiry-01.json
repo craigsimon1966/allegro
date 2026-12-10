@@ -1,0 +1,74 @@
+{
+  "id": "sec-inquiry-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Statistical questions: answers that vary",
+  "domain": "CK",
+  "tags": ["statistics.probability"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9", "10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9ST05", "AC9M10ST05"],
+    "nsw": ["MA5-DAT-P-01"],
+    "wa": ["Year 9 Probability and statistics", "Year 10 Probability and statistics"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask a Year 9 class to suggest questions for a statistical investigation and many offer ones with a single answer, such as \"How many hours did I sleep last night?\" A statistical question expects answers to vary across a group, which is what makes the data worth collecting.",
+  "coreIdeaMd": "A **statistical investigation** follows a cycle:\n\n1. **Pose** a question.\n2. **Plan** and **collect** data (who, how many, how).\n3. **Analyse** it with displays and summary statistics.\n4. **Interpret** and report, including the limits of the conclusions.\n\nA **statistical question** expects variability: the answers differ across the group, so the answer to the question is a distribution, not one number. \"How long do Year 9 students spend on homework each night?\" is statistical; \"How long did I spend on homework last night?\" is not.",
+  "workedExampleMd": "**Turn \"How far do I travel to school?\" into a statistical investigation.**\n\n1. **Pose:** \"How far do students at our school travel to school, and does it differ between year groups?\" The answers will vary.\n2. **Plan and collect:** a random sample of 15 students from each of Years 7, 9 and 11, asked for their distance in kilometres.\n3. **Analyse:** parallel box plots and the median and IQR for each year group.\n4. **Interpret:** compare centres and spreads; note that a sample of 15 per year gives only rough estimates.\n\n**In class:** have students sort question cards into \"one answer\" and \"answers vary\" before planning any investigation.",
+  "misconceptionIds": ["mis-statistical-question-single-answer"],
+  "checkItems": [
+    {
+      "id": "sec-inquiry-01-q1",
+      "stemMd": "Which is a statistical question?",
+      "type": "mcq",
+      "options": [
+        "How many hours do Year 9 students sleep on school nights?",
+        "How many hours did I sleep last night?",
+        "How many hours are in a day?"
+      ],
+      "answer": "How many hours do Year 9 students sleep on school nights?",
+      "feedbackCorrect": "Yes. Sleep varies across students, so the answer is a distribution that needs data from many people.",
+      "feedbackIncorrect": "A statistical question expects answers to vary across a group: sleep for Year 9 students.",
+      "wrongAnswers": [
+        {
+          "answer": "How many hours did I sleep last night?",
+          "misconceptionId": "mis-statistical-question-single-answer",
+          "feedback": "That question has one answer for one person. A statistical question asks about a group whose answers vary."
+        },
+        {
+          "answer": "How many hours are in a day?",
+          "feedback": "That has one fixed answer, 24. A statistical question expects answers that vary."
+        }
+      ]
+    },
+    {
+      "id": "sec-inquiry-01-q2",
+      "stemMd": "What comes straight after posing the question in a statistical investigation?",
+      "type": "mcq",
+      "options": [
+        "Planning and collecting the data",
+        "Interpreting the results",
+        "Choosing the conclusion"
+      ],
+      "answer": "Planning and collecting the data",
+      "feedbackCorrect": "Yes. After posing the question, plan who to ask and how, then collect the data.",
+      "feedbackIncorrect": "The cycle is pose, plan and collect, analyse, then interpret.",
+      "wrongAnswers": [
+        {
+          "answer": "Interpreting the results",
+          "feedback": "There are no results to interpret until data has been collected and analysed."
+        },
+        {
+          "answer": "Choosing the conclusion",
+          "feedback": "Conclusions come from the data, at the end of the cycle. Next comes planning and collecting."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Groups each write three questions they would like to investigate about the school. They test each against \"will the answers vary?\", rewrite any that fail, and choose one to plan.",
+  "reflectPrompt": "Do your students choose questions that need data? Which question about your school could launch a class investigation?",
+  "reviewedBy": null
+}

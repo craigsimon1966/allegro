@@ -156,6 +156,11 @@ const Graph = z
       )
       .max(3)
       .default([]),
+    /** Straight pieces between two points, for travel graphs and other piecewise graphs. */
+    segments: z
+      .array(z.object({ x1: num, y1: num, x2: num, y2: num }))
+      .max(8)
+      .default([]),
     xLabel: label.optional(),
     yLabel: label.optional(),
   })
@@ -678,6 +683,10 @@ function graph(v: z.infer<typeof Graph>, p: Palette): Drawn {
       );
     }
   }
+  for (const sg of v.segments)
+    out.push(
+      line(p.line, sx(sg.x1), sy(sg.y1), sx(sg.x2), sy(sg.y2), 2.5, ` clip-path="url(#${cid})"`),
+    );
   for (const cv of v.curves) {
     const f = curveFn(cv);
     const n = 240;
@@ -1361,9 +1370,12 @@ export function describeVisual(v: VisualSpec): string {
           (l) =>
             `, the line y = ${l.m === 1 ? '' : l.m === -1 ? '−' : fmt(l.m)}x ${l.c < 0 ? '−' : '+'} ${fmt(Math.abs(l.c))}`,
         )
-        .join('')}${v.curves.map((c) => `, ${curveText(c)}`).join('')}${v.points
-        .map((x) => `, the point (${fmt(x.x)}, ${fmt(x.y)})`)
-        .join('')}.`;
+        .join('')}${v.curves.map((c) => `, ${curveText(c)}`).join('')}${v.segments
+        .map(
+          (sg) =>
+            `, a segment from (${fmt(sg.x1)}, ${fmt(sg.y1)}) to (${fmt(sg.x2)}, ${fmt(sg.y2)})`,
+        )
+        .join('')}${v.points.map((x) => `, the point (${fmt(x.x)}, ${fmt(x.y)})`).join('')}.`;
     case 'circle': {
       const pts = v.points.map((q) => q.label).join(', ');
       const segs = v.segments.map(([a, b]) => `${a}${b}`).join(', ');

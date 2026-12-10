@@ -203,6 +203,7 @@ These Year 9 and 10 topics were added for the Stage 5 set. Victoria's and WA's l
 | number.financial   | 9, 10 | VC2M9A06, VC2M10A15 (already in the list)                      | needed        |
 | number.real        | 9, 10 | needed (real numbers, scientific notation, logarithmic scales) | needed        |
 | geometry.reasoning | 10    | needed (deductive reasoning with plane shapes)                 | needed        |
+| space.networks     | 10    | needed (networks)                                              | needed        |
 
 ### Worth a look
 
