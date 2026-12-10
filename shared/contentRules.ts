@@ -17,6 +17,7 @@ export interface RuleIssue {
 /** Topics where the maths depends on a picture (R1). */
 export const DIAGRAM_TOPICS = [
   'measurement.trigonometry',
+  'measurement.solids',
   'measurement.area-volume-angles',
   'measurement.length-area-angles',
   'primary.shape-position',

@@ -103,13 +103,31 @@ describe('Victorian and WA curriculum lists', () => {
     }
   });
 
-  it('gives every lesson topic Victorian and WA content in each year it is offered', () => {
-    for (const y of YEAR_LEVELS)
-      for (const t of lessonTopicsFor(y)) {
-        const refs = curriculumRefsFor(t.id, y);
-        expect(refs.vic?.length, `${t.id} Year ${y} has no Victorian code`).toBeGreaterThan(0);
-        expect(refs.wa?.length, `${t.id} Year ${y} has no WA entry`).toBeGreaterThan(0);
-      }
+  it('gives every lesson topic Victorian and WA content in each year it is offered there', () => {
+    for (const y of YEAR_LEVELS) {
+      for (const t of lessonTopicsFor(y, 'VIC'))
+        expect(
+          curriculumRefsFor(t.id, y).vic?.length,
+          `${t.id} Year ${y} has no Victorian code`,
+        ).toBeGreaterThan(0);
+      for (const t of lessonTopicsFor(y, 'WA'))
+        expect(
+          curriculumRefsFor(t.id, y).wa?.length,
+          `${t.id} Year ${y} has no WA entry`,
+        ).toBeGreaterThan(0);
+      // Every state still has at least 5 maths topics to plan from.
+      for (const s of ['VIC', 'WA'])
+        expect(
+          lessonTopicsFor(y, s).filter((t) => t.domain === 'CK').length,
+        ).toBeGreaterThanOrEqual(5);
+    }
+  });
+
+  it('keeps a topic from Victorian and WA teachers until it has their official code', () => {
+    expect(lessonTopicsFor('9', 'NSW').some((t) => t.id === 'measurement.solids')).toBe(true);
+    expect(lessonTopicsFor('9', 'VIC').some((t) => t.id === 'measurement.solids')).toBe(false);
+    expect(lessonTopicsFor('9', 'VIC').some((t) => t.id === 'number.financial')).toBe(true);
+    expect(lessonTopicsFor('9', 'WA').some((t) => t.id === 'number.financial')).toBe(false);
   });
 });
 

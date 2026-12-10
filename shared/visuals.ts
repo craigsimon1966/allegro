@@ -170,6 +170,28 @@ const RatioTable = z
     'Arrows join two different columns',
   );
 
+/**
+ * A solid drawn in oblique projection, with hidden edges dashed. `size` sets the proportions:
+ * a rectangular prism is [length, depth, height], a triangular prism (a right-angled triangle
+ * at the front) is [base, length, height], and a cylinder is [radius, height]. `labels` follow
+ * the same order; use "" to leave one out.
+ */
+const Solid = z
+  .object({
+    type: z.literal('solid'),
+    shape: z.enum(['rectangular_prism', 'triangular_prism', 'cylinder']),
+    size: z.array(num.positive().max(1000)).min(2).max(3),
+    labels: z.array(label).max(3).optional(),
+  })
+  .refine(
+    (v) => v.size.length === (v.shape === 'cylinder' ? 2 : 3),
+    'A cylinder takes [radius, height]; a prism takes three sizes',
+  )
+  .refine(
+    (v) => Math.max(...v.size) / Math.min(...v.size) <= 8,
+    'Sizes must be within 8 times of each other to draw',
+  );
+
 export const VisualSpecSchema = z.union([
   BarModel,
   NumberLine,
@@ -180,6 +202,7 @@ export const VisualSpecSchema = z.union([
   Graph,
   Triangle,
   RatioTable,
+  Solid,
 ]);
 export type VisualSpec = z.infer<typeof VisualSpecSchema>;
 
@@ -699,6 +722,154 @@ function ratioTable(v: z.infer<typeof RatioTable>, p: Palette): Drawn {
   return { width, height, body: out.join('') };
 }
 
+function solid(v: z.infer<typeof Solid>, p: Palette): Drawn {
+  type Pt = { x: number; y: number };
+  const lab = (i: number) => v.labels?.[i] ?? '';
+  const dash = ' stroke-dasharray="6 5"';
+  // Receding edges go back at 30 degrees, drawn at half length (cabinet projection).
+  const back = (d: number): Pt => ({
+    x: 0.5 * d * Math.cos(Math.PI / 6),
+    y: 0.5 * d * Math.sin(Math.PI / 6),
+  });
+  const add = (a: Pt, b: Pt): Pt => ({ x: a.x + b.x, y: a.y + b.y });
+  const segs: { a: Pt; b: Pt; hidden?: boolean }[] = [];
+  const labels: {
+    at: Pt;
+    text: string;
+    dx: number;
+    dy: number;
+    anchor: 'start' | 'middle' | 'end';
+  }[] = [];
+  const marks: Pt[][] = [];
+  if (v.shape === 'rectangular_prism') {
+    const [L, D, H] = v.size as [number, number, number];
+    const o = back(D);
+    const f = [
+      { x: 0, y: 0 },
+      { x: L, y: 0 },
+      { x: L, y: H },
+      { x: 0, y: H },
+    ];
+    const b = f.map((q) => add(q, o));
+    for (let i = 0; i < 4; i++) segs.push({ a: f[i]!, b: f[(i + 1) % 4]! });
+    segs.push({ a: f[1]!, b: b[1]! }, { a: f[2]!, b: b[2]! }, { a: f[3]!, b: b[3]! });
+    segs.push({ a: b[1]!, b: b[2]! }, { a: b[2]!, b: b[3]! });
+    segs.push(
+      { a: f[0]!, b: b[0]!, hidden: true },
+      { a: b[0]!, b: b[1]!, hidden: true },
+      { a: b[0]!, b: b[3]!, hidden: true },
+    );
+    labels.push({ at: { x: L / 2, y: 0 }, text: lab(0), dx: 0, dy: 22, anchor: 'middle' });
+    labels.push({
+      at: add(f[1]!, { x: o.x / 2, y: o.y / 2 }),
+      text: lab(1),
+      dx: 10,
+      dy: 14,
+      anchor: 'start',
+    });
+    labels.push({ at: { x: 0, y: H / 2 }, text: lab(2), dx: -10, dy: 5, anchor: 'end' });
+  } else if (v.shape === 'triangular_prism') {
+    const [B, L, H] = v.size as [number, number, number];
+    const o = back(L);
+    const f = [
+      { x: 0, y: 0 },
+      { x: B, y: 0 },
+      { x: 0, y: H },
+    ];
+    const b = f.map((q) => add(q, o));
+    for (let i = 0; i < 3; i++) segs.push({ a: f[i]!, b: f[(i + 1) % 3]! });
+    segs.push({ a: f[1]!, b: b[1]! }, { a: f[2]!, b: b[2]! }, { a: b[1]!, b: b[2]! });
+    segs.push(
+      { a: f[0]!, b: b[0]!, hidden: true },
+      { a: b[0]!, b: b[1]!, hidden: true },
+      { a: b[0]!, b: b[2]!, hidden: true },
+    );
+    marks.push([{ x: 0, y: 0 }]);
+    labels.push({ at: { x: B / 2, y: 0 }, text: lab(0), dx: 0, dy: 22, anchor: 'middle' });
+    labels.push({
+      at: add(f[1]!, { x: o.x / 2, y: o.y / 2 }),
+      text: lab(1),
+      dx: 10,
+      dy: 14,
+      anchor: 'start',
+    });
+    labels.push({ at: { x: 0, y: H / 2 }, text: lab(2), dx: -10, dy: 5, anchor: 'end' });
+  } else {
+    const [R, H] = v.size as [number, number];
+    segs.push(
+      { a: { x: 0, y: 0 }, b: { x: 0, y: H } },
+      { a: { x: 2 * R, y: 0 }, b: { x: 2 * R, y: H } },
+    );
+    segs.push({ a: { x: R, y: H }, b: { x: 2 * R, y: H } });
+    labels.push({ at: { x: 1.5 * R, y: H }, text: lab(0), dx: 0, dy: -8, anchor: 'middle' });
+    labels.push({ at: { x: 2 * R, y: H / 2 }, text: lab(1), dx: 10, dy: 5, anchor: 'start' });
+  }
+  // Fit the drawing in about 300 by 200, with room for labels.
+  const pts = segs.flatMap((s) => [s.a, s.b]);
+  const isCyl = v.shape === 'cylinder';
+  const r0 = isCyl ? (v.size[0] as number) * 0.3 : 0;
+  const minX = Math.min(...pts.map((q) => q.x));
+  const maxX = Math.max(...pts.map((q) => q.x));
+  const minY = Math.min(...pts.map((q) => q.y)) - r0;
+  const maxY = Math.max(...pts.map((q) => q.y)) + r0;
+  const k = Math.min(300 / (maxX - minX || 1), 200 / (maxY - minY || 1));
+  const padX = 80;
+  const padY = 44;
+  const map = (q: Pt): Pt => ({ x: padX + (q.x - minX) * k, y: padY + (maxY - q.y) * k });
+  const out: string[] = [];
+  for (const sg of segs) {
+    const a = map(sg.a);
+    const b = map(sg.b);
+    out.push(
+      line(
+        sg.hidden ? p.muted : p.ink,
+        a.x,
+        a.y,
+        b.x,
+        b.y,
+        sg.hidden ? 1.5 : 2,
+        sg.hidden ? dash : '',
+      ),
+    );
+  }
+  if (isCyl) {
+    const [R, H] = v.size as [number, number];
+    const top = map({ x: R, y: H });
+    const bot = map({ x: R, y: 0 });
+    const rx = R * k;
+    const ry = R * 0.3 * k;
+    out.push(
+      `<ellipse cx="${top.x}" cy="${top.y}" rx="${rx}" ry="${ry}" fill="none" stroke="${p.ink}" stroke-width="2"/>`,
+    );
+    // The near half of the base is seen; the far half is hidden.
+    out.push(
+      `<path d="M${bot.x - rx} ${bot.y} A${rx} ${ry} 0 0 0 ${bot.x + rx} ${bot.y}" fill="none" stroke="${p.ink}" stroke-width="2"/>`,
+    );
+    out.push(
+      `<path d="M${bot.x - rx} ${bot.y} A${rx} ${ry} 0 0 1 ${bot.x + rx} ${bot.y}" fill="none" stroke="${p.muted}" stroke-width="1.5"${dash}/>`,
+    );
+    out.push(`<circle cx="${top.x}" cy="${top.y}" r="3" fill="${p.ink}"/>`);
+  }
+  for (const m of marks) {
+    const c = map(m[0]!);
+    out.push(
+      `<path d="M${c.x + 12} ${c.y} L${c.x + 12} ${c.y - 12} L${c.x} ${c.y - 12}" fill="none" stroke="${p.ink}" stroke-width="1.5"/>`,
+    );
+  }
+  for (const l of labels) {
+    if (!l.text) continue;
+    const q = map(l.at);
+    // A cylinder's radius label sits above the top ellipse, clear of its edge.
+    const dy = isCyl && l === labels[0] ? -r0 * k - 8 : l.dy;
+    out.push(text(p, q.x + l.dx, q.y + dy, l.text, { size: 14, anchor: l.anchor }));
+  }
+  return {
+    width: (maxX - minX) * k + 2 * padX,
+    height: (maxY - minY) * k + 2 * padY + 10,
+    body: out.join(''),
+  };
+}
+
 /** A plain description of the diagram, for screen readers and text-only copies. */
 export function describeVisual(v: VisualSpec): string {
   switch (v.type) {
@@ -746,6 +917,24 @@ export function describeVisual(v: VisualSpec): string {
         .join('; ')}${v.arrows
         .map((a) => `, ${a.label} from column ${a.from + 1} to column ${a.to + 1} in both rows`)
         .join('')}.`;
+    case 'solid': {
+      const name =
+        v.shape === 'rectangular_prism'
+          ? 'Rectangular prism'
+          : v.shape === 'triangular_prism'
+            ? 'Triangular prism with a right-angled triangle at each end'
+            : 'Cylinder';
+      const parts =
+        v.shape === 'cylinder'
+          ? ['radius', 'height']
+          : v.shape === 'rectangular_prism'
+            ? ['length', 'depth', 'height']
+            : ['base', 'length', 'height'];
+      const bits = parts
+        .map((n, i) => (v.labels?.[i] ? `${n} ${v.labels[i]}` : ''))
+        .filter(Boolean);
+      return `${name}${bits.length ? `, ${bits.join(', ')}` : ''}, hidden edges dashed.`;
+    }
     case 'graph':
       return `Graph with x from ${fmt(v.xMin)} to ${fmt(v.xMax)} and y from ${fmt(v.yMin)} to ${fmt(v.yMax)}${v.lines
         .map(
@@ -778,7 +967,9 @@ export function visualSvg(
                   ? triangle(v, p)
                   : v.type === 'ratio_table'
                     ? ratioTable(v, p)
-                    : graph(v, p);
+                    : v.type === 'solid'
+                      ? solid(v, p)
+                      : graph(v, p);
   const w = Math.ceil(d.width);
   const h = Math.ceil(d.height);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(describeVisual(v))}">${p.paper !== 'transparent' ? `<rect width="${w}" height="${h}" fill="${p.paper}"/>` : ''}${d.body}</svg>`;

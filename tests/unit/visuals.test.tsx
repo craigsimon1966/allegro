@@ -116,6 +116,29 @@ describe('maths visuals', () => {
     expect(parseVisual('{"type":"triangle","angles":[60,60,60],"scale":0.1}').ok).toBe(false);
   });
 
+  it('draws solids with hidden edges dashed and checks their sizes', () => {
+    const r = parseVisual(
+      '{"type":"solid","shape":"rectangular_prism","size":[8,3,5],"labels":["8 cm","3 cm","5 cm"]}',
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const { svg } = visualSvg(r.spec);
+    expect(svg).toContain('stroke-dasharray');
+    expect(svg).toContain('>8 cm<');
+    expect(describeVisual(r.spec)).toBe(
+      'Rectangular prism, length 8 cm, depth 3 cm, height 5 cm, hidden edges dashed.',
+    );
+    const cyl = parseVisual(
+      '{"type":"solid","shape":"cylinder","size":[3,7],"labels":["3 cm","7 cm"]}',
+    );
+    expect(cyl.ok).toBe(true);
+    if (cyl.ok) expect(visualSvg(cyl.spec).svg).toContain('<ellipse');
+    expect(parseVisual('{"type":"solid","shape":"cylinder","size":[3,7,2]}').ok).toBe(false);
+    expect(parseVisual('{"type":"solid","shape":"rectangular_prism","size":[1,9,9]}').ok).toBe(
+      false,
+    );
+  });
+
   it('draws a ratio table with the moves above and below', () => {
     const r = parseVisual(
       '{"type":"ratio_table","rows":[{"label":"kg","values":["3","1","5"]},{"label":"Cost ($)","values":["7.50","2.50","12.50"]}],"arrows":[{"from":0,"to":1,"label":"÷3"},{"from":1,"to":2,"label":"×5"}]}',

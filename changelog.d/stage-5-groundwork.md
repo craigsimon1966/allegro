@@ -1,0 +1,4 @@
+- New drawing: 3D solids (rectangular prism, right-angled triangular prism and cylinder), with hidden edges dashed and labels for each size. The AI can use it in lessons too.
+- Three new Year 9 and 10 lesson topics for the Stage 5 set: surface area, volume and measurement accuracy; financial maths; real numbers and very large or small quantities. They are offered in Plan a lesson now and become needs once their units land.
+- The Year 9 and 10 statistics and probability topic now carries the AC v9 codes for sampling, media reports, choosing displays and simulations.
+- Victorian and WA teachers only see a lesson topic once it has an official code for their state and year.
