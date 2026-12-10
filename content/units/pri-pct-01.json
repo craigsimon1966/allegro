@@ -1,7 +1,7 @@
 {
   "id": "pri-pct-01",
   "moduleId": "mod-primary-number",
-  "title": "Percentage of an amount: 10% of \\$60 is not \\$10",
+  "title": "Percentage of an amount: a part of the whole",
   "domain": "CK",
   "tags": ["number.fractions"],
   "audience": ["primary", "out_of_field", "early_career", "casual"],
