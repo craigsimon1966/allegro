@@ -1,0 +1,68 @@
+{
+  "id": "prop-05-rates-time",
+  "moduleId": "mod-proportional",
+  "title": "Rates with time: 1.5 hours is not 1 hour 50 minutes",
+  "domain": "CK",
+  "tags": ["number.proportional"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["8"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M8M05"],
+    "nsw": ["MA4-RAT-C-01"],
+    "vic": ["VC2M8M05"],
+    "wa": ["Year 8 Understanding number"]
+  },
+  "aitslStandards": [],
+  "hook": "A Year 8 student converts 1.5 hours to 1 hour 50 minutes. Clock times look like decimals (1:50), so the digits after the point get read as minutes. But an hour has 60 minutes, not 100, and the error flows straight into speed and rate answers.",
+  "coreIdeaMd": "A **rate** compares two quantities with different units, such as kilometres per hour or dollars per hour. Time in a rate is usually written in **decimal hours**.\n\nAn hour has **60** minutes, so the decimal part of an hour is a fraction of 60, not of 100:\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"label\": \"1 hour\", \"parts\": [{\"size\": 1, \"label\": \"15 min\"}, {\"size\": 1, \"label\": \"15 min\"}, {\"size\": 1, \"label\": \"15 min\"}, {\"size\": 1, \"label\": \"15 min\"}]}, {\"label\": \"hours\", \"parts\": [{\"size\": 1, \"label\": \"0.25\"}, {\"size\": 1, \"label\": \"0.25\"}, {\"size\": 1, \"label\": \"0.25\"}, {\"size\": 1, \"label\": \"0.25\"}]}], \"total\": \"60 minutes = 1 hour\"}\n```\n\n| Decimal hours | Minutes |\n|---|---|\n| 0.25 | 15 |\n| 0.5 | 30 |\n| 0.75 | 45 |\n| 0.1 | 6 |\n\nTo convert decimal hours to minutes, **multiply the decimal part by 60**: $0.5 \\times 60 = 30$, so 1.5 hours is 1 hour 30 minutes. To go the other way, **divide the minutes by 60**: 45 minutes is $45 \\div 60 = 0.75$ hours.\n\nWriting 1 hour 30 minutes as 1.3 hours is the same mistake in reverse.",
+  "workedExampleMd": "**A runner covers 18 km in 1 hour 30 minutes. What is her average speed in km/h?**\n\n1. Convert the time to hours: 30 minutes is $30 \\div 60 = 0.5$ hours, so the time is 1.5 hours.\n2. Speed is distance divided by time: $18 \\div 1.5 = 12$.\n3. So her average speed is 12 km/h.\n4. **Check:** in 1 hour at 12 km/h she runs 12 km, and in the extra half hour another 6 km. $12 + 6 = 18$ km. ✓\n5. Using 1.3 hours by mistake gives $18 \\div 1.3 \\approx 13.8$ km/h, which fails the check.\n\n**In class:** ask students to say the time as a fraction of an hour first (\"one and a half hours\") before writing a decimal.",
+  "misconceptionIds": ["mis-decimal-time"],
+  "checkItems": [
+    {
+      "id": "prop-05-rates-time-q1",
+      "stemMd": "A cyclist rides for 1.25 hours. How long is that in hours and minutes?",
+      "type": "mcq",
+      "options": ["1 hour 15 minutes", "1 hour 25 minutes", "125 minutes"],
+      "answer": "1 hour 15 minutes",
+      "feedbackCorrect": "Yes. $0.25 \\times 60 = 15$, so 1.25 hours is 1 hour 15 minutes.",
+      "feedbackIncorrect": "Multiply the decimal part by 60: $0.25 \\times 60 = 15$ minutes. So 1.25 hours is 1 hour 15 minutes.",
+      "wrongAnswers": [
+        {
+          "answer": "1 hour 25 minutes",
+          "misconceptionId": "mis-decimal-time",
+          "feedback": "The 25 is hundredths of an hour, not minutes. An hour has 60 minutes, so 0.25 hours is a quarter of 60, which is 15 minutes."
+        },
+        {
+          "answer": "125 minutes",
+          "feedback": "That treats 1.25 hours as 125 minutes. 1 hour is 60 minutes and 0.25 hours is 15 minutes, so the total is 75 minutes, or 1 hour 15 minutes."
+        }
+      ]
+    },
+    {
+      "id": "prop-05-rates-time-q2",
+      "stemMd": "A train travels 210 km in 2 hours 30 minutes. What is its average speed?",
+      "type": "mcq",
+      "options": ["84 km/h", "91.3 km/h", "105 km/h"],
+      "answer": "84 km/h",
+      "feedbackCorrect": "Yes. 2 hours 30 minutes is 2.5 hours, and $210 \\div 2.5 = 84$ km/h.",
+      "feedbackIncorrect": "Convert the time first: 30 minutes is 0.5 hours, so the time is 2.5 hours. Then $210 \\div 2.5 = 84$ km/h.",
+      "wrongAnswers": [
+        {
+          "answer": "91.3 km/h",
+          "misconceptionId": "mis-decimal-time",
+          "feedback": "That uses 2.3 hours for 2 hours 30 minutes. 30 minutes is half an hour, so the time is 2.5 hours and the speed is $210 \\div 2.5 = 84$ km/h."
+        },
+        {
+          "answer": "105 km/h",
+          "feedback": "That divides by 2 and leaves out the 30 minutes. The time is 2.5 hours, so the speed is $210 \\div 2.5 = 84$ km/h."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give students a set of real timetable or sports times (a train trip, a marathon time) and have them convert each to decimal hours, then calculate a speed. Ask them to check each speed by working out the distance covered in the first full hour.",
+  "reflectPrompt": "When your students write a time as decimal hours, do they think in minutes out of 60 or digits out of 100? Where else in your course do 60-based units turn up?",
+  "reviewedBy": null
+}

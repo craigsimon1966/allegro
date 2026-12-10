@@ -1,0 +1,68 @@
+{
+  "id": "sec-int-03",
+  "moduleId": "mod-years-7-8",
+  "title": "Adding negatives: the slogan that misleads",
+  "domain": "CK",
+  "tags": ["number.integers"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["7", "8"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M7N07", "AC9M8N04"],
+    "nsw": ["MA4-INT-C-01"],
+    "vic": ["VC2M7N08", "VC2M8N04"],
+    "wa": ["Year 7 Calculating with number", "Year 8 Calculating with number"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask a Year 7 or 8 class for $-3 + (-5)$ and some will say 8: \"two negatives make a positive\". The slogan belongs to multiplication, but students apply it wherever they see two minus signs. A number line shows what adding a negative actually does.",
+  "coreIdeaMd": "On a number line, **adding a positive** moves right and **adding a negative** moves **left**. So adding a negative number makes the total smaller.\n\n$-3 + (-5)$: start at $-3$ and move 5 to the left. You land on $-8$.\n\n```visual\n{\"type\": \"number_line\", \"min\": -10, \"max\": 2, \"step\": 1, \"points\": [{\"value\": -3, \"label\": \"start\"}], \"jumps\": [{\"from\": -3, \"to\": -8, \"label\": \"+ (−5)\"}]}\n```\n\nA money context agrees: owing \\$3 and then owing another \\$5 means owing \\$8, which is $-8$.\n\n\"Two negatives make a positive\" is a slogan about **multiplication** ($-3 \\times -5 = 15$) and, in a different way, about subtracting a negative. It is not a rule for adding. Teaching the reason for each operation, not a slogan that covers all of them, stops the mix-up.",
+  "workedExampleMd": "**Work out $-6 + (-4)$ and $-6 + 4$.**\n\n1. $-6 + (-4)$: start at $-6$ and move 4 to the left. You land on $-10$.\n2. $-6 + 4$: start at $-6$ and move 4 to the right. You land on $-2$.\n\n```visual\n{\"type\": \"number_line\", \"min\": -11, \"max\": 1, \"step\": 1, \"points\": [{\"value\": -6, \"label\": \"start\"}], \"jumps\": [{\"from\": -6, \"to\": -10, \"label\": \"+ (−4)\"}, {\"from\": -6, \"to\": -2, \"label\": \"+ 4\"}]}\n```\n\n3. So $-6 + (-4) = -10$ and $-6 + 4 = -2$.\n4. **Check with money:** owing \\$6 and then owing \\$4 more is owing \\$10. ✓\n\n**In class:** ask \"which way do we move?\" before \"what's the answer?\". Students who say \"two negatives, so positive\" have skipped the direction.",
+  "misconceptionIds": ["mis-two-negatives-positive"],
+  "checkItems": [
+    {
+      "id": "sec-int-03-q1",
+      "stemMd": "Work out $-7 + (-2)$.",
+      "type": "mcq",
+      "options": ["$-9$", "$9$", "$-5$"],
+      "answer": "$-9$",
+      "feedbackCorrect": "Yes. Adding a negative moves left: from $-7$, 2 to the left is $-9$.",
+      "feedbackIncorrect": "Start at $-7$ and move 2 to the left, because you are adding a negative. You land on $-9$.",
+      "wrongAnswers": [
+        {
+          "answer": "$9$",
+          "misconceptionId": "mis-two-negatives-positive",
+          "feedback": "\"Two negatives make a positive\" is about multiplying, not adding. Adding $-2$ moves 2 to the left from $-7$, which is $-9$."
+        },
+        {
+          "answer": "$-5$",
+          "feedback": "$-5$ is 2 to the right of $-7$, which is adding a positive 2. Adding $-2$ moves left, to $-9$."
+        }
+      ]
+    },
+    {
+      "id": "sec-int-03-q2",
+      "stemMd": "At 6 am the temperature in Thredbo was $-4$°C. By 10 pm it was 3 degrees colder than that. Which calculation and answer are correct?",
+      "type": "mcq",
+      "options": ["$-4 + (-3) = -7$°C", "$-4 + (-3) = 7$°C", "$-4 + (-3) = -1$°C"],
+      "answer": "$-4 + (-3) = -7$°C",
+      "feedbackCorrect": "Yes. 3 degrees colder moves 3 down from $-4$, to $-7$°C.",
+      "feedbackIncorrect": "Colder means lower on the thermometer. From $-4$, moving 3 down lands on $-7$. So $-4 + (-3) = -7$.",
+      "wrongAnswers": [
+        {
+          "answer": "$-4 + (-3) = 7$°C",
+          "misconceptionId": "mis-two-negatives-positive",
+          "feedback": "Getting colder cannot make it 7 degrees above zero. Adding $-3$ moves 3 down from $-4$ to $-7$°C. The slogan \"two negatives make a positive\" is for multiplication."
+        },
+        {
+          "answer": "$-4 + (-3) = -1$°C",
+          "feedback": "$-1$ is 3 degrees warmer than $-4$. Colder means moving down: $-4 + (-3) = -7$°C."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Write four calculations on the board: $-5 + (-2)$, $-5 - (-2)$, $-5 \\times (-2)$ and $-5 + 2$. Students sort them by whether the answer is positive or negative before calculating, then check each on a number line or with its own rule. Talk about where the slogan works and where it does not.",
+  "reflectPrompt": "Do you or your students use the phrase \"two negatives make a positive\"? Which operations does it describe, and what could you say instead for adding?",
+  "reviewedBy": null
+}

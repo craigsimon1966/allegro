@@ -1,0 +1,68 @@
+{
+  "id": "alg-05-substitution",
+  "moduleId": "mod-algebra-foundations",
+  "title": "Substitution: a number next to a letter means multiply",
+  "domain": "CK",
+  "tags": ["algebra.foundations"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["7"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M7A01"],
+    "nsw": ["MA4-ALG-C-01"],
+    "vic": ["VC2M7A01"],
+    "wa": ["Year 7 Algebraic techniques"]
+  },
+  "aitslStandards": [],
+  "hook": "Tell a Year 7 class that $a = 4$ and ask for $3a$. Some will write 34. In arithmetic, digits side by side make a bigger number, and the hidden multiplication sign in algebra is easy to miss. Writing the sign back in fixes it.",
+  "coreIdeaMd": "In algebra, a number written next to a letter means **multiply**: $3a$ means $3 \\times a$. The multiplication sign is left out because it is so common.\n\n**Substitution** means replacing the letter with its value. When you substitute, **write the multiplication sign back in** (or use brackets):\n\n$$3a = 3 \\times a = 3 \\times 4 = 12$$\n\nWithout the sign, the 3 and the 4 sit side by side and look like 34. That reading comes from place value in arithmetic, where 34 means 3 tens and 4 ones.\n\nA formula students already know can help: the perimeter of a square is $P = 4s$. A square with sides of 5 cm has a perimeter of $4 \\times 5 = 20$ cm, not 45 cm.",
+  "workedExampleMd": "**If $m = 7$, find $5m - 9$.**\n\n1. Write the multiplication sign back in: $5m - 9 = 5 \\times m - 9$.\n2. Substitute $m = 7$, using brackets: $5 \\times (7) - 9$.\n3. Multiply first: $5 \\times 7 = 35$.\n4. Then subtract: $35 - 9 = 26$.\n5. So $5m - 9 = 26$ when $m = 7$.\n6. **Check:** $5m$ is five lots of 7, which is about 35, so 26 is reasonable. Reading $5m$ as 57 would give 48.\n\n**In class:** insist on the line with the multiplication sign. It costs a few seconds and removes the error.",
+  "misconceptionIds": ["mis-substitution-concat"],
+  "checkItems": [
+    {
+      "id": "alg-05-substitution-q1",
+      "stemMd": "If $n = 6$, what is $8n$?",
+      "type": "mcq",
+      "options": ["48", "86", "14"],
+      "answer": "48",
+      "feedbackCorrect": "Yes. $8n = 8 \\times 6 = 48$.",
+      "feedbackIncorrect": "$8n$ means $8 \\times n$. Substituting $n = 6$ gives $8 \\times 6 = 48$.",
+      "wrongAnswers": [
+        {
+          "answer": "86",
+          "misconceptionId": "mis-substitution-concat",
+          "feedback": "Writing the 8 and the 6 side by side makes 86, but $8n$ means 8 times $n$. Write the sign back in: $8 \\times 6 = 48$."
+        },
+        {
+          "answer": "14",
+          "feedback": "That adds 8 and 6. A number next to a letter means multiply: $8 \\times 6 = 48$."
+        }
+      ]
+    },
+    {
+      "id": "alg-05-substitution-q2",
+      "stemMd": "The cost in dollars of hiring a bike for $h$ hours is $C = 12h + 5$. What does it cost to hire a bike for 3 hours?",
+      "type": "mcq",
+      "options": ["\\$41", "\\$128", "\\$20"],
+      "answer": "\\$41",
+      "feedbackCorrect": "Yes. $C = 12 \\times 3 + 5 = 36 + 5 = 41$, so \\$41.",
+      "feedbackIncorrect": "Write the multiplication sign back in: $C = 12 \\times 3 + 5$. That is $36 + 5 = 41$, so the cost is \\$41.",
+      "wrongAnswers": [
+        {
+          "answer": "\\$128",
+          "misconceptionId": "mis-substitution-concat",
+          "feedback": "That reads $12h$ as 123 when $h = 3$. $12h$ means 12 times $h$: $12 \\times 3 + 5 = 41$, so \\$41."
+        },
+        {
+          "answer": "\\$20",
+          "feedback": "That adds 12, 3 and 5. $12h$ means 12 times $h$: $12 \\times 3 + 5 = 41$, so \\$41."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give students a short substitution warm-up where every answer must show a line with the multiplication sign written in. Include one item where reading the digits side by side gives a believable wrong answer, and ask a student to explain why it is wrong.",
+  "reflectPrompt": "When your students substitute, do they write the hidden multiplication sign? Which formulas from science or everyday life could you use to show what $3a$ means?",
+  "reviewedBy": null
+}

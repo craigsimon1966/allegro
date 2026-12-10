@@ -1,0 +1,5 @@
+## 10 Dec 2026: 100-unit expansion, batch 7 (Years 7 and 8)
+
+- **Where the new misconceptions come from (R10).** Giving the highest frequency as the mode (common in frequency-table items in NAPLAN-style tests), applying "two negatives make a positive" to addition (widely reported in integer studies), reading $3a$ as 34 when $a = 4$ (Küchemann's CSMS algebra items), reading 1.5 hours as 1 hour 50 minutes, and trusting a small sample (Tversky and Kahneman's "law of small numbers"). Denise can reject any of them.
+- **Codes.** `prop-05-rates-time` cites WA Year 8 Understanding number, the WA outcome that covers familiar rates. `sec-prob-02` cites VIC VC2M7P01 because the imported VIC list does not have the Year 7 experiments code. All other codes are the AC9, NSW, VIC and WA codes for the same content.
+- **Integer question without a number line.** The first `sec-int-03` question has no number line, because a line with the jump drawn would show the answer. The worked example and core idea keep their number lines with jumps (R4).

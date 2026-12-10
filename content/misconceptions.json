@@ -519,6 +519,46 @@
       "whyItHappens": "Students treat a fraction as two separate whole numbers and apply whole-number addition to each. They have not yet seen that the denominator names the size of the pieces (fifths), which stays the same when pieces of the same size are put together.",
       "howToRespond": "Model with fraction strips: lay 2 fifths and 1 fifth end to end and ask what size the pieces are now. They are still fifths, and there are 3 of them. Say it in words, \"2 fifths and 1 fifth is 3 fifths\", the way \"2 apples and 1 apple is 3 apples\". Check: $\\frac{3}{10}$ is less than $\\frac{2}{5}$, so adding cannot have made it smaller.",
       "diagnosticQuestion": "Work out $\\frac{3}{7} + \\frac{2}{7}$ and show it on a fraction strip."
+    },
+    {
+      "id": "mis-mode-frequency",
+      "topicTag": "statistics.probability",
+      "studentSays": "The mode of the shoe sizes is 8, because 8 is the biggest number in the frequency column.",
+      "whyItHappens": "In a frequency table the largest number on the page is a frequency, and the mode is defined using \"most\", so students report the biggest count. They mix up the value (the shoe size) with how often it occurs (the frequency).",
+      "howToRespond": "Ask what each column means before any calculation: \"this column is the sizes, this column is how many people\". Then ask the question in the context: \"which size do the most students wear?\" The answer must be a shoe size. Write the raw list out once so students see the value 7 appearing 8 times.",
+      "diagnosticQuestion": "Pets owned: 0 pets (frequency 5), 1 pet (frequency 9), 2 pets (frequency 4). What is the mode?"
+    },
+    {
+      "id": "mis-two-negatives-positive",
+      "topicTag": "number.integers",
+      "studentSays": "$-3 + (-5) = 8$, because two negatives make a positive.",
+      "whyItHappens": "The rule \"two negatives make a positive\" is learnt as a slogan, often before integer multiplication is taught properly, and is then applied to any calculation with two minus signs. Students see the signs, not the operation, so the slogan replaces thinking about what adding a negative does.",
+      "howToRespond": "Retire the slogan. Use a number line: adding a negative moves left, so from $-3$ move 5 to the left and land on $-8$. Use a context too: owing \\$3 and then taking on another \\$5 of debt means owing \\$8. Keep \"negative times negative\" as a separate idea for multiplication, with its own reasons.",
+      "diagnosticQuestion": "Work out $-4 + (-6)$ on a number line. Then work out $-4 \\times (-6)$. Why are the answers different?"
+    },
+    {
+      "id": "mis-substitution-concat",
+      "topicTag": "algebra.foundations",
+      "studentSays": "If $a = 4$, then $3a = 34$.",
+      "whyItHappens": "In arithmetic, writing two digits side by side makes a two-digit number (3 and 4 make 34), so students read $3a$ the same way once $a$ is replaced by 4. The hidden multiplication sign in algebra is the convention they have not yet absorbed.",
+      "howToRespond": "Always write the multiplication sign back in when substituting: $3a = 3 \\times a = 3 \\times 4 = 12$. Use brackets around the value: $3(4)$. Compare $3a$ with a familiar formula such as $P = 4s$ for the perimeter of a square, where 4 sides of 5 cm cannot be 45 cm.",
+      "diagnosticQuestion": "If $n = 6$, what is $5n$? What is $5n + 2$? Show the multiplication sign in your working."
+    },
+    {
+      "id": "mis-decimal-time",
+      "topicTag": "number.proportional",
+      "studentSays": "1.5 hours is 1 hour 50 minutes.",
+      "whyItHappens": "Students read the digits after the decimal point as minutes, because clock times look like decimals (1:50). They forget that an hour has 60 minutes, not 100, so 0.5 of an hour is half of 60 minutes.",
+      "howToRespond": "Draw an hour as a bar split into 4 quarters of 15 minutes, and match 0.25, 0.5 and 0.75 to 15, 30 and 45 minutes. Convert by multiplying the decimal part by 60: $0.5 \\times 60 = 30$ minutes. Check with a calculator by dividing minutes by 60.",
+      "diagnosticQuestion": "Write 2.25 hours in hours and minutes. Then write 3 hours 45 minutes as a decimal number of hours."
+    },
+    {
+      "id": "mis-small-sample",
+      "topicTag": "statistics.probability",
+      "studentSays": "We tossed the coin 10 times and got 7 heads, so the chance of heads is 0.7 and the coin is unfair.",
+      "whyItHappens": "Students expect even a short run of trials to look like the true probability (Tversky and Kahneman called this the \"law of small numbers\"). They have not yet seen how much results vary in small samples and how the relative frequency settles down only over many trials.",
+      "howToRespond": "Pool the class's coin tosses and record the running relative frequency after 10, 50, 100 and 500 tosses, or use a simulation. Plot it so students see it jump around early and settle near 0.5. Ask: how many tosses would you need before you'd accuse a coin of being unfair?",
+      "diagnosticQuestion": "A die is rolled 12 times and shows a six 4 times. Does that mean the chance of a six is $\\frac{1}{3}$? Explain."
     }
   ]
 }
