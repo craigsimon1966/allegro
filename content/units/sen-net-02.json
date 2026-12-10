@@ -1,0 +1,70 @@
+{
+  "id": "sen-net-02",
+  "moduleId": "mod-senior-general",
+  "title": "Shortest path: the cheapest next step can mislead",
+  "domain": "CK",
+  "tags": ["senior.networks"],
+  "audience": ["secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["11"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": [],
+    "nsw": ["MST-11-07"]
+  },
+  "aitslStandards": [],
+  "hook": "Asked for the shortest path through a network, many Year 11 students take the shortest edge at each vertex and stop when they arrive. It feels efficient, and it often works on small networks. But a short first step can lead to long ones, and only checking the totals finds the true shortest path.",
+  "coreIdeaMd": "A **network** is a set of vertices joined by edges, each with a weight such as a distance or time. The **shortest path** between two vertices is the route with the smallest **total** weight.\n\n**Taking the shortest edge each time** (a greedy method) can fail, because it never looks ahead. In this network:\n\n| Edge | Length (km) |\n|---|---|\n| A to B | 2 |\n| A to C | 5 |\n| B to C | 4 |\n| B to D | 9 |\n| C to D | 3 |\n\n- Greedy from A: A to B (2), then B to C (4), then C to D (3). Total 9 km.\n- But A to C to D is $5 + 3 = 8$ km, which is shorter.\n\n**Dijkstra's algorithm** avoids this. It labels every vertex with the shortest **total** distance found so far from the start, and only fixes a label once no shorter route to that vertex is possible. Each step compares totals, not single edges.",
+  "workedExampleMd": "**Find the shortest path from P to S.**\n\n| Edge | Time (min) |\n|---|---|\n| P to Q | 3 |\n| P to R | 7 |\n| Q to R | 6 |\n| Q to S | 10 |\n| R to S | 4 |\n\n1. Start at P with total 0. Label Q with 3 and R with 7.\n2. The smallest open label is Q (3). From Q: R would be $3 + 6 = 9$ (worse than 7, keep 7) and S would be $3 + 10 = 13$.\n3. The next smallest is R (7). From R: S would be $7 + 4 = 11$, which beats 13. Label S with 11.\n4. S is fixed at 11 minutes, by P to R to S.\n5. **Compare:** the greedy route P to Q (3), Q to R (6), R to S (4) totals 13 minutes.\n\n**In class:** have students write each vertex's running total in a box beside it and cross it out when a shorter one is found.",
+  "misconceptionIds": ["mis-shortest-path-greedy"],
+  "checkItems": [
+    {
+      "id": "sen-net-02-q1",
+      "stemMd": "Find the length of the shortest path from A to D.\n\n| Edge | Length (km) |\n|---|---|\n| A to B | 2 |\n| A to C | 5 |\n| B to C | 4 |\n| B to D | 9 |\n| C to D | 3 |",
+      "type": "mcq",
+      "options": ["8 km", "9 km", "11 km"],
+      "answer": "8 km",
+      "feedbackCorrect": "Yes. A to C to D is $5 + 3 = 8$ km, shorter than any other route.",
+      "feedbackIncorrect": "Compare totals, not single edges. A to C to D is 8 km, A to B to C to D is 9 km, and A to B to D is 11 km.",
+      "wrongAnswers": [
+        {
+          "answer": "9 km",
+          "misconceptionId": "mis-shortest-path-greedy",
+          "feedback": "That takes the shortest edge at each step (A to B, B to C, C to D). Checking totals shows A to C to D is 8 km, which is shorter."
+        },
+        {
+          "answer": "11 km",
+          "feedback": "A to B to D is 11 km, but A to C to D is only 8 km."
+        }
+      ]
+    },
+    {
+      "id": "sen-net-02-q2",
+      "stemMd": "Why can taking the shortest edge at each vertex fail to find the shortest path?",
+      "type": "mcq",
+      "options": [
+        "A short edge now can lead to long edges later, so totals must be compared",
+        "It always finds the shortest path, so it never fails",
+        "It fails only when two edges have the same length"
+      ],
+      "answer": "A short edge now can lead to long edges later, so totals must be compared",
+      "feedbackCorrect": "Yes. The greedy method never looks ahead. Dijkstra's algorithm compares total distances to each vertex instead.",
+      "feedbackIncorrect": "Choosing the shortest next edge ignores where it leads. Only comparing total path lengths, as Dijkstra's algorithm does, guarantees the shortest path.",
+      "wrongAnswers": [
+        {
+          "answer": "It always finds the shortest path, so it never fails",
+          "misconceptionId": "mis-shortest-path-greedy",
+          "feedback": "In the A to D network, the greedy route is 9 km but A to C to D is 8 km. Taking the shortest next edge does not guarantee the shortest total."
+        },
+        {
+          "answer": "It fails only when two edges have the same length",
+          "feedback": "Ties are not the problem. It fails because a short first edge can lead to long edges later, as in the A to D network."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give pairs a local map with travel times between a few suburbs as a network. One student finds a route by taking the quickest next road; the other uses Dijkstra's algorithm. Compare the totals and discuss why they differ.",
+  "reflectPrompt": "When your students find a shortest path, do they record running totals at each vertex? What network could you give them where the greedy route clearly loses?",
+  "reviewedBy": null
+}

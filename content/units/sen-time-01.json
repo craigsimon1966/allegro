@@ -1,0 +1,66 @@
+{
+  "id": "sen-time-01",
+  "moduleId": "mod-senior-general",
+  "title": "Time zones: east is ahead",
+  "domain": "CK",
+  "tags": ["senior.measurement"],
+  "audience": ["secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["11"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": [],
+    "nsw": ["MST-11-06"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask a Year 11 class what time it is in Perth when it's 3 pm in Sydney. They know the two cities are 2 hours apart, but many add the 2 hours and say 5 pm. Perth is west of Sydney, so it is behind. Fixing the direction first makes the arithmetic easy.",
+  "coreIdeaMd": "Time zones are set relative to **UTC** (Coordinated Universal Time). Each zone has an **offset**, such as UTC+10 for Sydney in winter. The Earth turns towards the east, so places further **east** see the sun earlier and are **ahead** in time.\n\n- A **larger** UTC offset is **ahead**; a smaller one is **behind**.\n- The time difference between two places is the difference between their offsets.\n\nIn June (no daylight saving in either city), Sydney is UTC+10 and Perth is UTC+8. Perth is 2 hours **behind** Sydney, so 3 pm in Sydney is 1 pm in Perth.\n\nDaylight saving changes some offsets for part of the year (for example, Sydney becomes UTC+11 in summer while Perth stays UTC+8), so always use the offsets for the date in the question.\n\n**Check the direction first**: say \"Perth is behind Sydney\" before doing any arithmetic.",
+  "workedExampleMd": "**In January, Sydney is UTC+11 and London is UTC+0. A video call starts at 8 pm in Sydney. What time is it in London?**\n\n1. Direction: London has the smaller offset, so it is behind Sydney.\n2. Difference: $11 - 0 = 11$ hours.\n3. 8 pm in Sydney minus 11 hours is 9 am in London, on the same day.\n4. **Check:** going from London to Sydney, add 11 hours: 9 am plus 11 hours is 8 pm. ✓\n\n**In class:** draw a quick number line of UTC offsets with the cities marked, east to the right, before calculating.",
+  "misconceptionIds": ["mis-time-zone-direction"],
+  "checkItems": [
+    {
+      "id": "sen-time-01-q1",
+      "stemMd": "In June, Sydney is UTC+10 and Perth is UTC+8. When it is 3 pm in Sydney, what time is it in Perth?",
+      "type": "mcq",
+      "options": ["1 pm", "5 pm", "11 am"],
+      "answer": "1 pm",
+      "feedbackCorrect": "Yes. Perth has the smaller offset, so it is 2 hours behind: 1 pm.",
+      "feedbackIncorrect": "Perth is west of Sydney, so it is behind. The offsets differ by 2 hours, so it is 1 pm in Perth.",
+      "wrongAnswers": [
+        {
+          "answer": "5 pm",
+          "misconceptionId": "mis-time-zone-direction",
+          "feedback": "That adds the 2 hours, but Perth is west of Sydney and behind it. 3 pm in Sydney is 1 pm in Perth."
+        },
+        {
+          "answer": "11 am",
+          "feedback": "That subtracts 4 hours. The difference is $10 - 8 = 2$ hours, so it is 1 pm in Perth."
+        }
+      ]
+    },
+    {
+      "id": "sen-time-01-q2",
+      "stemMd": "In June, a flight leaves Perth (UTC+8) at 11 pm and takes 4 hours to reach Sydney (UTC+10). What is the local time in Sydney when it lands?",
+      "type": "mcq",
+      "options": ["5 am", "1 am", "3 am"],
+      "answer": "5 am",
+      "feedbackCorrect": "Yes. It lands at 3 am Perth time, and Sydney is 2 hours ahead, so 5 am Sydney time.",
+      "feedbackIncorrect": "Add the flight time first: 11 pm plus 4 hours is 3 am Perth time. Sydney is 2 hours ahead of Perth, so it is 5 am in Sydney.",
+      "wrongAnswers": [
+        {
+          "answer": "1 am",
+          "misconceptionId": "mis-time-zone-direction",
+          "feedback": "That takes 2 hours off, but Sydney is east of Perth and ahead of it. 3 am Perth time is 5 am in Sydney."
+        },
+        {
+          "answer": "3 am",
+          "feedback": "3 am is the landing time in Perth time. Sydney is 2 hours ahead, so it is 5 am in Sydney."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give students a list of cities with their UTC offsets for one date, and ask them to plan a video call between three of them that falls between 8 am and 9 pm everywhere. They must state each city's local time and check the direction for each one.",
+  "reflectPrompt": "When your students convert between time zones, do they decide ahead or behind before they calculate? How could a sketch of the offsets on a number line help?",
+  "reviewedBy": null
+}

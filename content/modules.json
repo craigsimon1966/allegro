@@ -187,7 +187,11 @@
         "sen-fin-02",
         "sen-stat-02",
         "sen-gst-01",
-        "sen-tax-01"
+        "sen-tax-01",
+        "sen-net-02",
+        "sen-time-01",
+        "sen-annuity-01",
+        "sen-prob-01"
       ]
     }
   ]

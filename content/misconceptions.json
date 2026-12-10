@@ -639,6 +639,38 @@
       "whyItHappens": "Students treat each year's percentage as a fixed amount of the original, which is simple interest. With compound interest each year's percentage is taken of a larger balance, so the increases grow. The difference is small over a few years, which hides the error.",
       "howToRespond": "Track the balance year by year in a table before using the formula. Each row is the previous balance times 1.05, not the original plus another 5% of it. Then compare the simple and compound totals over 3, 10 and 30 years so students see the gap open up.",
       "diagnosticQuestion": "\\$1000 earns 10% a year compound interest. What is the balance after 2 years? What would it be with simple interest?"
+    },
+    {
+      "id": "mis-shortest-path-greedy",
+      "topicTag": "senior.networks",
+      "studentSays": "From A, I always take the shortest edge next, so A to B to C to D is the shortest path.",
+      "whyItHappens": "Taking the cheapest step each time feels efficient and often works on small networks, so students treat it as a method. It ignores where each step leads: a short first edge can lead to long edges later.",
+      "howToRespond": "Show a network where the greedy route loses, and total both routes. Then teach Dijkstra's algorithm as \"keep track of the shortest known distance to every vertex\", labelling each vertex with its best total so far, not just the next edge.",
+      "diagnosticQuestion": "Edges: P to Q 1, P to R 4, Q to S 9, R to S 2. What is the shortest path from P to S? Does the shortest first edge help?"
+    },
+    {
+      "id": "mis-time-zone-direction",
+      "topicTag": "senior.measurement",
+      "studentSays": "It's 3 pm in Sydney and Perth is 2 hours different, so it's 5 pm in Perth.",
+      "whyItHappens": "Students remember that time zones differ by whole hours but not which way. They add because the other place \"is 2 hours away\", without checking whether it is east (ahead) or west (behind).",
+      "howToRespond": "Use the sun: it rises in the east, so places to the east are later in the day. Compare UTC offsets: a bigger offset is ahead. Have students say \"Perth is behind Sydney\" before calculating, and check with a world clock.",
+      "diagnosticQuestion": "In June, Sydney is UTC+10 and Perth is UTC+8. When it is 9 am in Perth, what time is it in Sydney?"
+    },
+    {
+      "id": "mis-annuity-no-interest",
+      "topicTag": "senior.financial",
+      "studentSays": "I'll put in \\$300 a month for 5 years, so the annuity will be worth \\$18 000.",
+      "whyItHappens": "Students add up the contributions, which is easy to see, and forget that each contribution earns compound interest from the time it is paid. Early payments earn the most, so the gap grows with time.",
+      "howToRespond": "Track three payments in a table, each growing for a different number of periods, and add them up. Then show the future value factor table as a shortcut for doing this with many payments. Always compare the future value with the total contributed: the difference is the interest.",
+      "diagnosticQuestion": "\\$100 is deposited at the end of each year for 3 years at 10% a year. Work out what each deposit grows to, and the total."
+    },
+    {
+      "id": "mis-at-least-one-add",
+      "topicTag": "senior.statistics",
+      "studentSays": "The chance of at least one six in 3 rolls is $\\frac{1}{6} + \\frac{1}{6} + \\frac{1}{6} = \\frac{1}{2}$.",
+      "whyItHappens": "Adding probabilities works for outcomes that cannot happen together, so students add them here too. But rolling a six on the first roll and on the second can both happen, so the cases overlap and adding counts them twice. With 6 rolls, the method gives 1, which says a six is certain.",
+      "howToRespond": "Ask what adding gives for 7 rolls ($\\frac{7}{6}$, more than 1). Then work with the complement: \"at least one six\" is everything except \"no sixes\", so $P = 1 - \\left(\\frac{5}{6}\\right)^n$. Check with a simulation.",
+      "diagnosticQuestion": "A coin is tossed 3 times. What is the probability of at least one head? Why can't it be $\\frac{3}{2}$?"
     }
   ]
 }
