@@ -1,0 +1,66 @@
+{
+  "id": "sen-annuity-01",
+  "moduleId": "mod-senior-general",
+  "title": "Annuities: the future value includes the interest",
+  "domain": "CK",
+  "tags": ["senior.financial"],
+  "audience": ["secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["12"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": [],
+    "nsw": ["MST-12-S2-03"]
+  },
+  "aitslStandards": [],
+  "hook": "A Year 12 student saving \\$300 a month for 5 years says the annuity will be worth \\$18 000. That is only the money paid in. Each payment earns compound interest from the day it is made, so the future value is more, and the gap grows the longer the annuity runs.",
+  "coreIdeaMd": "An **annuity** is a series of equal payments made at regular intervals into an account that earns compound interest. Its **future value** is the total in the account at the end: all the payments **plus** all the interest they have earned.\n\nEach payment grows for a different length of time. A payment made in the first month earns interest for almost the whole term; the last payment earns almost none. Adding these up by hand is slow, so we use a **future value interest factor table** (or a formula or spreadsheet):\n\n$$\\text{future value} = \\text{payment} \\times \\text{factor}$$\n\n| Periods | Future value factor (0.5% per month) |\n|---|---|\n| 12 | 12.3356 |\n| 24 | 25.4320 |\n| 60 | 69.7700 |\n\n(These factors are for 6% a year, paid monthly, which is 0.5% per month, with payments at the end of each month.)\n\nThe **interest earned** is the future value minus the total paid in. Comparing the two is the check that the interest has been counted.",
+  "workedExampleMd": "**Mia deposits \\$200 at the end of each month for 1 year into an account paying 6% a year, compounded monthly. Find the future value and the interest earned.**\n\n| Periods | Future value factor (0.5% per month) |\n|---|---|\n| 12 | 12.3356 |\n| 24 | 25.4320 |\n| 60 | 69.7700 |\n\n1. The rate per period is $6\\% \\div 12 = 0.5\\%$ and there are 12 periods.\n2. From the table, the factor is 12.3356.\n3. Future value $= 200 \\times 12.3356 = 2467.12$ dollars.\n4. Total paid in: $200 \\times 12 = 2400$ dollars.\n5. Interest earned: $2467.12 - 2400 = 67.12$ dollars.\n6. **Check:** the future value is more than the total paid in, but not by much, because most payments earned only a few months' interest. ✓\n\n**In class:** have students always write the total paid in next to the future value.",
+  "misconceptionIds": ["mis-annuity-no-interest"],
+  "checkItems": [
+    {
+      "id": "sen-annuity-01-q1",
+      "stemMd": "Using the table (6% a year, compounded monthly), find the future value of \\$300 deposited at the end of each month for 5 years.\n\n| Periods | Future value factor (0.5% per month) |\n|---|---|\n| 12 | 12.3356 |\n| 24 | 25.4320 |\n| 60 | 69.7700 |",
+      "type": "mcq",
+      "options": ["\\$20 931", "\\$18 000", "\\$3700.68"],
+      "answer": "\\$20 931",
+      "feedbackCorrect": "Yes. 5 years is 60 months, so the future value is $300 \\times 69.77 = 20\\,931$ dollars, which includes \\$2931 of interest.",
+      "feedbackIncorrect": "5 years is 60 monthly periods, with a factor of 69.7700. Future value $= 300 \\times 69.77 = 20\\,931$ dollars.",
+      "wrongAnswers": [
+        {
+          "answer": "\\$18 000",
+          "misconceptionId": "mis-annuity-no-interest",
+          "feedback": "\\$18 000 is the total paid in ($300 \\times 60$). Each payment also earns interest, so the future value is $300 \\times 69.77 = 20\\,931$ dollars."
+        },
+        {
+          "answer": "\\$3700.68",
+          "feedback": "That uses the 12-month factor. 5 years is 60 months: $300 \\times 69.77 = 20\\,931$ dollars."
+        }
+      ]
+    },
+    {
+      "id": "sen-annuity-01-q2",
+      "stemMd": "Using the table, how much interest is earned on \\$150 deposited at the end of each month for 2 years?\n\n| Periods | Future value factor (0.5% per month) |\n|---|---|\n| 12 | 12.3356 |\n| 24 | 25.4320 |\n| 60 | 69.7700 |",
+      "type": "mcq",
+      "options": ["\\$214.80", "\\$0", "\\$3814.80"],
+      "answer": "\\$214.80",
+      "feedbackCorrect": "Yes. Future value $= 150 \\times 25.432 = 3814.80$ dollars, and $150 \\times 24 = 3600$ dollars was paid in, so the interest is \\$214.80.",
+      "feedbackIncorrect": "Find the future value ($150 \\times 25.432 = 3814.80$), then subtract the total paid in ($150 \\times 24 = 3600$). The interest is \\$214.80.",
+      "wrongAnswers": [
+        {
+          "answer": "\\$0",
+          "misconceptionId": "mis-annuity-no-interest",
+          "feedback": "The account pays compound interest on each deposit. The future value is \\$3814.80, which is \\$214.80 more than the \\$3600 paid in."
+        },
+        {
+          "answer": "\\$3814.80",
+          "feedback": "\\$3814.80 is the future value. The interest is the part above the \\$3600 paid in: \\$214.80."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Have students build a spreadsheet for a small annuity (say \\$100 a month for 12 months at 0.5% a month), with one row per month showing the balance. Compare the final balance with the table factor method and with the total paid in.",
+  "reflectPrompt": "When your students find a future value, do they compare it with the total paid in? How could you make each payment's interest visible before introducing the factor table?",
+  "reviewedBy": null
+}
