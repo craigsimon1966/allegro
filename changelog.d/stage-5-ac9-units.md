@@ -1,0 +1,1 @@
+- Six Draft units for Year 9 and 10 content in AC v9 that Allegro did not cover yet: measurement error, samples and bias, irrational numbers and approximation, logarithmic scales, misleading graphs and choosing displays, and two-way tables with "and" and "or". Each has a new misconception linked to a wrong answer.

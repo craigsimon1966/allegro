@@ -1,0 +1,66 @@
+{
+  "id": "sec-error-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Measurement error: half the smallest unit",
+  "domain": "CK",
+  "tags": ["measurement.solids"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9", "10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9M04", "AC9M10M04"],
+    "nsw": []
+  },
+  "aitslStandards": [],
+  "hook": "Ask a Year 9 class where the true length of a pencil measured as 8 cm, to the nearest centimetre, could be. Many say between 7 and 9 cm. A number line showing what rounds to 8 fixes it, and makes the absolute error half a unit.",
+  "coreIdeaMd": "Every measurement is an estimate. A measurement rounded to the nearest unit could be up to **half a unit** away from the true value.\n\n- The **absolute error** is half the smallest unit of measurement. For 13 cm to the nearest cm, it is 0.5 cm.\n- The **limits** of accuracy are the measurement minus and plus the absolute error: 12.5 cm to 13.5 cm.\n- The **relative error** compares the error with the measurement: $\\frac{\\text{absolute error}}{\\text{measurement}}$. As a **percentage error**, multiply by 100%.\n\nA **number line** shows the limits: every value between them rounds to the measurement.",
+  "workedExampleMd": "**A rod is measured as 13 cm, to the nearest centimetre. Find the limits of accuracy and the percentage error.**\n\n```visual\n{\"type\": \"number_line\", \"min\": 12, \"max\": 14, \"step\": 0.5, \"points\": [{\"value\": 12.5, \"label\": \"lower\"}, {\"value\": 13, \"label\": \"13 cm\"}, {\"value\": 13.5, \"label\": \"upper\"}]}\n```\n\n1. Smallest unit: 1 cm. Absolute error: half of 1 cm, which is 0.5 cm.\n2. Limits: $13 - 0.5 = 12.5$ cm to $13 + 0.5 = 13.5$ cm. Any length in between rounds to 13 cm.\n3. Percentage error: $\\frac{0.5}{13} \\times 100\\% \\approx 3.8\\%$.\n\n**In class:** ask what 12.4 cm and 13.6 cm round to. Neither rounds to 13, so they are outside the limits.",
+  "misconceptionIds": ["mis-error-full-unit"],
+  "checkItems": [
+    {
+      "id": "sec-error-01-q1",
+      "stemMd": "A pencil is measured as 8 cm, to the nearest centimetre. Between which values does its true length lie?\n\n```visual\n{\"type\": \"number_line\", \"min\": 6, \"max\": 10, \"step\": 1, \"points\": [{\"value\": 8, \"label\": \"8 cm\"}]}\n```",
+      "type": "mcq",
+      "options": ["7.5 cm and 8.5 cm", "7 cm and 9 cm", "8 cm and 9 cm"],
+      "answer": "7.5 cm and 8.5 cm",
+      "feedbackCorrect": "Yes. The absolute error is half of 1 cm, so the limits are $8 - 0.5$ and $8 + 0.5$.",
+      "feedbackIncorrect": "Anything from 7.5 cm up to 8.5 cm rounds to 8 cm, so those are the limits.",
+      "wrongAnswers": [
+        {
+          "answer": "7 cm and 9 cm",
+          "misconceptionId": "mis-error-full-unit",
+          "feedback": "That goes a whole centimetre each way. 8.7 cm would round to 9 cm, not 8 cm. The error is half a unit: 7.5 cm to 8.5 cm."
+        },
+        {
+          "answer": "8 cm and 9 cm",
+          "feedback": "That only goes up. A pencil of 7.8 cm also rounds to 8 cm, so the limits are 7.5 cm and 8.5 cm."
+        }
+      ]
+    },
+    {
+      "id": "sec-error-01-q2",
+      "stemMd": "A bag of flour is weighed as 250 g, to the nearest 10 g. What is the percentage error?",
+      "type": "mcq",
+      "options": ["2%", "4%", "5%"],
+      "answer": "2%",
+      "feedbackCorrect": "Yes. The absolute error is half of 10 g, which is 5 g, and $\\frac{5}{250} \\times 100\\% = 2\\%$.",
+      "feedbackIncorrect": "The smallest unit is 10 g, so the absolute error is 5 g. $\\frac{5}{250} \\times 100\\% = 2\\%$.",
+      "wrongAnswers": [
+        {
+          "answer": "4%",
+          "misconceptionId": "mis-error-full-unit",
+          "feedback": "That uses the whole 10 g as the error. Rounding to the nearest 10 g allows only half of that, 5 g, so the percentage error is 2%."
+        },
+        {
+          "answer": "5%",
+          "feedback": "5 g is the absolute error. As a percentage of the 250 g measurement, it is $\\frac{5}{250} \\times 100\\% = 2\\%$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give pairs a ruler, a kitchen scale and three objects. They record each measurement with its unit, limits and percentage error, then compare which measurement is most accurate relative to its size.",
+  "reflectPrompt": "Do your students treat measurements as exact? Where in your next practical task could you ask for the limits of accuracy?",
+  "reviewedBy": null
+}

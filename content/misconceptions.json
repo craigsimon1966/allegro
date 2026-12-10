@@ -719,6 +719,54 @@
       "whyItHappens": "Students know an angle of elevation involves looking up, but not where it is measured from. Drawing the picture from words, they put the angle at the top, or measure it from the vertical, which swaps the opposite and adjacent sides.",
       "howToRespond": "Act it out: stand, look straight ahead (horizontal), then raise your eyes to the top of a tall object. The angle swept is the angle of elevation, at the observer's eye, measured up from the horizontal. Always draw the horizontal line first, then the line of sight.",
       "diagnosticQuestion": "From 30 m away, the angle of elevation to the top of a tower is 40°. Draw the triangle and mark where the 40° goes."
+    },
+    {
+      "id": "mis-error-full-unit",
+      "topicTag": "measurement.solids",
+      "studentSays": "It's 8 cm to the nearest centimetre, so the real length is between 7 cm and 9 cm.",
+      "whyItHappens": "Students know a rounded measurement could be out by \"one unit\", so they go a whole unit each way. Rounding to the nearest unit only allows half a unit each way, because anything further would have rounded to a different value.",
+      "howToRespond": "Put the measurement on a number line and ask which values would round to it. Mark the halfway points as the limits: the absolute error is half the smallest unit. Then test a value outside the limits, such as 8.6 cm, and ask what it rounds to.",
+      "diagnosticQuestion": "A mass is 250 g to the nearest 10 g. What are the smallest and largest values it could be?"
+    },
+    {
+      "id": "mis-big-sample-fixes-bias",
+      "topicTag": "statistics.probability",
+      "studentSays": "The online poll had 12 000 votes, so it must represent what Australians think.",
+      "whyItHappens": "Students learn that bigger samples are better, which is true for random samples. They carry it over to any sample, not seeing that a large self-selected or convenience sample repeats the same bias many times over.",
+      "howToRespond": "Separate two questions: how many were asked, and how they were chosen. Compare a random sample of 500 with a voluntary poll of 12 000 on the same question. Ask who is likely to vote in each, and who is missing.",
+      "diagnosticQuestion": "A gaming website asks its visitors how many hours a week teenagers spend gaming, and 8000 reply. Can the average be used for all Australian teenagers? Why?"
+    },
+    {
+      "id": "mis-pi-is-22-7",
+      "topicTag": "number.real",
+      "studentSays": "$\\pi$ is rational, because $\\pi = \\frac{22}{7}$.",
+      "whyItHappens": "Students use $\\frac{22}{7}$ or 3.14 for $\\pi$ in many calculations and are rarely told these are only approximations. A calculator also shows a finite decimal for $\\pi$ and $\\sqrt{2}$, so every number seems to have an exact decimal or fraction.",
+      "howToRespond": "Compare $\\frac{22}{7} = 3.142857\\ldots$ with $\\pi = 3.141592\\ldots$ digit by digit: they differ from the third decimal place. Keep exact forms ($\\pi$, $\\sqrt{2}$) until the last step, and round only once.",
+      "diagnosticQuestion": "Is $\\frac{22}{7}$ equal to $\\pi$? Compare their first four decimal places."
+    },
+    {
+      "id": "mis-log-scale-linear",
+      "topicTag": "number.real",
+      "studentSays": "A magnitude 7 earthquake is only a bit stronger than a magnitude 5, since 7 is just 2 more.",
+      "whyItHappens": "Students read every scale as linear, where equal steps mean equal amounts added. On a logarithmic scale, each step multiplies by the same factor (10 for the Richter and pH scales), so a small difference in the number is a big difference in the quantity.",
+      "howToRespond": "Draw the scale with the actual amounts underneath (1, 10, 100, 1000). Have students say \"each step is times 10\" and turn differences into multipliers: 2 steps is $10 \\times 10 = 100$ times.",
+      "diagnosticQuestion": "Earthquake A has magnitude 4 and earthquake B has magnitude 6. How many times larger is B's wave amplitude?"
+    },
+    {
+      "id": "mis-truncated-axis",
+      "topicTag": "statistics.probability",
+      "studentSays": "Company B's column is twice as tall, so B sold twice as many.",
+      "whyItHappens": "Students compare column heights by eye, as they would on a graph that starts at zero. When the vertical axis starts higher, the heights exaggerate differences, and advertisers and news graphics use this to make a point.",
+      "howToRespond": "Before comparing, have students read the lowest value on the vertical axis. Redraw the same data with the axis starting at zero and compare the impressions. Then compare the actual values, not the heights.",
+      "diagnosticQuestion": "A column graph's vertical axis starts at 80. Column A reaches 90 and column B reaches 100. How many times more is B than A?"
+    },
+    {
+      "id": "mis-or-double-count",
+      "topicTag": "statistics.probability",
+      "studentSays": "36 play sport and 23 play music, so $P(\\text{sport or music}) = \\frac{36 + 23}{60}$.",
+      "whyItHappens": "Adding works when two events can't happen together, so students add the two totals. Students who do both are in both totals, so they are counted twice. The answer is often still less than 1, so it doesn't look wrong.",
+      "howToRespond": "Shade the cells of the two-way table that count for \"sport or music\" and count each cell once. Compare with adding the two totals: the difference is exactly the \"both\" cell. Then show $P(A \\text{ or } B) = P(A) + P(B) - P(A \\text{ and } B)$ as a check.",
+      "diagnosticQuestion": "In a class of 30, 18 have a dog, 12 have a cat and 5 have both. How many have a dog or a cat?"
     }
   ]
 }

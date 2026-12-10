@@ -1,0 +1,66 @@
+{
+  "id": "sec-display-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Graphs that mislead: check the axis",
+  "domain": "CK",
+  "tags": ["statistics.probability"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9ST02", "AC9M9ST04"],
+    "nsw": ["MA5-DAT-C-01"],
+    "wa": ["Year 9 Probability and statistics"]
+  },
+  "aitslStandards": [],
+  "hook": "Show a Year 9 class two column graphs of the same sales figures, one with the vertical axis starting at zero and one starting at 80. Asked which company is doing better, they give different answers for each, even though the numbers are the same.",
+  "coreIdeaMd": "A graph's design can change the impression it gives, even when the data are correct.\n\n- A **truncated axis** starts above zero. Column heights then exaggerate differences: a column twice as tall does not mean twice as much.\n- **Uneven scales**, **3D effects** and **pictures of different sizes** also distort comparisons.\n\n**Choosing a display** depends on the data:\n\n- Categories: column graph or (for parts of a whole) a pie chart.\n- One set of numerical data: histogram, dot plot or stem-and-leaf plot.\n- Comparing two sets of numerical data: back-to-back stem-and-leaf plot or parallel box plots.\n- Change over time: line graph.\n\nAlways read the axes and their labels before reading the shape.",
+  "workedExampleMd": "**A column graph shows Company A's sales as 90 thousand and Company B's as 100 thousand. The vertical axis starts at 80 thousand. B's column looks twice as tall as A's. Did B sell twice as much?**\n\n1. **Read the axis:** it starts at 80, not 0.\n2. **Column heights above 80:** A is $90 - 80 = 10$ and B is $100 - 80 = 20$. That is why B looks twice as tall.\n3. **Actual values:** $\\frac{100}{90} \\approx 1.11$, so B sold about 11% more than A, not twice as much.\n4. **Fair display:** start the axis at zero, or mark the break clearly.\n\n**In class:** have students redraw a truncated graph with the axis from zero and describe how the impression changes.",
+  "misconceptionIds": ["mis-truncated-axis"],
+  "checkItems": [
+    {
+      "id": "sec-display-01-q1",
+      "stemMd": "A column graph's vertical axis starts at 40. Shop X's column reaches 45 and Shop Y's reaches 60, so Y's column looks 4 times as tall. How many times more did Y sell than X?",
+      "type": "mcq",
+      "options": ["About 1.3 times", "4 times", "15 times"],
+      "answer": "About 1.3 times",
+      "feedbackCorrect": "Yes. $\\frac{60}{45} \\approx 1.3$. The axis starts at 40, so the heights exaggerate the difference.",
+      "feedbackIncorrect": "Compare the values, not the heights: $\\frac{60}{45} \\approx 1.3$ times.",
+      "wrongAnswers": [
+        {
+          "answer": "4 times",
+          "misconceptionId": "mis-truncated-axis",
+          "feedback": "That compares the heights above 40 (20 and 5). The actual values are 60 and 45, so Y sold about 1.3 times as much."
+        },
+        {
+          "answer": "15 times",
+          "feedback": "15 is the difference, $60 - 45$. As a multiple, $\\frac{60}{45} \\approx 1.3$ times."
+        }
+      ]
+    },
+    {
+      "id": "sec-display-01-q2",
+      "stemMd": "A teacher wants to compare the heights of students in two Year 9 classes. Which display suits this best?",
+      "type": "mcq",
+      "options": ["Parallel box plots", "A pie chart", "A line graph"],
+      "answer": "Parallel box plots",
+      "feedbackCorrect": "Yes. Parallel box plots compare the centre and spread of two sets of numerical data on one scale.",
+      "feedbackIncorrect": "Two sets of numerical data are compared best with parallel box plots (or a back-to-back stem-and-leaf plot).",
+      "wrongAnswers": [
+        {
+          "answer": "A pie chart",
+          "feedback": "A pie chart shows parts of a whole for categories. Heights are numerical, and there are two sets to compare."
+        },
+        {
+          "answer": "A line graph",
+          "feedback": "A line graph shows change over time. Here two sets of heights are being compared, so parallel box plots suit best."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Collect two or three misleading graphs from news sites or advertisements. Groups find what makes each misleading, then redraw one fairly and present the before and after.",
+  "reflectPrompt": "Do your students read the axes before the shape of a graph? Where could they find misleading graphs in their own lives?",
+  "reviewedBy": null
+}

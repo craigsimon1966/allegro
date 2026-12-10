@@ -1,0 +1,74 @@
+{
+  "id": "sec-sample-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Samples: how they're chosen matters more than size",
+  "domain": "CK",
+  "tags": ["statistics.probability"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9", "10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9ST01", "AC9M9ST02", "AC9M10ST01"],
+    "nsw": [],
+    "wa": ["Year 9 Probability and statistics", "Year 10 Probability and statistics"]
+  },
+  "aitslStandards": [],
+  "hook": "Show a Year 9 class a news story based on an online poll of 12 000 readers and ask if it represents all Australians. Most say yes: 12 000 is a lot. The question that matters is who chose to vote.",
+  "coreIdeaMd": "A **sample** is the part of a **population** that is surveyed. We use the sample to estimate something about the whole population, such as a mean or median.\n\nA sample is **representative** only if every member of the population had a fair chance of being chosen. In a **random sample**, they did. In a **self-selected** sample (people choose to reply) or a **convenience** sample (whoever is easiest to reach), some groups are over-represented. This is **bias**.\n\nA **larger** sample reduces random variation, but it does not remove bias: a biased method gives the same wrong answer, more confidently.\n\nWhen reading a media report, ask: who was asked, how were they chosen, and how many replied?",
+  "workedExampleMd": "**A fitness app reports that \"Australians walk an average of 9500 steps a day\", based on data from 40 000 of its users. Is this a good estimate for all Australians?**\n\n1. **Population:** all Australians. **Sample:** people who use the fitness app.\n2. **How chosen:** self-selected. People who install a fitness app are likely to be more active than average.\n3. **Size:** 40 000 is large, so the estimate is stable for app users. But every extra user adds the same bias.\n4. **Conclusion:** it probably overestimates steps for all Australians. A random sample of a few thousand Australians would be better.\n\n**In class:** for each media claim, have students fill in three boxes: who, how chosen, how many.",
+  "misconceptionIds": ["mis-big-sample-fixes-bias"],
+  "checkItems": [
+    {
+      "id": "sec-sample-01-q1",
+      "stemMd": "A school of 800 students wants to estimate how long its students spend on homework each night. Which sample is best?",
+      "type": "mcq",
+      "options": [
+        "40 students chosen at random from the school roll",
+        "The 30 students in the homework club",
+        "The first 60 students who reply to an email"
+      ],
+      "answer": "40 students chosen at random from the school roll",
+      "feedbackCorrect": "Yes. Every student had the same chance of being chosen, so the sample should be representative.",
+      "feedbackIncorrect": "Choose a random sample: 40 students from the roll. The other samples over-represent particular groups.",
+      "wrongAnswers": [
+        {
+          "answer": "The 30 students in the homework club",
+          "feedback": "Homework club members probably do more homework than most students, so this sample is biased."
+        },
+        {
+          "answer": "The first 60 students who reply to an email",
+          "feedback": "That sample is self-selected: keen students are more likely to reply quickly. A random sample from the roll is better."
+        }
+      ]
+    },
+    {
+      "id": "sec-sample-01-q2",
+      "stemMd": "A news website runs a poll on whether school holidays should be longer. 12 000 readers vote and 81% say yes. Does this show that 81% of Australians want longer holidays?",
+      "type": "mcq",
+      "options": [
+        "No, the voters chose themselves, so the sample may be biased",
+        "Yes, 12 000 votes is a very large sample",
+        "Yes, because more than half said yes"
+      ],
+      "answer": "No, the voters chose themselves, so the sample may be biased",
+      "feedbackCorrect": "Yes. Readers who care about the issue are more likely to vote, and the site's readers may not be typical. Size doesn't fix that.",
+      "feedbackIncorrect": "The poll is self-selected, so it may be biased however many people vote.",
+      "wrongAnswers": [
+        {
+          "answer": "Yes, 12 000 votes is a very large sample",
+          "misconceptionId": "mis-big-sample-fixes-bias",
+          "feedback": "A large sample reduces random variation, not bias. People who chose to vote, on one website, may not represent all Australians."
+        },
+        {
+          "answer": "Yes, because more than half said yes",
+          "feedback": "The result is only as good as the sample. A self-selected poll can't tell us what all Australians think."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Bring in two or three real media reports based on surveys. Groups identify the population, the sample, how it was chosen and its size, then rate how far they would trust the claim and why.",
+  "reflectPrompt": "Do your students judge a survey by its size or by how the sample was chosen? Which current news story could you use to test this?",
+  "reviewedBy": null
+}
