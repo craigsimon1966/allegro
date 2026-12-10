@@ -176,7 +176,10 @@
         "sec-elev-01",
         "sec-arearule-01",
         "sec-congruent-01",
-        "sec-circle-01"
+        "sec-circle-01",
+        "sec-algfrac-01",
+        "sec-negindex-01",
+        "sec-poly-01"
       ]
     },
     {
@@ -195,7 +198,9 @@
         "sec-display-01",
         "sec-relfreq-01",
         "sec-sphere-01",
-        "sec-pyramid-01"
+        "sec-pyramid-01",
+        "sec-surd-01",
+        "sec-loglaw-01"
       ]
     },
     {

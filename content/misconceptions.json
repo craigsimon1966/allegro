@@ -807,6 +807,46 @@
       "whyItHappens": "Students remember that the two angles are linked by the same arc and assume linked means equal. The centre is closer to the arc, so the angle there opens wider: it is double.",
       "howToRespond": "Use dynamic geometry: drag the point on the circumference and watch the angle stay the same while the centre angle stays exactly double. Have students state the theorem in full: \"The angle at the centre is twice the angle at the circumference standing on the same arc.\"",
       "diagnosticQuestion": "The angle at the centre standing on arc AB is 110°. What is the angle at the circumference standing on the same arc?"
+    },
+    {
+      "id": "mis-cancel-terms",
+      "topicTag": "algebra.techniques",
+      "studentSays": "$\\frac{4x + 8}{4} = x + 8$, because the 4s cancel.",
+      "whyItHappens": "Cancelling looks like crossing out matching numbers, so students cross out a 4 wherever they see one. Only a common factor of the whole numerator and the whole denominator can be divided out; a term inside a sum can't.",
+      "howToRespond": "Factorise first, then cancel: $\\frac{4x + 8}{4} = \\frac{4(x + 2)}{4} = x + 2$. Check by substituting a value: with $x = 3$, $\\frac{20}{4} = 5$, but $3 + 8 = 11$.",
+      "diagnosticQuestion": "Simplify $\\frac{6x + 9}{3}$. Then check your answer with $x = 2$."
+    },
+    {
+      "id": "mis-negative-index-coefficient",
+      "topicTag": "algebra.techniques",
+      "studentSays": "$4a^{-2} = \\frac{1}{4a^2}$",
+      "whyItHappens": "Students learn that a negative index means \"one over\", and apply it to the whole term. The index belongs only to the base it is attached to, so the 4 stays in the numerator.",
+      "howToRespond": "Rewrite with brackets and a multiplication sign: $4a^{-2} = 4 \\times a^{-2} = 4 \\times \\frac{1}{a^2} = \\frac{4}{a^2}$. Contrast with $(4a)^{-2} = \\frac{1}{16a^2}$, where the index applies to the bracket.",
+      "diagnosticQuestion": "Write $3x^{-1}$ and $(3x)^{-1}$ with positive indices. Are they equal?"
+    },
+    {
+      "id": "mis-surd-add-under-root",
+      "topicTag": "number.real",
+      "studentSays": "$\\sqrt{8} + \\sqrt{18} = \\sqrt{26}$",
+      "whyItHappens": "Adding under one root sign looks like collecting like terms, and it mirrors rules that do work, such as $\\sqrt{a} \\times \\sqrt{b} = \\sqrt{ab}$. Addition doesn't behave that way: $\\sqrt{9} + \\sqrt{16} = 7$, but $\\sqrt{25} = 5$.",
+      "howToRespond": "Test with perfect squares first: $\\sqrt{9} + \\sqrt{16} = 3 + 4 = 7$, not $\\sqrt{25} = 5$. Then treat surds like algebra: simplify each one, and add only like surds, as in $2\\sqrt{2} + 3\\sqrt{2} = 5\\sqrt{2}$, just as $2x + 3x = 5x$.",
+      "diagnosticQuestion": "Is $\\sqrt{36} + \\sqrt{64}$ equal to $\\sqrt{100}$? Work out both."
+    },
+    {
+      "id": "mis-log-of-sum",
+      "topicTag": "number.real",
+      "studentSays": "$\\log_3 9 + \\log_3 27 = \\log_3 36$",
+      "whyItHappens": "Students see two logs with the same base being added and combine what is inside the same way. The law $\\log a + \\log b = \\log ab$ comes from adding indices when multiplying powers, so adding logs means multiplying, not adding, the numbers inside.",
+      "howToRespond": "Work out each log as an index first: $\\log_3 9 = 2$ and $\\log_3 27 = 3$, so the sum is 5. Then show $3^5 = 243 = 9 \\times 27$, linking the log law to the index law $3^2 \\times 3^3 = 3^5$.",
+      "diagnosticQuestion": "Evaluate $\\log_2 4 + \\log_2 8$. Is it $\\log_2 12$ or $\\log_2 32$?"
+    },
+    {
+      "id": "mis-factor-theorem-sign",
+      "topicTag": "algebra.non-linear",
+      "studentSays": "$P(2) = 0$, so $(x + 2)$ is a factor.",
+      "whyItHappens": "Students link the number 2 with the factor and write the sign they see. The factor theorem says $P(a) = 0$ means $(x - a)$ is a factor, because $x - a$ is zero when $x = a$.",
+      "howToRespond": "Ask: what value of $x$ makes the factor equal zero? $(x - 2) = 0$ when $x = 2$. Have students check every factor they write by substituting the value back in.",
+      "diagnosticQuestion": "$P(-3) = 0$ for a polynomial $P(x)$. Write the factor this gives you."
     }
   ]
 }

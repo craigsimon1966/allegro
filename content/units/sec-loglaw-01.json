@@ -1,0 +1,71 @@
+{
+  "id": "sec-loglaw-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Log laws: adding logs means multiplying",
+  "domain": "CK",
+  "tags": ["number.real"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": [],
+    "nsw": ["MA5-LOG-P-01"]
+  },
+  "aitslStandards": [],
+  "hook": "Shown $\\log_3 9 + \\log_3 27$, students often write $\\log_3 36$. It looks like adding like terms. Working out each log as an index first gives 2 + 3 = 5, and $3^5 = 243$, which is $9 \\times 27$, not $9 + 27$.",
+  "coreIdeaMd": "A **logarithm** is an index: $\\log_a x = n$ means $a^n = x$. For example, $\\log_2 8 = 3$ because $2^3 = 8$.\n\nThe log laws come from the index laws:\n\n- $\\log_a x + \\log_a y = \\log_a (xy)$ (multiplying powers adds the indices).\n- $\\log_a x - \\log_a y = \\log_a \\left(\\frac{x}{y}\\right)$.\n- $\\log_a (x^n) = n \\log_a x$.\n\nThere is **no** law for $\\log_a (x + y)$. Adding logs multiplies the numbers inside.",
+  "workedExampleMd": "**Evaluate $\\log_2 4 + \\log_2 8$.**\n\n1. $\\log_2 4 = 2$, because $2^2 = 4$.\n2. $\\log_2 8 = 3$, because $2^3 = 8$.\n3. Sum: $2 + 3 = 5$.\n4. **With the law:** $\\log_2 4 + \\log_2 8 = \\log_2 (4 \\times 8) = \\log_2 32 = 5$, because $2^5 = 32$. Both methods agree.\n\n**Not** $\\log_2 12$: $2^3 = 8$ and $2^4 = 16$, so $\\log_2 12$ is between 3 and 4.\n\n**In class:** for each log law, have students write the matching index law beside it.",
+  "misconceptionIds": ["mis-log-of-sum"],
+  "checkItems": [
+    {
+      "id": "sec-loglaw-01-q1",
+      "stemMd": "Evaluate $\\log_3 9 + \\log_3 27$.",
+      "type": "mcq",
+      "options": ["5", "$\\log_3 36$", "6"],
+      "answer": "5",
+      "feedbackCorrect": "Yes. $\\log_3 9 = 2$ and $\\log_3 27 = 3$, so the sum is 5. Also $\\log_3 (9 \\times 27) = \\log_3 243 = 5$.",
+      "feedbackIncorrect": "Work out each log: $\\log_3 9 = 2$ and $\\log_3 27 = 3$. The sum is 5.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\log_3 36$",
+          "misconceptionId": "mis-log-of-sum",
+          "feedback": "Adding logs multiplies the numbers inside: $\\log_3 (9 \\times 27) = \\log_3 243 = 5$, not $\\log_3 36$."
+        },
+        {
+          "answer": "6",
+          "feedback": "That multiplies 2 and 3. The logs are added: $2 + 3 = 5$."
+        }
+      ]
+    },
+    {
+      "id": "sec-loglaw-01-q2",
+      "stemMd": "Which statement is true?",
+      "type": "mcq",
+      "options": [
+        "$\\log 2 + \\log 5 = \\log 10$",
+        "$\\log 2 + \\log 5 = \\log 7$",
+        "$\\log (2 + 5) = \\log 2 + \\log 5$"
+      ],
+      "answer": "$\\log 2 + \\log 5 = \\log 10$",
+      "feedbackCorrect": "Yes. Adding logs multiplies the numbers inside: $2 \\times 5 = 10$.",
+      "feedbackIncorrect": "$\\log x + \\log y = \\log (xy)$, so $\\log 2 + \\log 5 = \\log 10$.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\log 2 + \\log 5 = \\log 7$",
+          "misconceptionId": "mis-log-of-sum",
+          "feedback": "Adding logs multiplies the numbers inside, so $\\log 2 + \\log 5 = \\log 10$, not $\\log 7$."
+        },
+        {
+          "answer": "$\\log (2 + 5) = \\log 2 + \\log 5$",
+          "misconceptionId": "mis-log-of-sum",
+          "feedback": "There is no law for the log of a sum. $\\log 2 + \\log 5 = \\log 10$, which is not $\\log 7$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Pairs build a table of powers of 2 (from $2^0$ to $2^{10}$). They use it to check log statements, such as $\\log_2 8 + \\log_2 16 = \\log_2 128$, and to find counterexamples to wrong ones.",
+  "reflectPrompt": "Do your students see logs as indices? How could linking each log law to an index law help them remember?",
+  "reviewedBy": null
+}
