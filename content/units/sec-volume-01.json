@@ -1,0 +1,65 @@
+{
+  "id": "sec-volume-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Volume of cylinders: radius, not diameter",
+  "domain": "CK",
+  "tags": ["measurement.solids"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9", "10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9M01", "AC9M10M01"],
+    "nsw": ["MA5-VOL-C-01"]
+  },
+  "aitslStandards": [],
+  "hook": "Give a Year 9 class a can that is 10 cm across and many put 10 into $\\pi r^2 h$. The answer is four times too big, and it looks perfectly reasonable on a calculator. Marking the radius on the drawing first stops it.",
+  "coreIdeaMd": "The **volume** of a right prism or cylinder is the area of its end (its **cross-section**) times its length or height: $V = Ah$.\n\nFor a **cylinder**, the end is a circle, so $V = \\pi r^2 h$, where $r$ is the **radius** (centre to edge), half the **diameter** (edge to edge through the centre).\n\nBecause the radius is squared, using the diameter by mistake makes the volume 4 times too big.\n\nA **composite solid** is made of simpler solids. Find the volume of each part and add them (or subtract a part that is cut out).",
+  "workedExampleMd": "**Find the volume of this cylinder, to one decimal place.**\n\n```visual\n{\"type\": \"solid\", \"shape\": \"cylinder\", \"size\": [4, 9], \"labels\": [\"4 cm\", \"9 cm\"]}\n```\n\n1. Mark the radius: $r = 4$ cm (the line from the centre). The height is $h = 9$ cm.\n2. Area of the end: $A = \\pi \\times 4^2 = 16\\pi$ cm².\n3. $V = 16\\pi \\times 9 = 144\\pi \\approx 452.4$ cm³.\n\n**If the question gives the diameter**, halve it first and write $r = \\ldots$ on its own line before substituting.\n\n**In class:** ask students to say \"radius\" or \"diameter\" aloud for each length given before they write the formula.",
+  "misconceptionIds": ["mis-cyl-diameter-as-radius"],
+  "checkItems": [
+    {
+      "id": "sec-volume-01-q1",
+      "stemMd": "A cylinder has a **diameter** of 10 cm and a height of 7 cm. Find its volume, to one decimal place.\n\n```visual\n{\"type\": \"solid\", \"shape\": \"cylinder\", \"size\": [5, 7], \"labels\": [\"\", \"7 cm\"]}\n```",
+      "type": "mcq",
+      "options": ["549.8 cm³", "2199.1 cm³", "219.9 cm³"],
+      "answer": "549.8 cm³",
+      "feedbackCorrect": "Yes. $r = 5$ cm, so $V = \\pi \\times 5^2 \\times 7 = 175\\pi \\approx 549.8$ cm³.",
+      "feedbackIncorrect": "Halve the diameter first: $r = 5$ cm. Then $V = \\pi \\times 5^2 \\times 7 \\approx 549.8$ cm³.",
+      "wrongAnswers": [
+        {
+          "answer": "2199.1 cm³",
+          "misconceptionId": "mis-cyl-diameter-as-radius",
+          "feedback": "That uses 10 as the radius. The radius is half the diameter, 5 cm, so $V = \\pi \\times 5^2 \\times 7 \\approx 549.8$ cm³."
+        },
+        {
+          "answer": "219.9 cm³",
+          "feedback": "$2\\pi \\times 5 \\times 7 \\approx 219.9$ is the curved surface area, not the volume. The volume uses the area of the circle: $\\pi \\times 5^2 \\times 7 \\approx 549.8$ cm³."
+        }
+      ]
+    },
+    {
+      "id": "sec-volume-01-q2",
+      "stemMd": "A water trough is a triangular prism. Each end is a triangle with base 5 m and height 4 m, and the trough is 9 m long. Find its volume.",
+      "type": "mcq",
+      "options": ["90 m³", "180 m³", "10 m³"],
+      "answer": "90 m³",
+      "feedbackCorrect": "Yes. $A = \\frac{1}{2} \\times 5 \\times 4 = 10$ m², so $V = 10 \\times 9 = 90$ m³.",
+      "feedbackIncorrect": "Find the area of the triangle end first, $\\frac{1}{2} \\times 5 \\times 4 = 10$ m², then multiply by the length: 90 m³.",
+      "wrongAnswers": [
+        {
+          "answer": "180 m³",
+          "feedback": "That multiplies $5 \\times 4 \\times 9$ without the $\\frac{1}{2}$. The end is a triangle, so its area is $\\frac{1}{2} \\times 5 \\times 4 = 10$ m², and $V = 90$ m³."
+        },
+        {
+          "answer": "10 m³",
+          "feedback": "10 m² is the area of one end. Multiply by the 9 m length to get the volume: 90 m³."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Hand out cans of different sizes and rulers. Students measure the diameter, write $r = \\ldots$ on its own line, and calculate the volume. Compare with the volume printed on the label (1 mL = 1 cm³).",
+  "reflectPrompt": "How do your students decide which length is the radius? Where in your next lesson could a diameter catch them out?",
+  "reviewedBy": null
+}

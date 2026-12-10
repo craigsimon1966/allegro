@@ -1,0 +1,67 @@
+{
+  "id": "sec-interest-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Simple interest: time in years",
+  "domain": "CK",
+  "tags": ["number.financial"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9A05"],
+    "nsw": ["MA5-FIN-C-01"],
+    "vic": ["VC2M9A06"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask Year 9 students for the interest on a loan over 18 months at 5% a year and many multiply by 18. The answer is nearly as big as the loan, and they write it down anyway. Matching the units of rate and time fixes it.",
+  "coreIdeaMd": "**Simple interest** is interest paid only on the original amount (the **principal**), the same amount every year.\n\nIn words: interest = principal × rate per year × number of years. In notation, $I = Prn$, where $P$ is the principal, $r$ is the rate per year as a decimal and $n$ is the time **in years**.\n\nThe units must match: a rate **per year** needs a time **in years**. Convert months by dividing by 12 (18 months $= 1.5$ years).\n\nThe total amount at the end is $A = P + I$.",
+  "workedExampleMd": "**\\$2400 is invested at 4% a year simple interest. Find the interest after (a) 3 years, (b) 9 months.**\n\n(a) $P = 2400$, $r = 0.04$, $n = 3$.\n$I = 2400 \\times 0.04 \\times 3 = 288$. Interest: \\$288. Total: \\$2688.\n\n(b) The rate is per year, so convert 9 months to years: $n = \\frac{9}{12} = 0.75$.\n$I = 2400 \\times 0.04 \\times 0.75 = 72$. Interest: \\$72.\n\n**Sense check:** 9 months is less than a year, so the interest must be less than one year's \\$96. It is.\n\n**In class:** have students write the unit beside each value ($r$ per year, $n$ in years) before multiplying.",
+  "misconceptionIds": ["mis-si-months-as-years"],
+  "checkItems": [
+    {
+      "id": "sec-interest-01-q1",
+      "stemMd": "\\$4000 is borrowed at 5% a year simple interest for 18 months. How much interest is charged?",
+      "type": "mcq",
+      "options": ["\\$300", "\\$3600", "\\$4300"],
+      "answer": "\\$300",
+      "feedbackCorrect": "Yes. $n = \\frac{18}{12} = 1.5$, so $I = 4000 \\times 0.05 \\times 1.5 = 300$.",
+      "feedbackIncorrect": "The rate is per year, so $n = 1.5$ years. $I = 4000 \\times 0.05 \\times 1.5 = \\$300$.",
+      "wrongAnswers": [
+        {
+          "answer": "\\$3600",
+          "misconceptionId": "mis-si-months-as-years",
+          "feedback": "That uses 18 as the number of years. 18 months is 1.5 years, so $I = 4000 \\times 0.05 \\times 1.5 = \\$300$."
+        },
+        {
+          "answer": "\\$4300",
+          "feedback": "\\$4300 is the total owed, principal plus interest. The interest alone is \\$300."
+        }
+      ]
+    },
+    {
+      "id": "sec-interest-01-q2",
+      "stemMd": "A rate is 6% a year. What value of $n$ do you use for 30 months?",
+      "type": "mcq",
+      "options": ["2.5", "30", "0.3"],
+      "answer": "2.5",
+      "feedbackCorrect": "Yes. $30 \\div 12 = 2.5$ years, which matches a rate per year.",
+      "feedbackIncorrect": "The rate is per year, so $n$ is in years: $30 \\div 12 = 2.5$.",
+      "wrongAnswers": [
+        {
+          "answer": "30",
+          "misconceptionId": "mis-si-months-as-years",
+          "feedback": "30 is the number of months. The rate is per year, so convert: $30 \\div 12 = 2.5$ years."
+        },
+        {
+          "answer": "0.3",
+          "feedback": "That divides by 100 instead of 12. There are 12 months in a year, so $n = 30 \\div 12 = 2.5$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give pairs three loans with times in weeks, months and years. Before calculating, they write $n$ in years for each and estimate whether the interest will be more or less than one year's interest.",
+  "reflectPrompt": "Do your students check whether an interest answer is sensible? Which real loan or savings context could you use next lesson?",
+  "reviewedBy": null
+}

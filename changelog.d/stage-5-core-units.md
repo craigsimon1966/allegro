@@ -1,0 +1,2 @@
+- Six Draft units for the NSW Stage 5 Core outcomes Allegro did not cover yet: surface area of prisms, volume of cylinders, scatterplots and association, three-step equations with a fraction, simple interest, and angles of elevation. Each has a new misconception linked to a wrong answer.
+- New module "Years 9 and 10: measurement, money and data".

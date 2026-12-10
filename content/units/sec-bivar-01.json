@@ -1,0 +1,71 @@
+{
+  "id": "sec-bivar-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Scatterplots: association is not cause",
+  "domain": "CK",
+  "tags": ["statistics.probability"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M10ST03"],
+    "nsw": ["MA5-DAT-C-02"],
+    "vic": ["VC2M10ST02"],
+    "wa": ["Year 10 Probability and statistics"]
+  },
+  "aitslStandards": [],
+  "hook": "Show a Year 10 class a scatterplot of ice cream sales against sunburn cases and ask what it tells us. Someone will say ice cream causes sunburn, and the class laughs. Then show one about screen time and test results and the same reasoning goes unchallenged.",
+  "coreIdeaMd": "**Bivariate data** pairs two numerical variables for each item, such as the temperature and ice cream sales on each day. A **scatterplot** shows each pair as a point.\n\nDescribe the **association** (how the variables move together) in three parts:\n\n- **Direction**: positive (both increase together) or negative (one increases as the other decreases).\n- **Strength**: strong (points close to a line) or weak (widely scattered).\n- **Form**: linear (along a straight line) or not.\n\nAn association does **not** show that one variable causes the other. A third variable, such as hot weather, can drive both. Only a controlled experiment can show cause.",
+  "workedExampleMd": "**Describe the association in this scatterplot of a shop's daily ice cream sales (Sales) against the day's top temperature (°C).**\n\n```visual\n{\"type\": \"graph\", \"xMin\": 15, \"xMax\": 40, \"yMin\": 0, \"yMax\": 40, \"xLabel\": \"°C\", \"yLabel\": \"Sales\", \"points\": [{\"x\": 18, \"y\": 8}, {\"x\": 20, \"y\": 11}, {\"x\": 21, \"y\": 12}, {\"x\": 23, \"y\": 15}, {\"x\": 25, \"y\": 17}, {\"x\": 27, \"y\": 22}, {\"x\": 29, \"y\": 24}, {\"x\": 31, \"y\": 29}, {\"x\": 33, \"y\": 31}, {\"x\": 35, \"y\": 36}]}\n```\n\n1. **Direction**: as temperature increases, sales increase. Positive.\n2. **Strength**: the points lie close to a straight line. Strong.\n3. **Form**: linear.\n\nSo there is a **strong, positive, linear** association between top temperature and ice cream sales.\n\n**Cause?** Here hot weather plausibly makes people buy ice cream, but the graph alone can't prove it. Sunburn cases would show the same pattern against ice cream sales, and neither causes the other: both rise on hot days.\n\n**In class:** for every scatterplot, ask \"What else could explain this?\" before anyone says \"causes\".",
+  "misconceptionIds": ["mis-correlation-causation"],
+  "checkItems": [
+    {
+      "id": "sec-bivar-01-q1",
+      "stemMd": "Describe the association between a used car's age (in years) and its price (in thousands of dollars).\n\n```visual\n{\"type\": \"graph\", \"xMin\": 0, \"xMax\": 14, \"yMin\": 0, \"yMax\": 40, \"xLabel\": \"Age\", \"yLabel\": \"$1000s\", \"points\": [{\"x\": 1, \"y\": 36}, {\"x\": 2, \"y\": 33}, {\"x\": 3, \"y\": 30}, {\"x\": 4, \"y\": 26}, {\"x\": 5, \"y\": 24}, {\"x\": 6, \"y\": 21}, {\"x\": 7, \"y\": 17}, {\"x\": 8, \"y\": 15}, {\"x\": 10, \"y\": 10}, {\"x\": 12, \"y\": 6}]}\n```",
+      "type": "mcq",
+      "options": ["Strong, negative, linear", "Strong, positive, linear", "No association"],
+      "answer": "Strong, negative, linear",
+      "feedbackCorrect": "Yes. Price falls as age increases (negative), and the points lie close to a straight line (strong, linear).",
+      "feedbackIncorrect": "As age increases, price decreases, so the direction is negative. The points are close to a line, so it is strong and linear.",
+      "wrongAnswers": [
+        {
+          "answer": "Strong, positive, linear",
+          "feedback": "The points go down from left to right: older cars cost less. That is a negative association."
+        },
+        {
+          "answer": "No association",
+          "feedback": "The points follow a clear downward line, so there is a strong association. No association would look like a random cloud."
+        }
+      ]
+    },
+    {
+      "id": "sec-bivar-01-q2",
+      "stemMd": "Across 20 towns, those with more swimming pools have more drownings each year. What can you conclude?",
+      "type": "mcq",
+      "options": [
+        "There is a positive association; a third variable, such as population, may explain it",
+        "Building more pools causes more drownings",
+        "There is no link between pools and drownings"
+      ],
+      "answer": "There is a positive association; a third variable, such as population, may explain it",
+      "feedbackCorrect": "Yes. The data show the variables increase together, but bigger towns have both more pools and more swimmers. The data can't show cause.",
+      "feedbackIncorrect": "The data show a positive association only. Bigger towns have more pools and more people, so population is a likely third variable.",
+      "wrongAnswers": [
+        {
+          "answer": "Building more pools causes more drownings",
+          "misconceptionId": "mis-correlation-causation",
+          "feedback": "A strong association does not show cause. Bigger towns have more pools and more people swimming, which can explain both."
+        },
+        {
+          "answer": "There is no link between pools and drownings",
+          "feedback": "The two variables do increase together, so there is a positive association. It just doesn't show that one causes the other."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give groups three scatterplots with real-world labels. For each, they write a direction, strength and form, then list one possible third variable. Share the most surprising third variables with the class.",
+  "reflectPrompt": "When your students describe a scatterplot, do they slip into \"causes\"? Which example from your students' lives would make the difference between association and cause stick?",
+  "reviewedBy": null
+}

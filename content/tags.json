@@ -671,7 +671,6 @@
       "domain": "CK",
       "label": "Surface area, volume and measurement accuracy",
       "yearLevels": ["9", "10"],
-      "lessonOnly": true,
       "curriculum": {
         "ac9": ["AC9M9M01", "AC9M9M04", "AC9M10M01", "AC9M10M04"],
         "nsw": ["MA5-ARE-C-01", "MA5-VOL-C-01"],
@@ -684,7 +683,6 @@
       "domain": "CK",
       "label": "Financial maths: earning, spending and interest",
       "yearLevels": ["9", "10"],
-      "lessonOnly": true,
       "curriculum": {
         "ac9": ["AC9M9A05", "AC9M10A04"],
         "nsw": ["MA5-FIN-C-01", "MA5-FIN-C-02"],
