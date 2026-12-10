@@ -19,7 +19,8 @@
         "alg-01-equals-sign",
         "alg-02-simplifying",
         "alg-03-single-bracket",
-        "alg-04-two-step-equations"
+        "alg-04-two-step-equations",
+        "alg-05-substitution"
       ]
     },
     {
@@ -42,7 +43,8 @@
         "prop-01-ratio-tables",
         "prop-02-percentages",
         "prop-03-ratio-vs-fraction",
-        "prop-04-percentage-change"
+        "prop-04-percentage-change",
+        "prop-05-rates-time"
       ]
     },
     {
@@ -145,7 +147,10 @@
         "sec-int-02",
         "sec-index-01",
         "sec-meas-02",
-        "sec-pyth-01"
+        "sec-pyth-01",
+        "sec-stat-02",
+        "sec-int-03",
+        "sec-prob-02"
       ]
     },
     {

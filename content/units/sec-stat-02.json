@@ -1,0 +1,68 @@
+{
+  "id": "sec-stat-02",
+  "moduleId": "mod-years-7-8",
+  "title": "The mode is a value, not a frequency",
+  "domain": "CK",
+  "tags": ["statistics.probability"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["7"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M7ST01"],
+    "nsw": ["MA4-DAT-C-02"],
+    "vic": ["VC2M7ST01"],
+    "wa": ["Year 7 Probability and statistics"]
+  },
+  "aitslStandards": [],
+  "hook": "Give a Year 7 class a frequency table of shoe sizes and ask for the mode. Some will give the biggest number in the frequency column. The mode is the value that occurs most often, so it must be a shoe size, not a count of people.",
+  "coreIdeaMd": "The **mode** is the value that occurs **most often** in a data set. It is one of the data values.\n\nA **frequency table** has two kinds of number: the **values** (what was measured) and the **frequencies** (how many times each value occurs). Here are the shoe sizes of a Year 7 class:\n\n| Shoe size | Frequency |\n|---|---|\n| 6 | 3 |\n| 7 | 8 |\n| 8 | 5 |\n| 9 | 2 |\n\nThe highest frequency is 8, and it belongs to size 7. So the **mode is size 7**: more students wear size 7 than any other size. The 8 tells us how many students wear it.\n\nA quick check: the mode must answer the question in context. \"What is the most common shoe size?\" has a shoe size as its answer.",
+  "workedExampleMd": "**The table shows the number of goals a team scored in each game of the season. Find the mode.**\n\n| Goals | Frequency (games) |\n|---|---|\n| 0 | 4 |\n| 1 | 6 |\n| 2 | 3 |\n| 3 | 1 |\n\n1. Name the columns: the values are goals scored; the frequencies are numbers of games.\n2. Find the highest frequency: 6 games.\n3. Read across to its value: 1 goal.\n4. So the mode is **1 goal**. The team most often scored 1 goal in a game.\n5. **Check:** the answer is a number of goals, which fits the question.\n\n**In class:** ask students to write the answer as a sentence in context before giving the number.",
+  "misconceptionIds": ["mis-mode-frequency"],
+  "checkItems": [
+    {
+      "id": "sec-stat-02-q1",
+      "stemMd": "Pets owned by students in a class:\n\n| Pets | Frequency |\n|---|---|\n| 0 | 5 |\n| 1 | 9 |\n| 2 | 4 |\n| 3 | 2 |\n\nWhat is the mode?",
+      "type": "mcq",
+      "options": ["1 pet", "9 pets", "3 pets"],
+      "answer": "1 pet",
+      "feedbackCorrect": "Yes. The highest frequency is 9, and it belongs to 1 pet, so 1 pet is the most common number.",
+      "feedbackIncorrect": "Find the highest frequency (9), then read across to its value: 1 pet. The mode is a value from the data, not a frequency.",
+      "wrongAnswers": [
+        {
+          "answer": "9 pets",
+          "misconceptionId": "mis-mode-frequency",
+          "feedback": "9 is the frequency: 9 students own 1 pet. The mode is the value that occurs most, so the mode is 1 pet."
+        },
+        {
+          "answer": "3 pets",
+          "feedback": "3 is the largest value, not the most common one. The most common value has the highest frequency, which is 1 pet."
+        }
+      ]
+    },
+    {
+      "id": "sec-stat-02-q2",
+      "stemMd": "A survey records how many people are in each car passing a school:\n\n| People in car | Frequency |\n|---|---|\n| 1 | 14 |\n| 2 | 22 |\n| 3 | 7 |\n| 4 | 5 |\n\nWhat is the most common number of people in a car?",
+      "type": "mcq",
+      "options": ["2 people", "22 people", "4 people"],
+      "answer": "2 people",
+      "feedbackCorrect": "Yes. 22 cars had 2 people, more than any other number, so the mode is 2 people.",
+      "feedbackIncorrect": "The highest frequency is 22 cars, and those cars had 2 people in them. The mode is 2 people.",
+      "wrongAnswers": [
+        {
+          "answer": "22 people",
+          "misconceptionId": "mis-mode-frequency",
+          "feedback": "22 is the number of cars, not the number of people in a car. Read across from the highest frequency to its value: 2 people."
+        },
+        {
+          "answer": "4 people",
+          "feedback": "4 is the largest value but only 5 cars had 4 people. The most common is 2 people, with 22 cars."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Collect a quick class data set (number of siblings, say) and build the frequency table on the board. Ask for the mode and have students answer in a full sentence: \"The most common number of siblings is ...\". Ask anyone who gives a frequency to read their sentence aloud.",
+  "reflectPrompt": "When your students use a frequency table, do they name what each column means? How could you make the value and the frequency look different on the board?",
+  "reviewedBy": null
+}

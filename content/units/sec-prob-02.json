@@ -1,0 +1,73 @@
+{
+  "id": "sec-prob-02",
+  "moduleId": "mod-years-7-8",
+  "title": "Small samples jump around",
+  "domain": "CK",
+  "tags": ["statistics.probability"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["7"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M7P02"],
+    "nsw": ["MA4-PRO-C-01"],
+    "vic": ["VC2M7P01"],
+    "wa": ["Year 7 Probability and statistics"]
+  },
+  "aitslStandards": [],
+  "hook": "A Year 7 group tosses a coin 10 times, gets 7 heads and decides the coin is unfair. Ten trials feel like plenty, but results from small samples vary a lot. The class only sees how much they vary by pooling many trials and watching the relative frequency settle.",
+  "coreIdeaMd": "The **relative frequency** of an outcome is the number of times it happened divided by the number of trials. It is an **estimate** of the probability.\n\nWith few trials, the relative frequency can be far from the true probability just by chance. With many trials, it usually settles close to the true probability. Here are one class's results for a fair coin:\n\n| Tosses | Heads | Relative frequency of heads |\n|---|---|---|\n| 10 | 7 | 0.7 |\n| 100 | 56 | 0.56 |\n| 1000 | 508 | 0.508 |\n| 10 000 | 4987 | 0.4987 |\n\nSeven heads in 10 tosses happens with a fair coin about 1 time in 8. It is not good evidence that the coin is unfair.\n\nSo: **the more trials, the better the estimate.** A small sample can suggest a question, but it cannot settle one.",
+  "workedExampleMd": "**Three groups roll the same die to estimate the chance of a six. Which estimate should we trust most?**\n\n| Group | Rolls | Sixes | Relative frequency |\n|---|---|---|---|\n| A | 12 | 4 | $\\frac{4}{12} \\approx 0.33$ |\n| B | 30 | 3 | $\\frac{3}{30} = 0.1$ |\n| C | 600 | 97 | $\\frac{97}{600} \\approx 0.16$ |\n\n1. Compare the number of trials: A has 12, B has 30, C has 600.\n2. Small samples vary a lot, so A and B could be far off by chance.\n3. Group C has by far the most trials, so its estimate, about 0.16, is the most reliable.\n4. **Check:** a fair die gives $\\frac{1}{6} \\approx 0.17$, close to C's estimate.\n\n**In class:** combine all groups' results and recalculate. The pooled estimate is usually closer than most individual groups'.",
+  "misconceptionIds": ["mis-small-sample"],
+  "checkItems": [
+    {
+      "id": "sec-prob-02-q1",
+      "stemMd": "Jai tosses a coin 10 times and gets 7 heads. What can he conclude?",
+      "type": "mcq",
+      "options": [
+        "Not much: 10 tosses are too few to tell if the coin is fair",
+        "The coin is unfair, because a fair coin gives 5 heads in 10 tosses",
+        "The probability of heads for this coin is 0.7"
+      ],
+      "answer": "Not much: 10 tosses are too few to tell if the coin is fair",
+      "feedbackCorrect": "Yes. Results from 10 tosses vary a lot even with a fair coin. He would need many more tosses to judge.",
+      "feedbackIncorrect": "Small samples jump around. 7 heads in 10 tosses happens fairly often with a fair coin, so it is not strong evidence either way.",
+      "wrongAnswers": [
+        {
+          "answer": "The coin is unfair, because a fair coin gives 5 heads in 10 tosses",
+          "misconceptionId": "mis-small-sample",
+          "feedback": "A fair coin gives about half heads over many tosses, not exactly 5 in every 10. Getting 7 in 10 happens about 1 time in 8 with a fair coin."
+        },
+        {
+          "answer": "The probability of heads for this coin is 0.7",
+          "misconceptionId": "mis-small-sample",
+          "feedback": "0.7 is the relative frequency from only 10 tosses, which is a rough estimate. With more tosses it would probably move closer to 0.5."
+        }
+      ]
+    },
+    {
+      "id": "sec-prob-02-q2",
+      "stemMd": "Which result gives the best estimate of the chance that a spinner lands on red?",
+      "type": "mcq",
+      "options": ["450 spins, 148 red", "9 spins, 6 red", "20 spins, 0 red"],
+      "answer": "450 spins, 148 red",
+      "feedbackCorrect": "Yes. 450 spins is by far the largest sample, so its relative frequency (about 0.33) is the most reliable estimate.",
+      "feedbackIncorrect": "The more trials, the better the estimate. 450 spins gives the most reliable relative frequency.",
+      "wrongAnswers": [
+        {
+          "answer": "9 spins, 6 red",
+          "misconceptionId": "mis-small-sample",
+          "feedback": "With only 9 spins, the relative frequency can be far from the true chance. The 450-spin result is much more reliable."
+        },
+        {
+          "answer": "20 spins, 0 red",
+          "feedback": "Getting no red in 20 spins does not mean red is impossible. A larger sample, like 450 spins, gives a better estimate."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Have each pair toss a coin 20 times and record the number of heads on the board. Look at the spread of results, then pool them and calculate the class relative frequency. Ask: whose result was closest to 0.5? Was anyone's coin unfair?",
+  "reflectPrompt": "When your students run a chance experiment, how many trials do they use? How could you show them, in one lesson, how much small samples vary?",
+  "reviewedBy": null
+}
