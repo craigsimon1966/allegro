@@ -1,0 +1,68 @@
+{
+  "id": "pri-frac-04",
+  "moduleId": "mod-primary-number",
+  "title": "Multiplying by less than 1 makes it smaller",
+  "domain": "CK",
+  "tags": ["number.fractions"],
+  "audience": ["primary", "secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["6", "7"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 2,
+  "curriculumRefs": {
+    "ac9": ["AC9M6N07", "AC9M7N06"],
+    "nsw": ["MA3-RQF-02", "MA4-FRC-C-01"],
+    "vic": ["VC2M6N07", "VC2M7N06"],
+    "wa": ["Year 6 Calculating with number", "Year 7 Understanding number"]
+  },
+  "aitslStandards": [],
+  "hook": "\"Multiplying makes bigger, dividing makes smaller.\" It is true for every whole-number calculation students did in the early years, so many carry it into Years 6 and 7 and are surprised that $12 \\times 0.5 = 6$. Reading $\\times 0.5$ as \"half of\" gives them a picture that works.",
+  "coreIdeaMd": "Multiplying by a number tells you how many lots of the first number to take. $12 \\times 3$ is 3 lots of 12. $12 \\times 0.5$ is half a lot of 12, which is 6.\n\nSo the size of the answer depends on the **multiplier**:\n\n- greater than 1: the answer is larger than the starting number ($12 \\times 3 = 36$)\n- between 0 and 1: the answer is smaller ($12 \\times 0.5 = 6$)\n\nA **bar model** shows this. A bar model is a rectangle that stands for an amount, split into equal parts. Here the bar is 12, split into 2 equal parts, and one part (0.5 of the bar) is shaded:\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"parts\": [{\"size\": 1, \"label\": \"6\", \"shaded\": true}, {\"size\": 1, \"label\": \"6\"}]}], \"total\": \"12\"}\n```\n\nMultiplying by a fraction works the same way: $\\frac{3}{4} \\times 20$ means $\\frac{3}{4}$ of 20, which is less than 20.",
+  "workedExampleMd": "**Work out $\\frac{3}{4} \\times 20$.**\n\n1. Read it as \"$\\frac{3}{4}$ of 20\". The multiplier is less than 1, so the answer will be less than 20.\n2. Draw a bar for 20 and split it into 4 equal parts. Each part is $20 \\div 4 = 5$.\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"parts\": [{\"size\": 1, \"label\": \"5\", \"shaded\": true}, {\"size\": 1, \"label\": \"5\", \"shaded\": true}, {\"size\": 1, \"label\": \"5\", \"shaded\": true}, {\"size\": 1, \"label\": \"5\"}]}], \"total\": \"20\"}\n```\n\n3. Shade 3 parts: $3 \\times 5 = 15$.\n4. So $\\frac{3}{4} \\times 20 = 15$, which is less than 20, as predicted.\n\n**In class:** before any multiplication by a fraction or decimal, ask students to predict whether the answer will be larger or smaller than the starting number, and why.",
+  "misconceptionIds": ["mis-multiply-makes-bigger"],
+  "checkItems": [
+    {
+      "id": "pri-frac-04-q1",
+      "stemMd": "Without working them out, which calculation has an answer less than 30?",
+      "type": "mcq",
+      "options": ["$30 \\times 0.8$", "$30 \\times 1.2$", "$30 \\div 0.5$"],
+      "answer": "$30 \\times 0.8$",
+      "feedbackCorrect": "Yes. 0.8 is less than 1, so $30 \\times 0.8$ is less than 30 (it is 24).",
+      "feedbackIncorrect": "Look at the number you multiply or divide by. Multiplying by a number less than 1, such as 0.8, gives an answer less than the starting number: $30 \\times 0.8 = 24$.",
+      "wrongAnswers": [
+        {
+          "answer": "$30 \\div 0.5$",
+          "misconceptionId": "mis-multiply-makes-bigger",
+          "feedback": "Dividing does not always make smaller. $30 \\div 0.5$ asks how many halves are in 30, which is 60. Multiplying by 0.8, a number less than 1, is what makes the answer smaller: $30 \\times 0.8 = 24$."
+        },
+        {
+          "answer": "$30 \\times 1.2$",
+          "feedback": "1.2 is greater than 1, so $30 \\times 1.2$ is greater than 30 (it is 36). Multiplying by 0.8, which is less than 1, gives less than 30."
+        }
+      ]
+    },
+    {
+      "id": "pri-frac-04-q2",
+      "stemMd": "A recipe needs 18 g of butter for one batch. Mai makes $\\frac{2}{3}$ of a batch. Which calculation gives the butter she needs?",
+      "type": "mcq",
+      "options": ["$18 \\times \\frac{2}{3}$", "$18 \\div \\frac{2}{3}$", "$18 - \\frac{2}{3}$"],
+      "answer": "$18 \\times \\frac{2}{3}$",
+      "feedbackCorrect": "Yes. She needs $\\frac{2}{3}$ of 18 g, which is $18 \\times \\frac{2}{3} = 12$ g. The multiplier is less than 1, so the answer is less than 18.",
+      "feedbackIncorrect": "Mai needs $\\frac{2}{3}$ of the butter, and \"of\" means multiply: $18 \\times \\frac{2}{3} = 12$ g. Multiplying by a number less than 1 gives less than 18.",
+      "wrongAnswers": [
+        {
+          "answer": "$18 \\div \\frac{2}{3}$",
+          "misconceptionId": "mis-multiply-makes-bigger",
+          "feedback": "Mai needs less butter, but dividing by $\\frac{2}{3}$ gives more: $18 \\div \\frac{2}{3} = 27$. Multiplying by a number less than 1 makes it smaller: $18 \\times \\frac{2}{3} = 12$ g."
+        },
+        {
+          "answer": "$18 - \\frac{2}{3}$",
+          "feedback": "That takes $\\frac{2}{3}$ of a gram away. Mai needs $\\frac{2}{3}$ of the 18 g: $18 \\times \\frac{2}{3} = 12$ g."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Write $40 \\times 0.9$, $40 \\times 1.1$, $40 \\times 0.25$ and $40 \\times 3$ on the board. Have students predict whether each answer is larger or smaller than 40 and write the reason in words (\"the multiplier is less than 1\"). Then check with a calculator and draw $40 \\times 0.25$ as a bar model.",
+  "reflectPrompt": "Do your students expect multiplying to make a number larger? When they meet $12 \\times 0.5$, would reading it as \"half of 12\" or a bar model help them more?",
+  "reviewedBy": null
+}
