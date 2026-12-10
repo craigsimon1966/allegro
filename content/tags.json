@@ -695,7 +695,6 @@
       "domain": "CK",
       "label": "Real numbers, approximation and very large or small quantities",
       "yearLevels": ["9", "10"],
-      "lessonOnly": true,
       "curriculum": {
         "ac9": ["AC9M9N01", "AC9M9M02", "AC9M10N01", "AC9M10M02"],
         "nsw": [],

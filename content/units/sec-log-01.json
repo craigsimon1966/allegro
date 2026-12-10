@@ -1,0 +1,70 @@
+{
+  "id": "sec-log-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Logarithmic scales: each step multiplies",
+  "domain": "CK",
+  "tags": ["number.real"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M10M02"],
+    "nsw": []
+  },
+  "aitslStandards": [],
+  "hook": "Tell a Year 10 class that one earthquake was magnitude 5 and another magnitude 7, and ask how much stronger the second was. Most say \"a bit\" or \"40% more\". On a logarithmic scale, those two steps mean 100 times the wave size.",
+  "coreIdeaMd": "On a **linear scale**, equal steps **add** the same amount. On a **logarithmic scale**, equal steps **multiply** by the same factor, usually 10. This fits quantities that range from very small to very large.\n\nEach step up the scale below multiplies by 10. The number on the scale is the power of 10: step 3 is $10^3 = 1000$.\n\n```visual\n{\"type\": \"number_line\", \"min\": 0, \"max\": 5, \"step\": 1, \"points\": [{\"value\": 0, \"label\": \"1\"}, {\"value\": 1, \"label\": \"10\"}, {\"value\": 2, \"label\": \"100\"}, {\"value\": 3, \"label\": \"1000\"}, {\"value\": 4, \"label\": \"10 000\"}, {\"value\": 5, \"label\": \"100 000\"}]}\n```\n\nExamples: the **Richter scale** (each step is 10 times the wave amplitude), **pH** (each step down is 10 times more acidic) and **decibels** (each 10 dB is 10 times the sound intensity).\n\nTo compare two values, find the **difference** on the scale and turn it into a multiplier: a difference of $d$ steps is $10^d$ times.",
+  "workedExampleMd": "**Earthquake A has magnitude 4 and earthquake B has magnitude 7. How many times larger is B's wave amplitude?**\n\n1. Difference on the scale: $7 - 4 = 3$ steps.\n2. Each step multiplies by 10, so 3 steps multiply by $10^3$.\n3. B's amplitude is $10^3 = 1000$ times A's.\n\n**Check with the scale:** step 4 is 10 000 and step 7 is 10 000 000, and $10\\,000\\,000 \\div 10\\,000 = 1000$.\n\n**In class:** have students say \"each step is times 10\" aloud before every comparison.",
+  "misconceptionIds": ["mis-log-scale-linear"],
+  "checkItems": [
+    {
+      "id": "sec-log-01-q1",
+      "stemMd": "Earthquake P has magnitude 5 and earthquake Q has magnitude 7. How many times larger is Q's wave amplitude?",
+      "type": "mcq",
+      "options": ["100 times", "1.4 times", "20 times"],
+      "answer": "100 times",
+      "feedbackCorrect": "Yes. $7 - 5 = 2$ steps, and each step is times 10, so $10^2 = 100$ times.",
+      "feedbackIncorrect": "The difference is 2 steps on a logarithmic scale, so the amplitude is $10^2 = 100$ times larger.",
+      "wrongAnswers": [
+        {
+          "answer": "1.4 times",
+          "misconceptionId": "mis-log-scale-linear",
+          "feedback": "That divides 7 by 5, as if the scale were linear. Each step multiplies by 10, so 2 steps is $10 \\times 10 = 100$ times."
+        },
+        {
+          "answer": "20 times",
+          "feedback": "That multiplies 2 by 10. Two steps of times 10 is $10 \\times 10 = 100$ times."
+        }
+      ]
+    },
+    {
+      "id": "sec-log-01-q2",
+      "stemMd": "Lemon juice has a pH of 2 and tomato juice has a pH of 4. Lower pH is more acidic. Which is more acidic, and by how much?",
+      "type": "mcq",
+      "options": [
+        "Lemon juice, 100 times more acidic",
+        "Lemon juice, 2 times more acidic",
+        "Tomato juice, 100 times more acidic"
+      ],
+      "answer": "Lemon juice, 100 times more acidic",
+      "feedbackCorrect": "Yes. Lower pH is more acidic, and 2 steps on the pH scale is $10^2 = 100$ times.",
+      "feedbackIncorrect": "Lemon juice has the lower pH, so it is more acidic. The difference is 2 steps, so it is $10^2 = 100$ times more acidic.",
+      "wrongAnswers": [
+        {
+          "answer": "Lemon juice, 2 times more acidic",
+          "misconceptionId": "mis-log-scale-linear",
+          "feedback": "pH is a logarithmic scale, so each step is times 10. Two steps is 100 times, not 2 times."
+        },
+        {
+          "answer": "Tomato juice, 100 times more acidic",
+          "feedback": "On the pH scale, a lower number is more acidic. Lemon juice (pH 2) is the more acidic one."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give groups a list of sounds with their decibel levels (a whisper, conversation, a lawnmower, a concert). They place them on a logarithmic scale and work out how many times more intense one is than another.",
+  "reflectPrompt": "Do your students know when a scale is logarithmic? Which science or news context could you link this to next lesson?",
+  "reviewedBy": null
+}

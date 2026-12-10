@@ -1,0 +1,6 @@
+## 10 Dec 2026: Stage 5 AC v9 units (second Stage 5 batch)
+
+- **Scope.** The six AC v9 Year 9 and 10 areas from the Stage 5 coverage map with no unit yet: measurement error (`sec-error-01`), sampling and media (`sec-sample-01`), real numbers and approximation (`sec-real-01`), logarithmic scales (`sec-log-01`), misleading graphs and choosing displays (`sec-display-01`) and relative frequency with "and" and "or" (`sec-relfreq-01`). After this batch, work stops for Craig and Denise's review before any NSW Path units.
+- **Where the new misconceptions come from (R10).** A whole unit as the error, a big sample curing bias, $\pi = \frac{22}{7}$, reading a logarithmic scale as linear, comparing column heights on a truncated axis, and counting the "both" cell twice for "or". All are widely reported in classroom practice; Denise can reject any of them.
+- **NSW codes.** Most of these sit in NSW Paths or nowhere in Stage 5 Core, so `nsw` is empty except `sec-display-01` (MA5-DAT-C-01, comparing datasets with graphs). Two-way tables are NSW Path content (MA5-PRO-P-01), so `sec-relfreq-01` does not claim it.
+- **Topics.** `sec-real-01` and `sec-log-01` use `number.real`, which is no longer lesson-only. `sec-error-01` uses `measurement.solids` (a diagram topic), with number lines showing the limits of accuracy.

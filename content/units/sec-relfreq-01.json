@@ -1,0 +1,67 @@
+{
+  "id": "sec-relfreq-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Two-way tables: count \"or\" once",
+  "domain": "CK",
+  "tags": ["statistics.probability"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9P02", "AC9M9P03"],
+    "nsw": [],
+    "vic": ["VC2M9P02"],
+    "wa": ["Year 9 Probability and statistics"]
+  },
+  "aitslStandards": [],
+  "hook": "Give a Year 9 class a two-way table and ask for the chance that a student plays sport or music. Most add the two totals. The students who do both get counted twice, and the answer still looks reasonable.",
+  "coreIdeaMd": "**Relative frequency** estimates a probability from data: $\\frac{\\text{number of times the event happened}}{\\text{total number}}$. The more data (or trials in a simulation), the more reliable the estimate.\n\nA **two-way table** sorts data by two variables, so it shows who has both, one or neither.\n\n- **A and B**: both. One cell.\n- **A or B (inclusive)**: A, B or both. Three cells, each counted **once**.\n- **A or B but not both (exclusive)**: two cells.\n\nAdding the totals for A and B counts the \"both\" cell twice. Subtract it once: $P(A \\text{ or } B) = P(A) + P(B) - P(A \\text{ and } B)$.",
+  "workedExampleMd": "**A survey of 60 Year 9 students asked whether they play sport and whether they play music.**\n\n| | Music | No music | Total |\n|---|---|---|---|\n| **Sport** | 14 | 22 | 36 |\n| **No sport** | 9 | 15 | 24 |\n| **Total** | 23 | 37 | 60 |\n\n1. $P(\\text{sport and music}) = \\frac{14}{60} = \\frac{7}{30}$.\n2. $P(\\text{sport or music})$: count the cells with sport, music or both once each: $14 + 22 + 9 = 45$, so $\\frac{45}{60} = \\frac{3}{4}$.\n3. **Check:** $\\frac{36}{60} + \\frac{23}{60} - \\frac{14}{60} = \\frac{45}{60}$.\n4. $P(\\text{sport or music but not both}) = \\frac{22 + 9}{60} = \\frac{31}{60}$.\n\n**In class:** have students shade the cells for each event before writing any fraction.",
+  "misconceptionIds": ["mis-or-double-count"],
+  "checkItems": [
+    {
+      "id": "sec-relfreq-01-q1",
+      "stemMd": "Using the table, what is the relative frequency of a student playing sport or music (or both)?\n\n| | Music | No music | Total |\n|---|---|---|---|\n| **Sport** | 14 | 22 | 36 |\n| **No sport** | 9 | 15 | 24 |\n| **Total** | 23 | 37 | 60 |",
+      "type": "mcq",
+      "options": ["$\\frac{45}{60}$", "$\\frac{59}{60}$", "$\\frac{14}{60}$"],
+      "answer": "$\\frac{45}{60}$",
+      "feedbackCorrect": "Yes. $14 + 22 + 9 = 45$ students play sport, music or both.",
+      "feedbackIncorrect": "Count each cell once: $14 + 22 + 9 = 45$, so $\\frac{45}{60}$.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\frac{59}{60}$",
+          "misconceptionId": "mis-or-double-count",
+          "feedback": "That adds 36 and 23, which counts the 14 students who do both twice. $36 + 23 - 14 = 45$, so $\\frac{45}{60}$."
+        },
+        {
+          "answer": "$\\frac{14}{60}$",
+          "feedback": "14 is the number who do both, sport and music. \"Or\" includes those who do either one: $\\frac{45}{60}$."
+        }
+      ]
+    },
+    {
+      "id": "sec-relfreq-01-q2",
+      "stemMd": "Using the same table, what is the relative frequency of a student playing sport or music, but not both?",
+      "type": "mcq",
+      "options": ["$\\frac{31}{60}$", "$\\frac{45}{60}$", "$\\frac{15}{60}$"],
+      "answer": "$\\frac{31}{60}$",
+      "feedbackCorrect": "Yes. Sport only (22) and music only (9) gives 31.",
+      "feedbackIncorrect": "\"But not both\" leaves out the 14 who do both: $22 + 9 = 31$, so $\\frac{31}{60}$.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\frac{45}{60}$",
+          "feedback": "That includes the 14 who do both. \"But not both\" leaves them out: $\\frac{31}{60}$."
+        },
+        {
+          "answer": "$\\frac{15}{60}$",
+          "feedback": "15 is the number who do neither. Sport only plus music only is $22 + 9 = 31$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Survey the class on two yes or no questions (for example, \"Do you have a pet?\" and \"Do you have a sibling?\"). Build the two-way table together, then have pairs write and answer an \"and\", an inclusive \"or\" and an exclusive \"or\" question.",
+  "reflectPrompt": "When your students see \"or\", do they ask whether \"both\" is included? How could you make the difference between inclusive and exclusive \"or\" stick?",
+  "reviewedBy": null
+}

@@ -1,0 +1,65 @@
+{
+  "id": "sec-real-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Irrational numbers: keep them exact",
+  "domain": "CK",
+  "tags": ["number.real"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9", "10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9N01", "AC9M10N01"],
+    "nsw": []
+  },
+  "aitslStandards": [],
+  "hook": "Ask a Year 9 class whether $\\pi$ is rational and someone will say yes, because it equals $\\frac{22}{7}$. The approximations they've used for years have become the number itself. Rounding too early then creeps into every answer.",
+  "coreIdeaMd": "A **rational number** can be written as a fraction $\\frac{a}{b}$ of two integers (with $b \\neq 0$). Its decimal either stops or repeats, such as $0.25$ or $0.\\overline{3}$.\n\nAn **irrational number** cannot be written as a fraction. Its decimal goes on forever without repeating. Examples: $\\pi$, $\\sqrt{2}$, $\\sqrt{10}$ (the square root of any whole number that is not a perfect square).\n\nTogether they make the **real numbers**.\n\n$\\frac{22}{7}$ and 3.14 are rational **approximations** of $\\pi$, not $\\pi$ itself. Using an approximation in repeated calculations makes the error grow, so keep exact forms ($\\pi$, $\\sqrt{2}$) until the last step.",
+  "workedExampleMd": "**Find $(\\sqrt{3})^4$ exactly, then using $\\sqrt{3} \\approx 1.7$.**\n\n1. **Exact:** $(\\sqrt{3})^2 = 3$, so $(\\sqrt{3})^4 = 3^2 = 9$.\n2. **Approximate:** $1.7^4 = 8.3521$.\n3. **Compare:** the approximation is off by about 0.65, even though $1.7$ was only about 0.03 away from $\\sqrt{3}$. Each multiplication made the error bigger.\n\n**Which numbers are irrational?** $\\sqrt{16} = 4$ is rational. $\\sqrt{15}$ is irrational, because 15 is not a perfect square. $\\frac{22}{7} = 3.142857\\ldots$ repeats, so it is rational, and it is not equal to $\\pi = 3.141592\\ldots$\n\n**In class:** have students compare $\\frac{22}{7}$ and $\\pi$ on a calculator, digit by digit.",
+  "misconceptionIds": ["mis-pi-is-22-7"],
+  "checkItems": [
+    {
+      "id": "sec-real-01-q1",
+      "stemMd": "Which of these numbers is irrational?",
+      "type": "mcq",
+      "options": ["$\\sqrt{10}$", "$\\frac{22}{7}$", "$\\sqrt{49}$"],
+      "answer": "$\\sqrt{10}$",
+      "feedbackCorrect": "Yes. 10 is not a perfect square, so $\\sqrt{10}$ has a decimal that never ends or repeats.",
+      "feedbackIncorrect": "$\\sqrt{10}$ is irrational because 10 is not a perfect square. $\\frac{22}{7}$ is a fraction and $\\sqrt{49} = 7$.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\frac{22}{7}$",
+          "misconceptionId": "mis-pi-is-22-7",
+          "feedback": "$\\frac{22}{7}$ is a fraction of integers, so it is rational. It is only an approximation of $\\pi$, which is irrational."
+        },
+        {
+          "answer": "$\\sqrt{49}$",
+          "feedback": "$\\sqrt{49} = 7$, a whole number, so it is rational."
+        }
+      ]
+    },
+    {
+      "id": "sec-real-01-q2",
+      "stemMd": "A student uses $\\sqrt{2} \\approx 1.4$ and gets $(\\sqrt{2})^4 \\approx 3.84$. What is the exact value of $(\\sqrt{2})^4$?",
+      "type": "mcq",
+      "options": ["4", "3.84", "8"],
+      "answer": "4",
+      "feedbackCorrect": "Yes. $(\\sqrt{2})^2 = 2$, so $(\\sqrt{2})^4 = 2^2 = 4$. The rounding error grew with each multiplication.",
+      "feedbackIncorrect": "Keep it exact: $(\\sqrt{2})^2 = 2$, so $(\\sqrt{2})^4 = 4$.",
+      "wrongAnswers": [
+        {
+          "answer": "3.84",
+          "feedback": "That is the approximate answer from rounding $\\sqrt{2}$ to 1.4. The exact value is $(\\sqrt{2})^4 = 2^2 = 4$."
+        },
+        {
+          "answer": "8",
+          "feedback": "That multiplies 2 by 4. $(\\sqrt{2})^4 = (\\sqrt{2})^2 \\times (\\sqrt{2})^2 = 2^2 = 4$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give groups a short chain of calculations with $\\pi$ (for example, the area of a circle, then the volume of a cylinder from it). One group rounds $\\pi$ to 3 at the start, one to 3.14, and one keeps $\\pi$ exact until the end. Compare the final answers.",
+  "reflectPrompt": "When do your students round? Which calculation in your next lesson would show the cost of rounding too early?",
+  "reviewedBy": null
+}

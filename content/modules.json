@@ -179,8 +179,19 @@
     {
       "id": "mod-years-9-10-applied",
       "title": "Years 9 and 10: measurement, money and data",
-      "summary": "Surface area and volume of prisms and cylinders, simple interest and scatterplots.",
-      "unitIds": ["sec-surface-01", "sec-volume-01", "sec-interest-01", "sec-bivar-01"]
+      "summary": "Surface area and volume, measurement error, real numbers and logarithmic scales, simple interest, samples, scatterplots, misleading graphs and two-way tables.",
+      "unitIds": [
+        "sec-surface-01",
+        "sec-volume-01",
+        "sec-interest-01",
+        "sec-bivar-01",
+        "sec-error-01",
+        "sec-sample-01",
+        "sec-real-01",
+        "sec-log-01",
+        "sec-display-01",
+        "sec-relfreq-01"
+      ]
     },
     {
       "id": "mod-senior-general",
