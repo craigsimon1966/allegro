@@ -1,0 +1,110 @@
+{
+  "id": "pri-frac-02",
+  "moduleId": "mod-primary-number",
+  "title": "Unit fractions: more parts, smaller parts",
+  "domain": "CK",
+  "tags": ["number.fractions"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["3", "4"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M3N02", "AC9M4N04"],
+    "nsw": ["MA2-PF-01"],
+    "vic": ["VC2M3N03", "VC2M4N04"],
+    "wa": ["Year 3 Understanding number", "Year 4 Understanding number"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask a Year 3 class which is larger, $\\frac{1}{8}$ or $\\frac{1}{5}$, and many will choose $\\frac{1}{8}$, because 8 is larger than 5. They are using whole-number thinking on each part of the fraction. One picture fixes it: the same whole, cut into different numbers of equal parts.",
+  "coreIdeaMd": "A **unit fraction** is one of a number of equal parts of a whole, such as $\\frac{1}{2}$, $\\frac{1}{4}$ or $\\frac{1}{8}$. Its numerator is 1.\n\n- The **denominator** (the bottom number) says how many equal parts the whole is **partitioned** into (cut or split into).\n- When the whole stays the same, **more equal parts means smaller parts**. So the larger the denominator, the smaller the unit fraction.\n\nA **bar model** shows this. A bar is a rectangle that stands for one whole. We partition it into equal parts and shade the part we are talking about. Bars that stand for the same whole are drawn the same length, so the parts can be compared by eye.\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"label\": \"halves\", \"parts\": [{\"size\": 4, \"label\": \"1/2\", \"shaded\": true}, {\"size\": 4, \"label\": \"1/2\"}]}, {\"label\": \"quarters\", \"parts\": [{\"size\": 2, \"label\": \"1/4\", \"shaded\": true}, {\"size\": 2, \"label\": \"1/4\"}, {\"size\": 2, \"label\": \"1/4\"}, {\"size\": 2, \"label\": \"1/4\"}]}, {\"label\": \"eighths\", \"parts\": [{\"size\": 1, \"label\": \"1/8\", \"shaded\": true}, {\"size\": 1, \"label\": \"1/8\"}, {\"size\": 1, \"label\": \"1/8\"}, {\"size\": 1, \"label\": \"1/8\"}, {\"size\": 1, \"label\": \"1/8\"}, {\"size\": 1, \"label\": \"1/8\"}, {\"size\": 1, \"label\": \"1/8\"}, {\"size\": 1, \"label\": \"1/8\"}]}], \"total\": \"one whole\"}\n```\n\nEach time the bar is halved again, there are twice as many parts and each part is half as long. $\\frac{1}{2}$ is larger than $\\frac{1}{4}$, and $\\frac{1}{4}$ is larger than $\\frac{1}{8}$.\n\nKeep the whole the same every time. Comparing a half of a small pizza with a quarter of a large one is a different question.",
+  "workedExampleMd": "**Which is larger, $\\frac{1}{8}$ or $\\frac{1}{5}$?**\n\n1. Draw two bars the same length. Each one is one whole.\n2. Partition the first bar into 8 equal parts and the second into 5 equal parts.\n3. Shade one part of each.\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"label\": \"eighths\", \"parts\": [{\"size\": 5, \"label\": \"1/8\", \"shaded\": true}, {\"size\": 5, \"label\": \"1/8\"}, {\"size\": 5, \"label\": \"1/8\"}, {\"size\": 5, \"label\": \"1/8\"}, {\"size\": 5, \"label\": \"1/8\"}, {\"size\": 5, \"label\": \"1/8\"}, {\"size\": 5, \"label\": \"1/8\"}, {\"size\": 5, \"label\": \"1/8\"}]}, {\"label\": \"fifths\", \"parts\": [{\"size\": 8, \"label\": \"1/5\", \"shaded\": true}, {\"size\": 8, \"label\": \"1/5\"}, {\"size\": 8, \"label\": \"1/5\"}, {\"size\": 8, \"label\": \"1/5\"}, {\"size\": 8, \"label\": \"1/5\"}]}], \"total\": \"one whole\"}\n```\n\n4. Compare the shaded parts. One fifth is longer than one eighth, because the same whole is shared among fewer parts.\n5. So $\\frac{1}{5}$ is larger than $\\frac{1}{8}$.\n\n**In class:** have students say it as a sentence: \"The whole is cut into 8 equal parts, so each part is smaller than when it is cut into 5.\" Ask them to point to the denominator as they say \"how many equal parts\".",
+  "misconceptionIds": ["mis-bigger-denominator"],
+  "checkItems": [
+    {
+      "id": "pri-frac-02-q1",
+      "stemMd": "Which is larger, $\\frac{1}{6}$ or $\\frac{1}{4}$?",
+      "type": "mcq",
+      "options": ["$\\frac{1}{6}$", "$\\frac{1}{4}$", "They are the same size"],
+      "answer": "$\\frac{1}{4}$",
+      "feedbackCorrect": "Yes. The same whole cut into 6 equal parts gives bigger parts than when it is cut into 4, so $\\frac{1}{4}$ is larger.",
+      "feedbackIncorrect": "Draw two bars the same length. Partition one into 6 equal parts and the other into 4. One part of the bar with fewer parts is longer, so $\\frac{1}{4}$ is larger.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\frac{1}{6}$",
+          "misconceptionId": "mis-bigger-denominator",
+          "feedback": "4 is larger than 6, but the denominator counts the equal parts, not their size. Draw two bars the same length: cutting one into 4 equal parts makes each part shorter than cutting the other into 6. So $\\frac{1}{4}$ is larger."
+        },
+        {
+          "answer": "They are the same size",
+          "feedback": "Both have a numerator of 1, but the wholes are partitioned into different numbers of parts. Draw two bars the same length, one in 6 equal parts and one in 4: one part of each is a different length. $\\frac{1}{4}$ is larger."
+        }
+      ],
+      "incremental": true,
+      "skill": "number.compare-unit-fractions",
+      "parallels": [
+        {
+          "id": "pri-frac-02-q1-p1",
+          "stemMd": "Which is larger, $\\frac{1}{3}$ or $\\frac{1}{10}$?",
+          "type": "mcq",
+          "options": ["$\\frac{1}{3}$", "$\\frac{1}{10}$", "They are the same size"],
+          "answer": "$\\frac{1}{3}$",
+          "feedbackCorrect": "Yes. The same whole cut into 10 equal parts gives bigger parts than when it is cut into 3, so $\\frac{1}{3}$ is larger.",
+          "feedbackIncorrect": "Draw two bars the same length. Partition one into 3 equal parts and the other into 10. One part of the bar with fewer parts is longer, so $\\frac{1}{3}$ is larger.",
+          "wrongAnswers": [
+            {
+              "answer": "$\\frac{1}{10}$",
+              "misconceptionId": "mis-bigger-denominator",
+              "feedback": "3 is larger than 10, but the denominator counts the equal parts, not their size. Draw two bars the same length: cutting one into 3 equal parts makes each part shorter than cutting the other into 10. So $\\frac{1}{3}$ is larger."
+            },
+            {
+              "answer": "They are the same size",
+              "feedback": "Both have a numerator of 1, but the wholes are partitioned into different numbers of parts. Draw two bars the same length, one in 3 equal parts and one in 10: one part of each is a different length. $\\frac{1}{3}$ is larger."
+            }
+          ],
+          "workedSolutionMd": "1. Draw two bars the same length, each one whole.\n2. Partition one bar into 3 equal parts and the other into 10 equal parts.\n3. Shade one part of each and compare: one of 10 equal parts is longer than one of 3.\n4. **$\\frac{1}{3}$ is larger.** More equal parts in the same whole means smaller parts."
+        },
+        {
+          "id": "pri-frac-02-q1-p2",
+          "stemMd": "Which is larger, $\\frac{1}{10}$ or $\\frac{1}{5}$?",
+          "type": "mcq",
+          "options": ["$\\frac{1}{10}$", "$\\frac{1}{5}$", "They are the same size"],
+          "answer": "$\\frac{1}{5}$",
+          "feedbackCorrect": "Yes. The same whole cut into 10 equal parts gives bigger parts than when it is cut into 5, so $\\frac{1}{5}$ is larger.",
+          "feedbackIncorrect": "Draw two bars the same length. Partition one into 10 equal parts and the other into 5. One part of the bar with fewer parts is longer, so $\\frac{1}{5}$ is larger.",
+          "wrongAnswers": [
+            {
+              "answer": "$\\frac{1}{10}$",
+              "misconceptionId": "mis-bigger-denominator",
+              "feedback": "5 is larger than 10, but the denominator counts the equal parts, not their size. Draw two bars the same length: cutting one into 5 equal parts makes each part shorter than cutting the other into 10. So $\\frac{1}{5}$ is larger."
+            },
+            {
+              "answer": "They are the same size",
+              "feedback": "Both have a numerator of 1, but the wholes are partitioned into different numbers of parts. Draw two bars the same length, one in 10 equal parts and one in 5: one part of each is a different length. $\\frac{1}{5}$ is larger."
+            }
+          ],
+          "workedSolutionMd": "1. Draw two bars the same length, each one whole.\n2. Partition one bar into 10 equal parts and the other into 5 equal parts.\n3. Shade one part of each and compare: one of 10 equal parts is longer than one of 5.\n4. **$\\frac{1}{5}$ is larger.** More equal parts in the same whole means smaller parts."
+        }
+      ]
+    },
+    {
+      "id": "pri-frac-02-q2",
+      "stemMd": "Lena and Sam each have a ribbon. The two ribbons are the same length. Lena cuts hers into 6 equal pieces. Sam cuts his into 10 equal pieces. Whose pieces are longer?",
+      "type": "mcq",
+      "options": ["Lena's", "Sam's", "They are the same length"],
+      "answer": "Lena's",
+      "feedbackCorrect": "Yes. The ribbons are the same length, and Lena cuts hers into fewer equal parts, so each part is longer. One of Lena's pieces is $\\frac{1}{6}$ of her ribbon and one of Sam's is $\\frac{1}{10}$ of his.",
+      "feedbackIncorrect": "Think of each ribbon as a bar. Partition one into 6 equal parts and the other into 10. Fewer equal parts of the same length means longer parts, so Lena's pieces ($\\frac{1}{6}$ of a ribbon) are longer than Sam's ($\\frac{1}{10}$ of a ribbon).",
+      "wrongAnswers": [
+        {
+          "answer": "Sam's",
+          "misconceptionId": "mis-bigger-denominator",
+          "feedback": "Sam has more pieces, but more pieces from the same length means each piece is shorter. Draw two bars the same length, one in 6 equal parts and one in 10: one part of the first is longer. Lena's pieces are each $\\frac{1}{6}$ of the ribbon, and $\\frac{1}{6}$ is larger than $\\frac{1}{10}$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give each pair three paper strips the same length. Have them fold one strip into halves, one into quarters and one into eighths (each fold halves the parts again), then label one part of each strip $\\frac{1}{2}$, $\\frac{1}{4}$ and $\\frac{1}{8}$ and line the strips up. Ask: \"Which labelled part is the longest? Which strip has the most parts?\" Have them finish the sentence: \"When the same whole is partitioned into more equal parts, each part is ...\"",
+  "reflectPrompt": "When your students compare unit fractions such as $\\frac{1}{8}$ and $\\frac{1}{5}$, do they talk about how many parts there are or how big each part is? What would you ask to find out which?",
+  "reviewedBy": null
+}

@@ -130,7 +130,12 @@ describe('buildPathway', () => {
     });
     expect(items.length).toBeGreaterThan(0);
     for (const it of items) expect(unitFitsYears(unitById(it.unitId)!, ['9'])).toBe(true);
-    expect(items.some((it) => it.unitId.startsWith('prop-'))).toBe(false);
+    // The Years 7 and 8 ratio and percentage units stay out (percentage change is Years 8 and 9).
+    expect(
+      items.some(
+        (it) => it.unitId.startsWith('prop-') && it.unitId !== 'prop-04-percentage-change',
+      ),
+    ).toBe(false);
     expect(items.some((it) => it.unitId.startsWith('pri-'))).toBe(false);
   });
 
