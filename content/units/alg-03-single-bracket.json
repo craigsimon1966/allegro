@@ -1,0 +1,114 @@
+{
+  "id": "alg-03-single-bracket",
+  "moduleId": "mod-algebra-foundations",
+  "title": "Expanding a single bracket",
+  "domain": "CK",
+  "tags": ["algebra.foundations"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["8"],
+  "durationMinutes": 6,
+  "format": ["text", "worked_example"],
+  "difficulty": 2,
+  "curriculumRefs": {
+    "ac9": ["AC9M8A01"],
+    "nsw": ["MA4-ALG-C-01"],
+    "vic": ["VC2M8A01"],
+    "wa": ["Year 8 Algebraic techniques"]
+  },
+  "aitslStandards": [],
+  "hook": "$2(x + 4) = 2x + 4$ is one of the most common errors when Year 8 students first expand brackets. They multiply the first term and forget the rest. An area model shows the part they left out, and substituting a number proves it.",
+  "coreIdeaMd": "**Expanding** a bracket means writing it without the bracket. The number outside the bracket multiplies **every** term inside it. This is the **distributive law**:\n\n$$a(b + c) = ab + ac$$\n\nStudents have used it with numbers since primary school, when they partitioned a number to multiply. An **area model** shows it: a rectangle whose side lengths are the two numbers being multiplied, so its area is their product. Split one side into parts and the rectangle splits into smaller rectangles, one for each part. Here is $3 \\times 24$, with 24 partitioned into 20 and 4:\n\n```visual\n{\"type\": \"area_model\", \"rows\": [3], \"cols\": [20, 4]}\n```\n\n$3 \\times 24 = 3 \\times 20 + 3 \\times 4 = 60 + 12 = 72$. The 3 multiplies the 20 **and** the 4.\n\nWith a pronumeral the picture is the same. $3(x + 6)$ is a rectangle 3 high and $x + 6$ long, so it has two parts: $3x$ and $18$. It also helps to read $3(x + 6)$ as three lots of $(x + 6)$: $(x + 6) + (x + 6) + (x + 6)$, which is $3x + 18$.",
+  "workedExampleMd": "**Expand $4(x + 3)$.**\n\n1. Draw a rectangle 4 high. Split the top into $x$ and $3$.\n2. Find the area of each part: $4 \\times x = 4x$ and $4 \\times 3 = 12$.\n\n```visual\n{\"type\": \"area_model\", \"rows\": [4], \"cols\": [\"x\", 3], \"cells\": [[\"4x\", \"12\"]]}\n```\n\n3. Add the parts: $4(x + 3) = 4x + 12$.\n4. **Check:** substitute $x = 2$. $4(2 + 3) = 20$, and $8 + 12 = 20$. ✓\n\n**With a subtraction inside: expand $5(x - 2)$.**\n\nA length can't be negative, so here the rectangle is only a grid to organise the products. The terms inside the bracket are $x$ and $-2$, each with its sign.\n\n```visual\n{\"type\": \"area_model\", \"rows\": [5], \"cols\": [\"x\", \"−2\"], \"cells\": [[\"5x\", \"−10\"]]}\n```\n\n1. $5 \\times x = 5x$.\n2. $5 \\times (-2) = -10$.\n3. So $5(x - 2) = 5x - 10$.\n4. **Check:** substitute $x = 3$. $5(3 - 2) = 5$, and $15 - 10 = 5$. ✓\n\n**In class:** when a student writes $5x - 2$, ask them to substitute $x = 3$ into both. $5(3 - 2) = 5$ but $15 - 2 = 13$, so the two can't be equal.",
+  "misconceptionIds": ["mis-brackets-first-term"],
+  "checkItems": [
+    {
+      "id": "alg-03-q1",
+      "stemMd": "Expand $3(x + 7)$.",
+      "type": "mcq",
+      "options": ["$3x + 21$", "$3x + 7$", "$3x + 10$"],
+      "answer": "$3x + 21$",
+      "feedbackCorrect": "Yes. The 3 multiplies both terms in the bracket: $3 \\times x = 3x$ and $3 \\times 7 = 21$.",
+      "feedbackIncorrect": "Draw the area model: a rectangle 3 high, split along the top into $x$ and $7$. The two parts are $3 \\times x = 3x$ and $3 \\times 7 = 21$, so $3(x + 7) = 3x + 21$.",
+      "wrongAnswers": [
+        {
+          "answer": "$3x + 7$",
+          "misconceptionId": "mis-brackets-first-term",
+          "feedback": "The 3 multiplies the $x$ but not the $7$. In the area model the rectangle is 3 high and split into $x$ and $7$, so there are two parts: $3x$ and $3 \\times 7 = 21$. Substitute $x = 1$ to check: $3(1 + 7) = 24$, but $3 + 7 = 10$."
+        },
+        {
+          "answer": "$3x + 10$",
+          "feedback": "The 3 and the $7$ have been added. Expanding means multiplying: in the area model, the part beside the $7$ is $3 \\times 7 = 21$, so the answer is $3x + 21$."
+        }
+      ],
+      "incremental": true,
+      "skill": "algebra.expand-single-bracket",
+      "parallels": [
+        {
+          "id": "alg-03-q1-p1",
+          "stemMd": "Expand $2(x + 9)$.",
+          "type": "mcq",
+          "options": ["$2x + 9$", "$2x + 18$", "$2x + 11$"],
+          "answer": "$2x + 18$",
+          "feedbackCorrect": "Yes. The 2 multiplies both terms in the bracket: $2 \\times x = 2x$ and $2 \\times 9 = 18$.",
+          "feedbackIncorrect": "Draw the area model: a rectangle 2 high, split along the top into $x$ and $9$. The two parts are $2 \\times x = 2x$ and $2 \\times 9 = 18$, so $2(x + 9) = 2x + 18$.",
+          "wrongAnswers": [
+            {
+              "answer": "$2x + 9$",
+              "misconceptionId": "mis-brackets-first-term",
+              "feedback": "The 2 multiplies the $x$ but not the $9$. In the area model the rectangle is 2 high and split into $x$ and $9$, so there are two parts: $2x$ and $2 \\times 9 = 18$. Substitute $x = 1$ to check: $2(1 + 9) = 20$, but $2 + 9 = 11$."
+            },
+            {
+              "answer": "$2x + 11$",
+              "feedback": "The 2 and the $9$ have been added. Expanding means multiplying: in the area model, the part beside the $9$ is $2 \\times 9 = 18$, so the answer is $2x + 18$."
+            }
+          ],
+          "workedSolutionMd": "1. Draw a rectangle 2 high. Split the top into $x$ and $9$.\n2. Find each part: $2 \\times x = 2x$ and $2 \\times 9 = 18$.\n3. Add the parts: $2x + 18$.\n4. **Check:** substitute $x = 1$. $2(1 + 9) = 20$ and $2 + 18 = 20$. ✓"
+        },
+        {
+          "id": "alg-03-q1-p2",
+          "stemMd": "Expand $5(x + 4)$.",
+          "type": "mcq",
+          "options": ["$5x + 9$", "$5x + 4$", "$5x + 20$"],
+          "answer": "$5x + 20$",
+          "feedbackCorrect": "Yes. The 5 multiplies both terms in the bracket: $5 \\times x = 5x$ and $5 \\times 4 = 20$.",
+          "feedbackIncorrect": "Draw the area model: a rectangle 5 high, split along the top into $x$ and $4$. The two parts are $5 \\times x = 5x$ and $5 \\times 4 = 20$, so $5(x + 4) = 5x + 20$.",
+          "wrongAnswers": [
+            {
+              "answer": "$5x + 4$",
+              "misconceptionId": "mis-brackets-first-term",
+              "feedback": "The 5 multiplies the $x$ but not the $4$. In the area model the rectangle is 5 high and split into $x$ and $4$, so there are two parts: $5x$ and $5 \\times 4 = 20$. Substitute $x = 1$ to check: $5(1 + 4) = 25$, but $5 + 4 = 9$."
+            },
+            {
+              "answer": "$5x + 9$",
+              "feedback": "The 5 and the $4$ have been added. Expanding means multiplying: in the area model, the part beside the $4$ is $5 \\times 4 = 20$, so the answer is $5x + 20$."
+            }
+          ],
+          "workedSolutionMd": "1. Draw a rectangle 5 high. Split the top into $x$ and $4$.\n2. Find each part: $5 \\times x = 5x$ and $5 \\times 4 = 20$.\n3. Add the parts: $5x + 20$.\n4. **Check:** substitute $x = 1$. $5(1 + 4) = 25$ and $5 + 20 = 25$. ✓"
+        }
+      ]
+    },
+    {
+      "id": "alg-03-q2",
+      "stemMd": "Expand $4(x - 5)$.",
+      "type": "mcq",
+      "options": ["$4x - 5$", "$4x - 20$", "$x - 20$"],
+      "answer": "$4x - 20$",
+      "feedbackCorrect": "Yes. The 4 multiplies both terms: $4 \\times x = 4x$ and $4 \\times (-5) = -20$.",
+      "feedbackIncorrect": "Use the area model as a grid: 4 down the side, $x$ and $-5$ along the top. The two cells are $4x$ and $4 \\times (-5) = -20$, so $4(x - 5) = 4x - 20$.",
+      "wrongAnswers": [
+        {
+          "answer": "$4x - 5$",
+          "misconceptionId": "mis-brackets-first-term",
+          "feedback": "The 4 multiplies the $x$ but not the $-5$. The grid has two cells, $4x$ and $4 \\times (-5) = -20$, so the answer is $4x - 20$. Substitute $x = 6$ to check: $4(6 - 5) = 4$, and $24 - 20 = 4$, but $24 - 5 = 19$."
+        },
+        {
+          "answer": "$x - 20$",
+          "feedback": "The 4 multiplies the $-5$ but not the $x$. It multiplies every term in the bracket: $4 \\times x = 4x$ and $4 \\times (-5) = -20$, so $4x - 20$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Write $2(x + 4) = 2x + 4$ on the board and ask students to substitute $x = 3$ into each side. When the sides don't match ($14$ and $10$), ask them to draw the area model and find the part that is missing. Then have them expand $6(x + 5)$ and check it the same way, using the words \"substitute\" and \"term\" as they explain.",
+  "reflectPrompt": "When your students expand a bracket such as $3(x + 7)$, can they say why the 3 multiplies the 7 as well as the $x$? Which would convince them more, the area model or substituting a number?",
+  "reviewedBy": null
+}

@@ -1,0 +1,103 @@
+{
+  "id": "prop-04-percentage-change",
+  "moduleId": "mod-proportional",
+  "title": "Percentage change: a percentage of what?",
+  "domain": "CK",
+  "tags": ["number.proportional"],
+  "audience": ["out_of_field", "early_career", "secondary"],
+  "yearLevels": ["8", "9"],
+  "durationMinutes": 6,
+  "format": ["text", "worked_example"],
+  "difficulty": 2,
+  "curriculumRefs": {
+    "ac9": ["AC9M8N05"],
+    "nsw": ["MA4-FRC-C-01"],
+    "vic": ["VC2M8N05"],
+    "wa": ["Year 8 Calculating with number"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask a class what happens to a price that goes up 10% and then comes down 10%, and most will say it is back where it started. It isn't. Each percentage is of a different amount, and that idea is what compound interest and depreciation are built on in later years.",
+  "coreIdeaMd": "A percentage is always a percentage **of** something. After a price changes, the next percentage is of the **new** price.\n\nA **bar model** shows this. Each bar is one price, split into 10 equal parts, so each part is 10% of that price. Here a \\$200 price goes up 10%, then the new price comes down 10%:\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"label\": \"Up 10%\", \"parts\": [{\"size\": 20, \"label\": \"20\"}, {\"size\": 20, \"label\": \"20\"}, {\"size\": 20, \"label\": \"20\"}, {\"size\": 20, \"label\": \"20\"}, {\"size\": 20, \"label\": \"20\"}, {\"size\": 20, \"label\": \"20\"}, {\"size\": 20, \"label\": \"20\"}, {\"size\": 20, \"label\": \"20\"}, {\"size\": 20, \"label\": \"20\"}, {\"size\": 20, \"label\": \"20\"}, {\"size\": 20, \"label\": \"+20\", \"shaded\": true}]}, {\"label\": \"Down 10%\", \"parts\": [{\"size\": 22, \"label\": \"22\"}, {\"size\": 22, \"label\": \"22\"}, {\"size\": 22, \"label\": \"22\"}, {\"size\": 22, \"label\": \"22\"}, {\"size\": 22, \"label\": \"22\"}, {\"size\": 22, \"label\": \"22\"}, {\"size\": 22, \"label\": \"22\"}, {\"size\": 22, \"label\": \"22\"}, {\"size\": 22, \"label\": \"22\"}, {\"size\": 22, \"label\": \"−22\", \"shaded\": true}]}], \"total\": \"$200 → $220 → $198\"}\n```\n\n- Up 10%: 10% of \\$200 is \\$20, so the price becomes \\$220.\n- Down 10%: 10% of \\$220 is \\$22, so the price becomes \\$198.\n\nThe second 10% is of a larger amount, so it takes away more than the first one added.\n\nA quicker way is a **multiplier**. Increasing by 10% leaves 110% of the amount, so you multiply by $1.1$. Decreasing by 10% leaves 90%, so you multiply by $0.9$. Two changes in a row are two multipliers: $200 \\times 1.1 \\times 0.9 = 198$. Because $1.1 \\times 0.9 = 0.99$, up 10% then down 10% always ends 1% below the start, whatever the starting price.",
+  "workedExampleMd": "**A \\$80 pair of shoes goes up in price by 25%. Then the new price is cut by 25% in a sale. What is the sale price?**\n\n1. First change: 25% of \\$80 is \\$20, so the price becomes \\$100. As a multiplier: $80 \\times 1.25 = 100$.\n2. Second change: 25% of the **new** price, \\$100, is \\$25, so the sale price is \\$75. As a multiplier: $100 \\times 0.75 = 75$.\n3. The sale price is **\\$75**, not \\$80.\n\n**For any starting price:** $1.25 \\times 0.75 = 0.9375$, so the sale price is 93.75% of the original price, 6.25% less. Check: $80 \\times 0.9375 = 75$. ✓\n\n**In class:** before any calculation, ask \"25% of what?\" for each change, and have students name the amount out loud.",
+  "misconceptionIds": ["mis-percent-up-down"],
+  "checkItems": [
+    {
+      "id": "prop-04-q1",
+      "stemMd": "A bike costs \\$300. The price goes up by 10%. Then the new price goes down by 10%. What is the final price, in dollars?",
+      "type": "numeric",
+      "answer": "297",
+      "feedbackCorrect": "Yes. 10% of \\$300 is \\$30, giving \\$330. The second 10% is of \\$330, which is \\$33, giving \\$297. As multipliers: $300 \\times 1.1 \\times 0.9 = 297$.",
+      "feedbackIncorrect": "Do one change at a time, and take each percentage of the price at that moment. 10% of \\$300 is \\$30, so the price becomes \\$330. The second 10% is of \\$330: that is \\$33, so the final price is \\$297. As multipliers: $300 \\times 1.1 \\times 0.9 = 297$.",
+      "wrongAnswers": [
+        {
+          "answer": "300",
+          "misconceptionId": "mis-percent-up-down",
+          "feedback": "The two changes are both 10%, but not of the same amount. The first is 10% of \\$300, which is \\$30. The second is 10% of \\$330, which is \\$33. So the price ends at \\$297, not \\$300. As multipliers: $300 \\times 1.1 \\times 0.9 = 297$."
+        }
+      ],
+      "incremental": true,
+      "skill": "number.successive-percentage-change",
+      "parallels": [
+        {
+          "id": "prop-04-q1-p1",
+          "stemMd": "A bike costs \\$150. The price goes up by 20%. Then the new price goes down by 20%. What is the final price, in dollars?",
+          "type": "numeric",
+          "answer": "144",
+          "feedbackCorrect": "Yes. 20% of \\$150 is \\$30, giving \\$180. The second 20% is of \\$180, which is \\$36, giving \\$144. As multipliers: $150 \\times 1.2 \\times 0.8 = 144$.",
+          "feedbackIncorrect": "Do one change at a time, and take each percentage of the price at that moment. 20% of \\$150 is \\$30, so the price becomes \\$180. The second 20% is of \\$180: that is \\$36, so the final price is \\$144. As multipliers: $150 \\times 1.2 \\times 0.8 = 144$.",
+          "wrongAnswers": [
+            {
+              "answer": "150",
+              "misconceptionId": "mis-percent-up-down",
+              "feedback": "The two changes are both 20%, but not of the same amount. The first is 20% of \\$150, which is \\$30. The second is 20% of \\$180, which is \\$36. So the price ends at \\$144, not \\$150. As multipliers: $150 \\times 1.2 \\times 0.8 = 144$."
+            }
+          ],
+          "workedSolutionMd": "1. First change: 20% of \\$150 is \\$30, so the price becomes \\$180 ($150 \\times 1.2 = 180$).\n2. Second change: 20% of the **new** price, \\$180, is \\$36, so the price becomes \\$144 ($180 \\times 0.8 = 144$).\n3. **\\$144.** The second 20% is of a different amount, so the price does not return to \\$150."
+        },
+        {
+          "id": "prop-04-q1-p2",
+          "stemMd": "A bike costs \\$160. The price goes down by 25%. Then the new price goes up by 25%. What is the final price, in dollars?",
+          "type": "numeric",
+          "answer": "150",
+          "feedbackCorrect": "Yes. 25% of \\$160 is \\$40, giving \\$120. The second 25% is of \\$120, which is \\$30, giving \\$150. As multipliers: $160 \\times 0.75 \\times 1.25 = 150$.",
+          "feedbackIncorrect": "Do one change at a time, and take each percentage of the price at that moment. 25% of \\$160 is \\$40, so the price becomes \\$120. The second 25% is of \\$120: that is \\$30, so the final price is \\$150. As multipliers: $160 \\times 0.75 \\times 1.25 = 150$.",
+          "wrongAnswers": [
+            {
+              "answer": "160",
+              "misconceptionId": "mis-percent-up-down",
+              "feedback": "The two changes are both 25%, but not of the same amount. The first is 25% of \\$160, which is \\$40. The second is 25% of \\$120, which is \\$30. So the price ends at \\$150, not \\$160. As multipliers: $160 \\times 0.75 \\times 1.25 = 150$."
+            }
+          ],
+          "workedSolutionMd": "1. First change: 25% of \\$160 is \\$40, so the price becomes \\$120 ($160 \\times 0.75 = 120$).\n2. Second change: 25% of the **new** price, \\$120, is \\$30, so the price becomes \\$150 ($120 \\times 1.25 = 150$).\n3. **\\$150.** The second 25% is of a different amount, so the price does not return to \\$160."
+        }
+      ]
+    },
+    {
+      "id": "prop-04-q2",
+      "stemMd": "A shop puts all its prices up by 30%. A month later it has a sale: 30% off the new prices. Which statement about the sale price of each item is true?",
+      "type": "mcq",
+      "options": [
+        "It is the same as the original price",
+        "It is 9% less than the original price",
+        "It is 30% less than the original price"
+      ],
+      "answer": "It is 9% less than the original price",
+      "feedbackCorrect": "Yes. Up 30% is a multiplier of $1.3$, and 30% off is a multiplier of $0.7$. $1.3 \\times 0.7 = 0.91$, so the sale price is 91% of the original: 9% less, whatever the item cost.",
+      "feedbackIncorrect": "Write each change as a multiplier. Up 30% leaves 130% of the price, a multiplier of $1.3$. Then 30% off leaves 70% of the new price, a multiplier of $0.7$. $1.3 \\times 0.7 = 0.91$, so the sale price is 91% of the original: 9% less.",
+      "wrongAnswers": [
+        {
+          "answer": "It is the same as the original price",
+          "misconceptionId": "mis-percent-up-down",
+          "feedback": "The 30% off is taken from the higher price, so it takes away more than the 30% rise added. As multipliers: $1.3 \\times 0.7 = 0.91$, so the sale price is 91% of the original, 9% less. Try it with a \\$100 item: up 30% is \\$130, and 30% of \\$130 is \\$39, leaving \\$91."
+        },
+        {
+          "answer": "It is 30% less than the original price",
+          "feedback": "The 30% rise has to be taken into account too. As multipliers: $1.3 \\times 0.7 = 0.91$, so the sale price is 91% of the original, 9% less."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Ask students to predict, then work out with multipliers: a \\$500 phone goes up 10%, then the new price goes down 10%. Is it back to \\$500? ($500 \\times 1.1 \\times 0.9 = 495$.) Then ask: which gives the lower final price, going down 10% first and then up 10%, or up first and then down? Have them use the multipliers to explain why the order makes no difference.",
+  "reflectPrompt": "When your students meet two percentage changes in a row, do they ask what the second percentage is a percentage of? What question would get them to check before they calculate?",
+  "reviewedBy": null
+}

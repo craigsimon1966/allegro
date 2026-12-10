@@ -14,30 +14,20 @@
     {
       "id": "mod-algebra-foundations",
       "title": "Algebraic thinking foundations",
-      "summary": "The equals sign as a balance, and collecting like terms.",
-      "unitIds": [
-        "alg-01-equals-sign",
-        "alg-02-simplifying"
-      ]
+      "summary": "The equals sign as a balance, collecting like terms and expanding a single bracket.",
+      "unitIds": ["alg-01-equals-sign", "alg-02-simplifying", "alg-03-single-bracket"]
     },
     {
       "id": "mod-algebra-errors",
       "title": "Common algebra errors",
       "summary": "",
-      "unitIds": [
-        "mc-01-goes-up-by",
-        "mc-02-pronumerals"
-      ]
+      "unitIds": ["mc-01-goes-up-by", "mc-02-pronumerals"]
     },
     {
       "id": "mod-checking",
       "title": "Checking for understanding",
       "summary": "",
-      "unitIds": [
-        "cfu-01-hinge-questions",
-        "cfu-02-mini-whiteboards",
-        "cfu-03-exit-tickets"
-      ]
+      "unitIds": ["cfu-01-hinge-questions", "cfu-02-mini-whiteboards", "cfu-03-exit-tickets"]
     },
     {
       "id": "mod-proportional",
@@ -46,68 +36,51 @@
       "unitIds": [
         "prop-01-ratio-tables",
         "prop-02-percentages",
-        "prop-03-ratio-vs-fraction"
+        "prop-03-ratio-vs-fraction",
+        "prop-04-percentage-change"
       ]
     },
     {
       "id": "mod-out-of-field",
       "title": "Teaching out of field",
       "summary": "",
-      "unitIds": [
-        "oof-01-you-are-not-alone"
-      ]
+      "unitIds": ["oof-01-you-are-not-alone"]
     },
     {
       "id": "mod-routines",
       "title": "Classroom routines",
       "summary": "",
-      "unitIds": [
-        "pk-routines-01-entry",
-        "pk-routines-02-transitions"
-      ]
+      "unitIds": ["pk-routines-01-entry", "pk-routines-02-transitions"]
     },
     {
       "id": "mod-differentiation",
       "title": "Differentiation",
       "summary": "",
-      "unitIds": [
-        "pck-diff-01-three-entry-points"
-      ]
+      "unitIds": ["pck-diff-01-three-entry-points"]
     },
     {
       "id": "mod-explicit",
       "title": "Explicit instruction",
       "summary": "",
-      "unitIds": [
-        "pk-explicit-01-worked-examples",
-        "pk-explicit-02-i-do-we-do-you-do"
-      ]
+      "unitIds": ["pk-explicit-01-worked-examples", "pk-explicit-02-i-do-we-do-you-do"]
     },
     {
       "id": "mod-assessment",
       "title": "Assessment and feedback",
       "summary": "",
-      "unitIds": [
-        "assess-fb-01-feedback",
-        "assess-sc-01-success-criteria"
-      ]
+      "unitIds": ["assess-fb-01-feedback", "assess-sc-01-success-criteria"]
     },
     {
       "id": "mod-wellbeing",
       "title": "Wellbeing",
       "summary": "",
-      "unitIds": [
-        "wb-01-workload"
-      ]
+      "unitIds": ["wb-01-workload"]
     },
     {
       "id": "mod-context",
       "title": "Your school context",
       "summary": "",
-      "unitIds": [
-        "ctx-regional-01",
-        "ctx-casual-01"
-      ]
+      "unitIds": ["ctx-regional-01", "ctx-casual-01"]
     },
     {
       "id": "mod-primary",
@@ -129,6 +102,7 @@
       "summary": "Fractions, multiplication, decimals, area and chance: the ideas students need before Year 7.",
       "unitIds": [
         "pri-frac-01",
+        "pri-frac-02",
         "pri-mult-01",
         "pri-pv-01",
         "pri-meas-01",
@@ -139,33 +113,19 @@
       "id": "mod-years-7-8",
       "title": "Years 7 and 8: number, measurement and data",
       "summary": "Negative numbers, triangle area and choosing the right average.",
-      "unitIds": [
-        "sec-int-01",
-        "sec-meas-01",
-        "sec-stat-01"
-      ]
+      "unitIds": ["sec-int-01", "sec-meas-01", "sec-stat-01"]
     },
     {
       "id": "mod-years-9-10",
       "title": "Years 9 and 10: algebra and trigonometry",
       "summary": "Expanding brackets, linear or exponential, and choosing a trigonometric ratio.",
-      "unitIds": [
-        "sec-expand-01",
-        "sec-nonlin-01",
-        "sec-trig-01"
-      ]
+      "unitIds": ["sec-expand-01", "sec-nonlin-01", "sec-trig-01"]
     },
     {
       "id": "mod-senior-general",
       "title": "Years 11 and 12: general maths",
       "summary": "Compound interest, linear models, the sine and cosine rules, correlation and critical paths.",
-      "unitIds": [
-        "sen-fin-01",
-        "sen-lin-01",
-        "sen-meas-01",
-        "sen-stat-01",
-        "sen-net-01"
-      ]
+      "unitIds": ["sen-fin-01", "sen-lin-01", "sen-meas-01", "sen-stat-01", "sen-net-01"]
     }
   ]
 }

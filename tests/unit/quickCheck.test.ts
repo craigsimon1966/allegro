@@ -139,6 +139,44 @@ const VERIFIERS: Record<string, Verifier> = {
       distractors: [`$\\frac{${part}}{${other}}$`, `$\\frac{${other}}{${a + b}}$`],
     };
   },
+  'number.compare-unit-fractions': (q) => {
+    const m = /^Which is larger, \$\\frac\{1\}\{(\d+)\}\$ or \$\\frac\{1\}\{(\d+)\}\$\?$/.exec(
+      q.stemMd,
+    )!;
+    const [a, b] = [Number(m[1]), Number(m[2])];
+    expect(a).not.toBe(b);
+    const frac = (d: number) => `$\\frac{1}{${d}}$`;
+    return {
+      answer: frac(Math.min(a, b)),
+      distractors: [frac(Math.max(a, b)), 'They are the same size'],
+    };
+  },
+  'algebra.expand-single-bracket': (q) => {
+    const m = /^Expand \$(\d+)\(x \+ (\d+)\)\$\.$/.exec(q.stemMd)!;
+    const [k, c] = [Number(m[1]), Number(m[2])];
+    // Keeps the three options different: no multiplying by 1, and k × c is not k + c.
+    expect(k).toBeGreaterThan(1);
+    expect(k).not.toBe(c);
+    return { answer: `$${k}x + ${k * c}$`, distractors: [`$${k}x + ${c}$`, `$${k}x + ${k + c}$`] };
+  },
+  'number.successive-percentage-change': (q) => {
+    const m =
+      /costs \\\$(\d+)\. The price goes (up|down) by (\d+)%\. Then the new price goes (up|down) by (\d+)%\./.exec(
+        q.stemMd,
+      )!;
+    const [start, first, p, second, p2] = [Number(m[1]), m[2]!, Number(m[3]), m[4]!, Number(m[5])];
+    expect(p2).toBe(p);
+    expect(second).not.toBe(first);
+    const end = start * (1 + p / 100) * (1 - p / 100);
+    expect(Number.isInteger(Math.round(end * 1e9) / 1e9)).toBe(true);
+    // The misconception answer (back to the start) has its own feedback.
+    expect(
+      (q.wrongAnswers ?? []).some(
+        (w) => w.answer === String(start) && w.misconceptionId === 'mis-percent-up-down',
+      ),
+    ).toBe(true);
+    return { answer: String(Math.round(end)), distractors: [] };
+  },
 };
 
 describe('incremental quick check items', () => {
@@ -148,8 +186,11 @@ describe('incremental quick check items', () => {
     expect(incremental.map((q) => q.id).sort()).toEqual([
       'alg-01-q1',
       'alg-02-q1',
+      'alg-03-q1',
       'lin-02-q1',
+      'pri-frac-02-q1',
       'prop-03-q1',
+      'prop-04-q1',
     ]);
     for (const q of incremental) expect(VERIFIERS[q.skill!]).toBeDefined();
   });
@@ -159,6 +200,8 @@ describe('incremental quick check items', () => {
       it(`${v.id} has exactly one correct answer, and it is the one marked`, () => {
         const { answer, distractors } = VERIFIERS[q.skill!]!(v);
         expect(sameMaths(v.answer, answer)).toBe(true);
+        // A typed (numeric) answer has no options to check.
+        if (v.type === 'numeric') return;
         const opts = v.options ?? [];
         expect(opts.filter((o) => sameMaths(o, answer))).toHaveLength(1);
         for (const d of distractors) expect(opts.some((o) => sameMaths(o, d))).toBe(true);
@@ -187,4 +230,3 @@ describe('numeric answers with a percent sign', () => {
     expect(wrongFeedback(q, '400%').misconceptionId).toBe('mis-percent-wrong-way');
   });
 });
-
