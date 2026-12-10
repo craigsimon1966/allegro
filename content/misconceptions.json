@@ -441,14 +441,6 @@
       "diagnosticQuestion": "Jade scored 80 in a test with mean 74 and standard deviation 3, and 85 in a test with mean 79 and standard deviation 6. In which test did she do better compared with the class?"
     },
     {
-      "id": "mis-shape-prototype",
-      "topicTag": "primary.shape-position",
-      "studentSays": "That's not a triangle. It's upside down.",
-      "whyItHappens": "Most pictures young students see show a triangle with a flat base, a point at the top and sides of about equal length. Students learn the picture, not the rule, so a triangle that is turned, long and thin, or lopsided does not look like \"a triangle\" to them. Naming shapes by how they look comes before naming them by their properties.",
-      "howToRespond": "Make a triangle from 3 straws and turn it slowly while students watch. Ask after each turn: how many straight sides? how many corners? Did it stop being a triangle? Then change the straws to make long thin and lopsided triangles, and sort a mix of shapes by counting sides and corners, not by how they look.",
-      "diagnosticQuestion": "Show a long, thin triangle with its point at the bottom. Ask: is this a triangle? How do you know?"
-    },
-    {
       "id": "mis-skip-tens-to-decade",
       "topicTag": "primary.patterns-groups",
       "studentSays": "Start at 6 and count by tens: 6, 10, 20, 30.",
@@ -479,6 +471,14 @@
       "whyItHappens": "In the earlier years each picture in a picture graph stands for one thing, so counting pictures always gave the answer. When a key says one picture stands for 2 or 5, students skip the key and keep counting pictures. Part pictures make this worse, because a half picture is counted as a whole one or ignored.",
       "howToRespond": "Before reading any row, have students read the key aloud and say what one picture is worth. Then count the row in that number: 2, 4, 6. Build the graph with real counters first, putting 2 counters under each picture, so the key is something they can see.",
       "diagnosticQuestion": "In a picture graph each picture stands for 5 books. One row has 3 pictures. How many books is that?"
+    },
+    {
+      "id": "mis-teen-reversal",
+      "topicTag": "primary.early-number",
+      "studentSays": "Fourteen. (Writes 41.)",
+      "whyItHappens": "In English the teen words say the ones first: \"four-teen\" sounds like 4 and then ten. Students write the digits in the order they hear them. Every other two-digit number (twenty-four, thirty-six) says the tens first, so the teens are the odd ones out, and students who have not yet linked the 1 in 14 to a ten have nothing to check against.",
+      "howToRespond": "Build teen numbers with a full ten frame and some loose counters, and say them the \"tens way\" as well: \"one ten and four ones, fourteen\". Point to the full frame as you write the 1 and to the loose counters as you write the 4. Put 14 and 41 side by side and build both, so students see how different they are.",
+      "diagnosticQuestion": "Say \"seventeen\". Ask the student to write it and then show it with ten frames."
     }
   ]
 }
