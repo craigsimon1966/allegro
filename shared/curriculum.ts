@@ -254,8 +254,17 @@ export function lessonTopicsFor(year: string, state?: string | null) {
       topicFitsYear(t.id, year) &&
       // A lesson topic is maths content with official codes. A general teaching approach
       // (such as differentiation) is learnt in the week, not planned as a lesson topic.
-      topicRefs(t.id).ac9.length > 0,
+      topicRefs(t.id).ac9.length > 0 &&
+      // Victoria and WA have their own lists. A topic shows there only once it has an
+      // official code for that year, so a teacher never plans from an unmatched topic.
+      stateCodesFit(t.id, year, stateById(state)?.id),
   );
+}
+
+function stateCodesFit(tagId: string, year: string, state?: string) {
+  if (state === 'VIC') return (topicRefs(tagId).vic ?? []).some((c) => checkVic(c, [year]));
+  if (state === 'WA') return (topicRefs(tagId).wa ?? []).some((c) => checkWa(c, [year]));
+  return true;
 }
 
 /** A topic's codes (content/tags.json), for lessons. Checking against the year happens on display. */

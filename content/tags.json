@@ -568,18 +568,24 @@
       "yearLevels": ["7", "8", "9", "10"],
       "curriculum": {
         "ac9": [
+          "AC9M7P01",
           "AC9M7ST01",
           "AC9M7ST02",
-          "AC9M7P01",
-          "AC9M8ST02",
           "AC9M8P01",
           "AC9M8P02",
-          "AC9M9ST03",
+          "AC9M8ST02",
           "AC9M9P01",
           "AC9M9P02",
+          "AC9M9P03",
+          "AC9M9ST01",
+          "AC9M9ST02",
+          "AC9M9ST03",
+          "AC9M9ST04",
+          "AC9M10P01",
+          "AC9M10P02",
+          "AC9M10ST01",
           "AC9M10ST02",
-          "AC9M10ST03",
-          "AC9M10P01"
+          "AC9M10ST03"
         ],
         "nsw": [
           "MA4-DAT-C-01",
@@ -658,6 +664,43 @@
           "Year 9 Two-dimensional space and structures",
           "Year 10 Two-dimensional space and structures"
         ]
+      }
+    },
+    {
+      "id": "measurement.solids",
+      "domain": "CK",
+      "label": "Surface area, volume and measurement accuracy",
+      "yearLevels": ["9", "10"],
+      "curriculum": {
+        "ac9": ["AC9M9M01", "AC9M9M04", "AC9M10M01", "AC9M10M04"],
+        "nsw": ["MA5-ARE-C-01", "MA5-VOL-C-01"],
+        "vic": [],
+        "wa": []
+      }
+    },
+    {
+      "id": "number.financial",
+      "domain": "CK",
+      "label": "Financial maths: earning, spending and interest",
+      "yearLevels": ["9", "10"],
+      "curriculum": {
+        "ac9": ["AC9M9A05", "AC9M10A04"],
+        "nsw": ["MA5-FIN-C-01", "MA5-FIN-C-02"],
+        "vic": ["VC2M9A06", "VC2M10A15"],
+        "wa": []
+      }
+    },
+    {
+      "id": "number.real",
+      "domain": "CK",
+      "label": "Real numbers, approximation and very large or small quantities",
+      "yearLevels": ["9", "10"],
+      "lessonOnly": true,
+      "curriculum": {
+        "ac9": ["AC9M9N01", "AC9M9M02", "AC9M10N01", "AC9M10M02"],
+        "nsw": [],
+        "vic": [],
+        "wa": []
       }
     },
     {

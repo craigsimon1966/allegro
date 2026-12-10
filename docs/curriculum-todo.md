@@ -193,6 +193,16 @@ Victorian Curriculum 2.0 codes (VCAA) and WA Curriculum entries (SCSA) were adde
 | algebra.non-linear             | 9, 10       | VC2M9A05, VC2M9A07, VC2M10A11, VC2M10A14, VC2M10A15                                                                             | Y9 Linear and non-linear patterns and relationships; Y9 Linear and non-linear equations and inequalities; Y10 Linear and non-linear patterns and relationships; Y10 Linear and non-linear equations and inequalities                                                                                                                           |            |      |
 | measurement.trigonometry       | 9, 10       | VC2M9M03, VC2M9SP01, VC2M10M03                                                                                                  | Y9 Two-dimensional space and structures; Y10 Two-dimensional space and structures                                                                                                                                                                                                                                                              |            |      |
 
+### Stage 5 topics waiting on Victorian and WA entries (10 Dec 2026)
+
+These three Year 9 and 10 topics were added for the Stage 5 set. Victoria's and WA's lists in Allegro hold only the entries already in use, and their source documents can't be downloaded from the build machine, so the matching entries need to be extracted the same way as before (docs/vic-wa-curriculum-source.md). Until then, a teacher in Victoria or WA does not see the topic in Plan a lesson.
+
+| Topic              | Years | Victorian Curriculum 2.0                                       | WA Curriculum |
+| ------------------ | ----- | -------------------------------------------------------------- | ------------- |
+| measurement.solids | 9, 10 | needed (surface area, volume, measurement error)               | needed        |
+| number.financial   | 9, 10 | VC2M9A06, VC2M10A15 (already in the list)                      | needed        |
+| number.real        | 9, 10 | needed (real numbers, scientific notation, logarithmic scales) | needed        |
+
 ### Worth a look
 
 - Victorian Curriculum 2.0 splits some AC v9 descriptions in two, so a few units carry two Victorian codes for one AC v9 code: Year 7 percentages (VC2M7N06, VC2M7N07), Year 8 percentages (VC2M8N05, VC2M8N06), Year 9 linear graphs (VC2M9A03, VC2M9A04), and Year 10 algebra (VC2M10A01, A02 and A04; A08 and A09; A11 and A14).

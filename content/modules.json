@@ -171,8 +171,16 @@
         "sec-factor-01",
         "sec-grad-01",
         "sec-sci-01",
-        "sec-compound-01"
+        "sec-compound-01",
+        "sec-equ3-01",
+        "sec-elev-01"
       ]
+    },
+    {
+      "id": "mod-years-9-10-applied",
+      "title": "Years 9 and 10: measurement, money and data",
+      "summary": "Surface area and volume of prisms and cylinders, simple interest and scatterplots.",
+      "unitIds": ["sec-surface-01", "sec-volume-01", "sec-interest-01", "sec-bivar-01"]
     },
     {
       "id": "mod-senior-general",

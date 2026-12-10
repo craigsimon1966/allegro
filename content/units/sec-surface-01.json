@@ -1,0 +1,70 @@
+{
+  "id": "sec-surface-01",
+  "moduleId": "mod-years-9-10-applied",
+  "title": "Surface area of prisms: count every face",
+  "domain": "CK",
+  "tags": ["measurement.solids"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9M01"],
+    "nsw": ["MA5-ARE-C-01"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask a Year 9 class for the surface area of a box drawn on the board and many add the three faces they can see. The drawing hides half the faces. A quick list of every face, with how many of each, makes the hidden ones count.",
+  "coreIdeaMd": "The **surface area** of a solid is the total area of all its faces, in square units. A **right prism** has two identical ends joined by rectangles, one for each side of the end.\n\nA drawing shows only some faces. The **hidden edges** are drawn dashed, and each hidden face matches a face you can see. List every face before adding:\n\n- **Rectangular prism**: 3 pairs of faces, so $SA = 2(lw + lh + wh)$.\n- **Triangular prism**: 2 triangles and 3 rectangles, one rectangle for each side of the triangle.\n\nA **net** (the solid unfolded flat) is the best check: every face appears once.",
+  "workedExampleMd": "**Find the surface area of this triangular prism. The triangle ends are right-angled, with sides 6 cm, 8 cm and 10 cm.**\n\n```visual\n{\"type\": \"solid\", \"shape\": \"triangular_prism\", \"size\": [6, 12, 8], \"labels\": [\"6 cm\", \"12 cm\", \"8 cm\"]}\n```\n\n| Face | How many | Area (cm²) | Total (cm²) |\n|---|---|---|---|\n| Triangle end | 2 | $\\frac{1}{2} \\times 6 \\times 8 = 24$ | 48 |\n| Base rectangle | 1 | $6 \\times 12 = 72$ | 72 |\n| Back rectangle | 1 | $8 \\times 12 = 96$ | 96 |\n| Sloping rectangle | 1 | $10 \\times 12 = 120$ | 120 |\n\n$SA = 48 + 72 + 96 + 120 = 336$ cm².\n\n**In class:** the sloping rectangle uses the 10 cm side, which is not labelled on the drawing. Ask students which length each rectangle uses before they multiply.",
+  "misconceptionIds": ["mis-sa-visible-faces"],
+  "checkItems": [
+    {
+      "id": "sec-surface-01-q1",
+      "stemMd": "Find the surface area of this rectangular prism.\n\n```visual\n{\"type\": \"solid\", \"shape\": \"rectangular_prism\", \"size\": [7, 4, 3], \"labels\": [\"7 cm\", \"4 cm\", \"3 cm\"]}\n```",
+      "type": "mcq",
+      "options": ["122 cm²", "61 cm²", "84 cm²"],
+      "answer": "122 cm²",
+      "feedbackCorrect": "Yes. $SA = 2(7 \\times 4 + 7 \\times 3 + 4 \\times 3) = 2(28 + 21 + 12) = 122$ cm².",
+      "feedbackIncorrect": "A rectangular prism has 3 pairs of faces. $SA = 2(28 + 21 + 12) = 122$ cm².",
+      "wrongAnswers": [
+        {
+          "answer": "61 cm²",
+          "misconceptionId": "mis-sa-visible-faces",
+          "feedback": "That adds only the three faces you can see. Each one has a matching hidden face, so double it: 122 cm²."
+        },
+        {
+          "answer": "84 cm²",
+          "feedback": "$7 \\times 4 \\times 3 = 84$ is the volume (in cm³). Surface area adds the areas of the 6 faces: 122 cm²."
+        }
+      ]
+    },
+    {
+      "id": "sec-surface-01-q2",
+      "stemMd": "Liam says a box 10 cm long, 6 cm wide and 5 cm high has a surface area of 140 cm². What has he done?",
+      "type": "mcq",
+      "options": [
+        "Added only the three faces he can see; it should be 280 cm²",
+        "Worked it out correctly",
+        "Found the volume instead"
+      ],
+      "answer": "Added only the three faces he can see; it should be 280 cm²",
+      "feedbackCorrect": "Yes. $60 + 50 + 30 = 140$ is three faces. Doubling for the hidden faces gives 280 cm².",
+      "feedbackIncorrect": "$10 \\times 6 + 10 \\times 5 + 6 \\times 5 = 140$ is only three faces. The box has 6 faces, so the surface area is 280 cm².",
+      "wrongAnswers": [
+        {
+          "answer": "Worked it out correctly",
+          "misconceptionId": "mis-sa-visible-faces",
+          "feedback": "140 cm² counts only three faces. Each has a matching face on the other side, so the surface area is 280 cm²."
+        },
+        {
+          "answer": "Found the volume instead",
+          "feedback": "The volume is $10 \\times 6 \\times 5 = 300$ cm³. 140 is the total of three faces, half the surface area."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Bring in a cereal box. Before any calculating, have students predict how many faces it has, then cut it open into its net and label each face's area. Compare the class's three-face totals with the full surface area.",
+  "reflectPrompt": "When your students find surface area, do they list the faces first? Which solids in your next lesson have faces that are easy to miss?",
+  "reviewedBy": null
+}

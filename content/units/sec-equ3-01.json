@@ -1,0 +1,66 @@
+{
+  "id": "sec-equ3-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Equations with a fraction: undo in reverse order",
+  "domain": "CK",
+  "tags": ["algebra.techniques"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9", "10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M10A01"],
+    "nsw": ["MA5-EQU-C-01"]
+  },
+  "aitslStandards": [],
+  "hook": "Students who solve $3x + 5 = 20$ easily often start $\\frac{x + 5}{3} = 4$ by subtracting 5. It's the move that always worked before. The fraction bar changes the order, and a quick flowchart shows why.",
+  "coreIdeaMd": "To solve an equation, **undo the operations in reverse order**: the last thing done to $x$ is the first thing undone.\n\nA **fraction bar** groups the whole numerator. In $\\frac{x + 5}{3}$, the 5 is added first and then the whole of $x + 5$ is divided by 3. So the division is undone first, by multiplying both sides by 3.\n\nA **flowchart** shows the order: $x \\to$ add 5 $\\to$ divide by 3 $\\to 4$. Reading it backwards gives the solution steps.\n\nAlways **check** by substituting the answer into the original equation.",
+  "workedExampleMd": "**Solve $\\frac{2x - 3}{5} = 3$.**\n\nFlowchart: $x \\to$ multiply by 2 $\\to$ subtract 3 $\\to$ divide by 5 $\\to 3$.\n\n1. Undo divide by 5: multiply both sides by 5. $2x - 3 = 15$.\n2. Undo subtract 3: add 3 to both sides. $2x = 18$.\n3. Undo multiply by 2: divide both sides by 2. $x = 9$.\n\n**Check:** $\\frac{2 \\times 9 - 3}{5} = \\frac{15}{5} = 3$. Correct.\n\n**In class:** have students draw the flowchart before solving, then reverse each arrow.",
+  "misconceptionIds": ["mis-equation-undo-order"],
+  "checkItems": [
+    {
+      "id": "sec-equ3-01-q1",
+      "stemMd": "Solve $\\frac{x + 5}{3} = 4$.",
+      "type": "mcq",
+      "options": ["$x = 7$", "$x = -3$", "$x = 17$"],
+      "answer": "$x = 7$",
+      "feedbackCorrect": "Yes. Multiply by 3: $x + 5 = 12$, so $x = 7$. Check: $\\frac{12}{3} = 4$.",
+      "feedbackIncorrect": "Undo the division first: $x + 5 = 12$. Then subtract 5: $x = 7$.",
+      "wrongAnswers": [
+        {
+          "answer": "$x = -3$",
+          "misconceptionId": "mis-equation-undo-order",
+          "feedback": "That subtracts 5 first, but the 5 is inside the fraction. Multiply both sides by 3 first: $x + 5 = 12$, so $x = 7$."
+        },
+        {
+          "answer": "$x = 17$",
+          "feedback": "That adds 5 instead of subtracting it. From $x + 5 = 12$, subtract 5: $x = 7$."
+        }
+      ]
+    },
+    {
+      "id": "sec-equ3-01-q2",
+      "stemMd": "Solve $\\frac{3x + 4}{2} = 11$.",
+      "type": "mcq",
+      "options": ["$x = 6$", "$x = \\frac{14}{3}$", "$x = \\frac{26}{3}$"],
+      "answer": "$x = 6$",
+      "feedbackCorrect": "Yes. $3x + 4 = 22$, so $3x = 18$ and $x = 6$. Check: $\\frac{22}{2} = 11$.",
+      "feedbackIncorrect": "Multiply both sides by 2 first: $3x + 4 = 22$. Then $3x = 18$, so $x = 6$.",
+      "wrongAnswers": [
+        {
+          "answer": "$x = \\frac{14}{3}$",
+          "misconceptionId": "mis-equation-undo-order",
+          "feedback": "That takes 4 from 11 first, but the 4 is divided by 2 as well. Multiply by 2 first: $3x + 4 = 22$, so $x = 6$."
+        },
+        {
+          "answer": "$x = \\frac{26}{3}$",
+          "feedback": "That adds 4 instead of subtracting it. From $3x + 4 = 22$, subtract 4: $3x = 18$, so $x = 6$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Put three equations on the board: $3x + 5 = 20$, $\\frac{x + 5}{3} = 4$ and $\\frac{x}{3} + 5 = 4$. Students draw a flowchart for each and explain why the first step differs.",
+  "reflectPrompt": "Do your students draw or say the order of operations before solving? Which equation in your next lesson has an order that could trip them up?",
+  "reviewedBy": null
+}

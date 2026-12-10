@@ -671,6 +671,54 @@
       "whyItHappens": "Adding probabilities works for outcomes that cannot happen together, so students add them here too. But rolling a six on the first roll and on the second can both happen, so the cases overlap and adding counts them twice. With 6 rolls, the method gives 1, which says a six is certain.",
       "howToRespond": "Ask what adding gives for 7 rolls ($\\frac{7}{6}$, more than 1). Then work with the complement: \"at least one six\" is everything except \"no sixes\", so $P = 1 - \\left(\\frac{5}{6}\\right)^n$. Check with a simulation.",
       "diagnosticQuestion": "A coin is tossed 3 times. What is the probability of at least one head? Why can't it be $\\frac{3}{2}$?"
+    },
+    {
+      "id": "mis-sa-visible-faces",
+      "topicTag": "measurement.solids",
+      "studentSays": "The box is 7 by 4 by 3, so the surface area is $28 + 21 + 12 = 61$ cm².",
+      "whyItHappens": "A drawing of a prism shows only three faces, so students add the faces they can see. Hidden faces are drawn dashed or not at all, and nothing on the page reminds them that every face has a matching face opposite.",
+      "howToRespond": "Have students unfold a real box into its net and count the faces before calculating. List the faces in a table with a column for \"how many\", so each pair of opposite faces is counted twice. Then compare the total with the visible-faces total.",
+      "diagnosticQuestion": "A cube has edges of 5 cm. What is its surface area? How many faces did you count?"
+    },
+    {
+      "id": "mis-cyl-diameter-as-radius",
+      "topicTag": "measurement.solids",
+      "studentSays": "The cylinder is 10 cm across, so $V = \\pi \\times 10^2 \\times 7$.",
+      "whyItHappens": "The width across a circle is the measurement students see and measure most easily, and many questions give the diameter. Students put the first length they are given into $r$ without checking which length it is.",
+      "howToRespond": "Before substituting, ask students to mark the radius on the drawing and write $r = \\ldots$ on its own line. Compare the two answers: using the diameter makes the volume 4 times too big, because the radius is squared.",
+      "diagnosticQuestion": "A cylinder has a diameter of 6 cm and a height of 10 cm. What is $r$? Find the volume."
+    },
+    {
+      "id": "mis-correlation-causation",
+      "topicTag": "statistics.probability",
+      "studentSays": "The scatterplot shows a strong positive association, so more ice cream sales cause more sunburn.",
+      "whyItHappens": "A strong pattern on a scatterplot looks like one variable driving the other, and everyday language (\"goes with\", \"leads to\") blurs association and cause. Students rarely look for a third variable, such as hot weather, that drives both.",
+      "howToRespond": "Keep two questions apart: what the graph shows (direction, strength, form) and why it might happen. For each strong association, ask students for at least one other variable that could explain it, and note that only a controlled experiment can show cause.",
+      "diagnosticQuestion": "Towns with more libraries have more crime. Should a town close its libraries to cut crime? What else could explain the pattern?"
+    },
+    {
+      "id": "mis-equation-undo-order",
+      "topicTag": "algebra.techniques",
+      "studentSays": "For $\\frac{x + 5}{3} = 4$, I take away 5 first, so $\\frac{x}{3} = -1$ and $x = -3$.",
+      "whyItHappens": "In equations like $3x + 5 = 20$, subtracting the constant first works, so students apply that order every time. The fraction bar groups $x + 5$ as one numerator, so the 5 is divided by 3 too and cannot be taken away first.",
+      "howToRespond": "Build the equation with a flowchart: start with $x$, add 5, then divide by 3, giving 4. Undo the steps in reverse order: multiply by 3, then subtract 5. Check by substituting the answer back into the original equation.",
+      "diagnosticQuestion": "Solve $\\frac{x + 2}{4} = 3$. Then substitute your answer to check it."
+    },
+    {
+      "id": "mis-si-months-as-years",
+      "topicTag": "number.financial",
+      "studentSays": "\\$4000 at 5% a year for 18 months: $I = 4000 \\times 0.05 \\times 18 = \\$3600$.",
+      "whyItHappens": "The formula $I = Prn$ is learnt as \"multiply the three numbers\", so students use the number of months they are given. The rate is per year, so $n$ must be in years too; the units of $r$ and $n$ have to match.",
+      "howToRespond": "Write the units beside each value: $r = 0.05$ per year, so $n$ must be in years ($18$ months $= 1.5$ years). Ask whether the answer is sensible: \\$3600 interest on \\$4000 in a year and a half would be almost doubling the money.",
+      "diagnosticQuestion": "\\$2000 is invested at 3% a year simple interest for 6 months. What is $n$? Find the interest."
+    },
+    {
+      "id": "mis-elevation-from-vertical",
+      "topicTag": "measurement.trigonometry",
+      "studentSays": "The angle of elevation is 50°, so I put 50° at the top of the building.",
+      "whyItHappens": "Students know an angle of elevation involves looking up, but not where it is measured from. Drawing the picture from words, they put the angle at the top, or measure it from the vertical, which swaps the opposite and adjacent sides.",
+      "howToRespond": "Act it out: stand, look straight ahead (horizontal), then raise your eyes to the top of a tall object. The angle swept is the angle of elevation, at the observer's eye, measured up from the horizontal. Always draw the horizontal line first, then the line of sight.",
+      "diagnosticQuestion": "From 30 m away, the angle of elevation to the top of a tower is 40°. Draw the triangle and mark where the 40° goes."
     }
   ]
 }

@@ -1,0 +1,72 @@
+{
+  "id": "sec-elev-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Angles of elevation: measured up from the horizontal",
+  "domain": "CK",
+  "tags": ["measurement.trigonometry"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M10M03"],
+    "nsw": ["MA5-TRG-C-02"],
+    "vic": ["VC2M10M03"],
+    "wa": ["Year 10 Two-dimensional space and structures"]
+  },
+  "aitslStandards": [],
+  "hook": "Students who can find a side with tan in a drawn triangle often struggle when the triangle is described in words. \"The angle of elevation is 50°\" ends up at the top of the building, or measured from the vertical, and the opposite and adjacent sides swap.",
+  "coreIdeaMd": "An **angle of elevation** is the angle you look **up** through, measured at your eye from the **horizontal** to the line of sight. An **angle of depression** is the angle you look **down**, also measured from the horizontal.\n\nWhen the observer and the object are both on level ground, the horizontal, the vertical height and the line of sight form a right-angled triangle, with the angle of elevation at the observer.\n\nDraw the **horizontal line first**, then the line of sight, then mark the angle between them. Then label the sides opposite and adjacent to that angle.",
+  "workedExampleMd": "**From a point O, 40 m from the base B of a tree, the angle of elevation to the top T is 32°. Find the height of the tree, to one decimal place.**\n\n```visual\n{\"type\": \"triangle\", \"angles\": [32, 90, 58], \"vertices\": [\"O\", \"B\", \"T\"], \"sides\": [\"h\", \"\", \"40 m\"], \"angleLabels\": [\"32°\", \"\", \"\"]}\n```\n\n1. The angle is at O, between the ground (horizontal) and the line of sight OT.\n2. From O, the height $h$ is **opposite** and the 40 m ground is **adjacent**, so use tan.\n3. $\\tan 32° = \\frac{h}{40}$, so $h = 40 \\tan 32° \\approx 25.0$ m.\n\n**In class:** ask students to point to where they would stand and where their eyes look before they draw the triangle.",
+  "misconceptionIds": ["mis-elevation-from-vertical"],
+  "checkItems": [
+    {
+      "id": "sec-elev-01-q1",
+      "stemMd": "From P, 25 m from the base R of a building, the angle of elevation to the top is 50°. Find the height $h$ of the building, to one decimal place.\n\n```visual\n{\"type\": \"triangle\", \"angles\": [50, 90, 40], \"vertices\": [\"P\", \"R\", \"Q\"], \"sides\": [\"h\", \"\", \"25 m\"], \"angleLabels\": [\"50°\", \"\", \"\"]}\n```",
+      "type": "mcq",
+      "options": ["29.8 m", "21.0 m", "19.2 m"],
+      "answer": "29.8 m",
+      "feedbackCorrect": "Yes. $\\tan 50° = \\frac{h}{25}$, so $h = 25 \\tan 50° \\approx 29.8$ m.",
+      "feedbackIncorrect": "The angle is at P. The height is opposite and 25 m is adjacent: $h = 25 \\tan 50° \\approx 29.8$ m.",
+      "wrongAnswers": [
+        {
+          "answer": "21.0 m",
+          "misconceptionId": "mis-elevation-from-vertical",
+          "feedback": "That uses 40°, the angle at the top of the building. The angle of elevation is at P, measured from the ground: $h = 25 \\tan 50° \\approx 29.8$ m."
+        },
+        {
+          "answer": "19.2 m",
+          "feedback": "That uses sin, but 25 m is the adjacent side, not the hypotenuse. Use tan: $h = 25 \\tan 50° \\approx 29.8$ m."
+        }
+      ]
+    },
+    {
+      "id": "sec-elev-01-q2",
+      "stemMd": "Where is an angle of elevation measured from?",
+      "type": "mcq",
+      "options": [
+        "The horizontal, up to the line of sight",
+        "The vertical, down to the line of sight",
+        "The top of the object, down to the observer"
+      ],
+      "answer": "The horizontal, up to the line of sight",
+      "feedbackCorrect": "Yes. It is at the observer's eye, from the horizontal up to the line of sight.",
+      "feedbackIncorrect": "An angle of elevation is measured at the observer, from the horizontal up to the line of sight.",
+      "wrongAnswers": [
+        {
+          "answer": "The vertical, down to the line of sight",
+          "misconceptionId": "mis-elevation-from-vertical",
+          "feedback": "Measuring from the vertical gives the other acute angle, which swaps the opposite and adjacent sides. Elevation is measured from the horizontal."
+        },
+        {
+          "answer": "The top of the object, down to the observer",
+          "feedback": "That angle is at the top of the object. The angle of elevation is at the observer's eye, measured up from the horizontal."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Take the class outside with a clinometer (a protractor, straw and string). Students measure the angle of elevation to the top of a building from a measured distance, draw the triangle with the horizontal first, and calculate the height.",
+  "reflectPrompt": "When a trigonometry problem is in words, do your students draw the horizontal first? Which of your next problems could you act out?",
+  "reviewedBy": null
+}
