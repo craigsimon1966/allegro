@@ -3,10 +3,10 @@
     {
       "id": "mis-linear-constant-only",
       "topicTag": "algebra.linear",
-      "studentSays": "It goes up by 2, so the rule is y = x + 2.",
+      "studentSays": "It goes up by 2, so the rule is $y = x + 2$.",
       "whyItHappens": "Students notice the change between terms but treat it as a number to add, because adding is what they see happening from one term to the next.",
-      "howToRespond": "Ask them to test their rule with a value from the table, such as x = 3. When it fails, ask what the 2 is doing each step. Link it to multiplication: 2 more each step means 2 lots of x.",
-      "diagnosticQuestion": "A table has x: 0, 1, 2, 3 and y: 1, 3, 5, 7. Write the rule and check it when x = 3."
+      "howToRespond": "Ask them to test their rule with a value from the table, such as $x = 3$. When it fails, ask what the 2 is doing each step. Link it to multiplication: 2 more each step means 2 lots of $x$.",
+      "diagnosticQuestion": "A table has $x$: 0, 1, 2, 3 and $y$: 1, 3, 5, 7. Write the rule and check it when $x = 3$."
     },
     {
       "id": "mis-gradient-steepness",
@@ -19,10 +19,10 @@
     {
       "id": "mis-letter-as-object",
       "topicTag": "algebra.foundations",
-      "studentSays": "3a means 3 apples.",
+      "studentSays": "$3a$ means 3 apples.",
       "whyItHappens": "Fruit salad algebra is a common way to introduce pronumerals, so students learn letters as labels for objects rather than as numbers.",
-      "howToRespond": "Use the language \"a is the number of apples\" or \"a stands for a number\". Give values: if a = 4, what is 3a?",
-      "diagnosticQuestion": "If a = 5, what is the value of 3a + 2?"
+      "howToRespond": "Name it as fruit salad algebra and avoid it. Say \"$a$ stands for a number we don't know yet\", then give values: if $a = 4$, what is $3a$?",
+      "diagnosticQuestion": "If $a = 5$, what is the value of $3a + 2$?"
     },
     {
       "id": "mis-additive-proportion",
@@ -35,10 +35,10 @@
     {
       "id": "mis-gradient-intercept-swap",
       "topicTag": "algebra.linear",
-      "studentSays": "In y = 2x + 5, the line starts at 2 and goes up by 5.",
-      "whyItHappens": "Students read the numbers left to right and match them to \"start\" and \"step\" in the order they appear, without noticing which number is attached to x.",
-      "howToRespond": "Ask what y is when x = 0. Substituting shows the 2x part disappears and y = 5, so 5 is the start. Then ask how much y grows when x goes from 0 to 1.",
-      "diagnosticQuestion": "For y = 3x + 4, what is y when x = 0, and how much does y go up each time x goes up by 1?"
+      "studentSays": "In $y = 2x + 5$, the line starts at 2 and goes up by 5.",
+      "whyItHappens": "Students read the numbers left to right and match them to \"start\" and \"step\" in the order they appear, without noticing which number is attached to $x$.",
+      "howToRespond": "Ask what $y$ is when $x = 0$. Substituting shows the $2x$ part disappears and $y = 5$, so 5 is the start. Then ask how much $y$ grows when $x$ goes from 0 to 1.",
+      "diagnosticQuestion": "For $y = 3x + 4$, what is $y$ when $x = 0$, and how much does $y$ go up each time $x$ goes up by 1?"
     },
     {
       "id": "mis-plotting-swap",
@@ -59,26 +59,26 @@
     {
       "id": "mis-conjoining",
       "topicTag": "algebra.foundations",
-      "studentSays": "2a + 3b = 5ab",
+      "studentSays": "$2a + 3b = 5ab$",
       "whyItHappens": "Students feel an answer should be a single term, as it is in arithmetic, and the word \"simplify\" sounds like \"make it as short as possible\", so they combine everything they can see.",
-      "howToRespond": "Substitute small numbers. With a = 1 and b = 2, 2a + 3b = 8 but 5ab = 10. Explain that only like terms can be combined, because each pronumeral stands for its own number. Avoid object pictures such as apples and bananas.",
-      "diagnosticQuestion": "Simplify 4x + 2y + x. Then check your answer with x = 1 and y = 2."
+      "howToRespond": "Substitute small numbers. With $a = 1$ and $b = 2$, $2a + 3b = 8$ but $5ab = 10$. Explain that only like terms can be combined, because each pronumeral stands for its own number. Avoid object pictures such as apples and bananas.",
+      "diagnosticQuestion": "Simplify $4x + 2y + x$. Then check your answer with $x = 1$ and $y = 2$."
     },
     {
       "id": "mis-brackets-first-term",
       "topicTag": "algebra.foundations",
-      "studentSays": "2(x + 4) = 2x + 4",
+      "studentSays": "$2(x + 4) = 2x + 4$",
       "whyItHappens": "Students multiply the first term they see and forget the number outside the bracket applies to everything inside.",
-      "howToRespond": "Write it as repeated addition: 2(x + 4) means (x + 4) + (x + 4), which is 2x + 8. An area model with a rectangle 2 wide split into x and 4 also shows both parts.",
-      "diagnosticQuestion": "Expand 3(x + 5). Check it with x = 1."
+      "howToRespond": "Write it as repeated addition: $2(x + 4)$ means $(x + 4) + (x + 4)$, which is $2x + 8$. An area model with a rectangle 2 wide split into $x$ and 4 also shows both parts.",
+      "diagnosticQuestion": "Expand $3(x + 5)$. Check it with $x = 1$."
     },
     {
       "id": "mis-ratio-as-fraction",
       "topicTag": "number.proportional",
-      "studentSays": "Red to blue is 2 : 3, so 2/3 of the counters are red.",
+      "studentSays": "Red to blue is $2 : 3$, so $\\frac{2}{3}$ of the counters are red.",
       "whyItHappens": "Ratio and fraction notation both use two numbers, and students are not shown that a part to part ratio leaves out the whole.",
-      "howToRespond": "Draw a bar model with 2 red and 3 blue boxes. Ask how many boxes in total, then what fraction are red (2/5).",
-      "diagnosticQuestion": "Cordial and water are mixed 1 : 3. What fraction of the drink is cordial?"
+      "howToRespond": "Draw a bar model with 2 red and 3 blue boxes. Ask how many boxes in total, then what fraction are red ($\\frac{2}{5}$).",
+      "diagnosticQuestion": "Cordial and water are mixed $1 : 3$. What fraction of the drink is cordial?"
     },
     {
       "id": "mis-percent-up-down",
@@ -99,10 +99,10 @@
     {
       "id": "mis-bigger-denominator",
       "topicTag": "number.fractions",
-      "studentSays": "1/8 is bigger than 1/5 because 8 is bigger than 5.",
+      "studentSays": "$\\frac{1}{8}$ is bigger than $\\frac{1}{5}$ because 8 is bigger than 5.",
       "whyItHappens": "Students apply whole-number thinking to each part of the fraction, and don't yet see the denominator as the number of equal parts the whole is cut into.",
-      "howToRespond": "Draw two equal bars, one cut into eighths and one into fifths, and compare one part of each. Ask: \"If we cut the pizza into 8 slices instead of 5, is each slice bigger or smaller?\" More slices of the same pizza means each slice is smaller.",
-      "diagnosticQuestion": "Which is larger, 1/7 or 1/3? Draw a picture to show why."
+      "howToRespond": "Draw two equal bars, one cut into eighths and one into fifths, and compare one part of each. Ask: \"Two pizzas are the same size. One is cut into 8 equal slices and the other into 5 equal slices. Which slice is bigger?\" More slices of the same pizza means each slice is smaller.",
+      "diagnosticQuestion": "Which is larger, $\\frac{1}{7}$ or $\\frac{1}{3}$? Draw a picture to show why."
     },
     {
       "id": "mis-partial-product-missed",
@@ -153,6 +153,14 @@
       "diagnosticQuestion": "A triangle has a base of 12 cm, sides of 9 cm and 10 cm, and a perpendicular height of 7 cm. Which numbers do you need for its area?"
     },
     {
+      "id": "mis-mean-always-best",
+      "topicTag": "statistics.probability",
+      "studentSays": "The mean is the average, so it always describes the data best.",
+      "whyItHappens": "Students meet the mean first and most often, and \"average\" is used to mean the mean in everyday talk, so they don't see that one very large or very small value can pull it away from most of the data.",
+      "howToRespond": "Give a small data set with one outlier and ask students to find the mean and the median, then ask which one is closer to most of the values. Ask what happens to each when the outlier is removed.",
+      "diagnosticQuestion": "House prices in a street are \\$650 000, \\$700 000, \\$720 000, \\$680 000 and \\$3 200 000. Which average would a buyer find more useful, and why?"
+    },
+    {
       "id": "mis-median-unsorted",
       "topicTag": "statistics.probability",
       "studentSays": "The median of 3, 8, 5, 6, 23 is 5, because it's in the middle.",
@@ -195,10 +203,10 @@
     {
       "id": "mis-square-binomial",
       "topicTag": "algebra.techniques",
-      "studentSays": "(x + 4)² = x² + 16",
+      "studentSays": "$(x + 4)^2 = x^2 + 16$",
       "whyItHappens": "Students apply the power to each term separately, as if squaring were like multiplying a bracket by a number, and lose the two middle terms.",
-      "howToRespond": "Ask them to substitute a value, such as x = 1, into both forms. When they differ, write the square as two brackets and draw the area model to find the missing cells.",
-      "diagnosticQuestion": "Is (x + 3)² equal to x² + 9? Test it with x = 2, then expand it."
+      "howToRespond": "Ask them to substitute a value, such as $x = 1$, into both forms. When they differ, write the square as two brackets and draw the area model to find the missing cells.",
+      "diagnosticQuestion": "Is $(x + 3)^2$ equal to $x^2 + 9$? Test it with $x = 2$, then expand it."
     },
     {
       "id": "mis-exponential-as-linear",
@@ -227,10 +235,10 @@
     {
       "id": "mis-lin-rate-start-swap",
       "topicTag": "senior.algebra-linear",
-      "studentSays": "In C = 85 + 64h, the call-out fee is \\$64 because it's next to the h.",
-      "whyItHappens": "Students recognise the parts of y = mx + c by position rather than meaning, so when a model is written as y = a + bx they swap the rate and the starting value.",
+      "studentSays": "In $C = 85 + 64h$, the call-out fee is \\$64 because it's next to the $h$.",
+      "whyItHappens": "Students recognise the parts of $y = mx + c$ by position rather than meaning, so when a model is written as $y = a + bx$ they swap the rate and the starting value.",
       "howToRespond": "Ask which number changes the total when the input goes up by 1, and which number is there even when the input is zero. Write models in both orders.",
-      "diagnosticQuestion": "A taxi fare is F = 3.60 + 2.25k, where k is kilometres. What does each number mean?"
+      "diagnosticQuestion": "A taxi fare is $F = 3.60 + 2.25k$, where $k$ is kilometres. What does each number mean?"
     },
     {
       "id": "mis-meas-sine-rule-no-pair",
@@ -243,10 +251,10 @@
     {
       "id": "mis-stat-negative-r-weak",
       "topicTag": "senior.statistics",
-      "studentSays": "r = -0.87 is weaker than r = 0.62 because it's negative.",
+      "studentSays": "$r = -0.87$ is weaker than $r = 0.62$ because it's negative.",
       "whyItHappens": "Students read r as an ordinary number on a number line, so a negative value seems smaller and weaker, instead of seeing the sign as direction and the size as strength.",
-      "howToRespond": "Separate the two questions: which way does it go (sign), and how close are the points to a line (size). Show scatterplots for r = 0.8 and r = -0.8 side by side.",
-      "diagnosticQuestion": "Put these in order from weakest to strongest: r = 0.35, r = -0.92, r = 0.71."
+      "howToRespond": "Separate the two questions: which way does it go (sign), and how close are the points to a line (size). Show scatterplots for $r = 0.8$ and $r = -0.8$ side by side.",
+      "diagnosticQuestion": "Put these in order from weakest to strongest: $r = 0.35$, $r = -0.92$, $r = 0.71$."
     },
     {
       "id": "mis-net-shortest-critical",
@@ -267,10 +275,10 @@
     {
       "id": "mis-fraction-gap",
       "topicTag": "number.fractions",
-      "studentSays": "5/6 and 7/8 are the same size, because each is one piece short of a whole.",
+      "studentSays": "$\\frac{5}{6}$ and $\\frac{7}{8}$ are the same size, because each is one piece short of a whole.",
       "whyItHappens": "Students count the missing pieces instead of comparing their size. Counting pieces is whole-number thinking, and it ignores that eighths are smaller than sixths.",
       "howToRespond": "Draw two bars the same length, one in sixths and one in eighths, and shade all but one part of each. Ask which missing piece is bigger. The fraction with the smaller missing piece is closer to 1, so it is larger.",
-      "diagnosticQuestion": "Which is larger, 2/3 or 4/5? Draw two bars the same length to show why."
+      "diagnosticQuestion": "Which is larger, $\\frac{2}{3}$ or $\\frac{4}{5}$? Draw two bars the same length to show why."
     }
   ]
 }

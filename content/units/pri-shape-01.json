@@ -45,7 +45,7 @@
   },
   "aitslStandards": [],
   "hook": "Many children only recognise a triangle if it sits flat on its base, and call a turned square a \"diamond\". Shape is about features, not which way up it is.",
-  "coreIdeaMd": "A shape is named by its **features**: the number of sides and corners, and whether sides are straight or curved.\n\n- Turning, flipping or resizing a shape doesn't change its name.\n- Show shapes in many orientations and sizes, including long thin triangles.\n- Ask children to give **reasons**: \"It's a triangle because it has 3 straight sides and 3 corners.\"",
+  "coreIdeaMd": "A shape is named by its **features**: the number of sides and corners, and whether sides are straight or curved.\n\n- Turning, flipping or resizing a shape doesn't change its name.\n- Show shapes in many orientations and sizes, including long thin triangles. Here is the same shape of triangle, turned three ways:\n\n```visual\n{\"type\": \"triangle\", \"angles\": [75, 80, 25], \"vertices\": [\"\", \"\", \"\"]}\n```\n\n```visual\n{\"type\": \"triangle\", \"angles\": [75, 80, 25], \"vertices\": [\"\", \"\", \"\"], \"rotate\": 120}\n```\n\n```visual\n{\"type\": \"triangle\", \"angles\": [75, 80, 25], \"vertices\": [\"\", \"\", \"\"], \"rotate\": -150}\n```\n\n- Ask children to give **reasons**: \"It's a triangle because it has 3 straight sides and 3 corners.\"",
   "workedExampleMd": "**Is it still a square?**\n\n1. Start with a square sitting on one side. Count: 4 equal straight sides, 4 square corners.\n2. Turn it so it stands on one corner.\n3. Count again: still 4 equal straight sides and 4 square corners. It is still a square.\n\nAsk: \"What would have to change to make it a different shape?\"",
   "misconceptionIds": [
     "mis-shape-orientation"

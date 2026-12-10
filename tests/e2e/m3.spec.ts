@@ -30,7 +30,7 @@ test("Tammy's lesson: check the maths, edit, reorder, misconceptions from the ba
   await axeClean(page);
   await expect(page.getByText(/blocks still to check/)).toBeVisible();
   await expect(
-    page.getByText('It goes up by 2, so the rule is y = x + 2.', { exact: false }),
+    page.getByText('It goes up by 2, so the rule is', { exact: false }).first(),
   ).toBeVisible();
 
   const boxes = page.getByRole('checkbox', { name: 'Check this for accuracy' });

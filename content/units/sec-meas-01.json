@@ -41,15 +41,15 @@
   },
   "aitslStandards": [],
   "hook": "Students who learn \"half base times height\" as a rule often grab the wrong height: the slanted side. Knowing why the formula works fixes that.",
-  "coreIdeaMd": "A triangle is **half of a parallelogram** with the same base and height. Two copies of any triangle fit together to make one.\n\n- The **height** is the **perpendicular** distance from the base to the opposite corner: it meets the base at a right angle.\n- A slanted side is always longer than the height, so using it gives too big an area.\n- Area $= \\frac{1}{2} \\times \\text{base} \\times \\text{height}$, in square units.\n\nHave students cut a parallelogram into two triangles, or two triangles into a parallelogram, before they see the formula.",
-  "workedExampleMd": "**A triangle has a base of 10 cm, a slanted side of 7 cm and a perpendicular height of 6 cm. Find its area.**\n\n1. Find the height that meets the base at a right angle: 6 cm. Ignore the 7 cm side.\n2. Area $= \\frac{1}{2} \\times 10 \\times 6$.\n3. $= 30$ cm².\n\n**Check:** the parallelogram made from two copies has area $10 \\times 6 = 60$ cm², and the triangle is half of it.",
+  "coreIdeaMd": "A triangle is **half of a parallelogram** with the same base and height. Two copies of any triangle fit together to make one.\n\n- The **height** is the **perpendicular** distance from the base to the opposite corner: it meets the base at a right angle.\n- A slanted side is always longer than the height, so using it gives too big an area.\n- Area $= \\frac{1}{2} \\times \\text{base} \\times \\text{height}$, in square units. Written with pronumerals: $A = \\frac{1}{2}bh$.\n\nHave students cut a parallelogram into two triangles, or two triangles into a parallelogram, before they see the formula.",
+  "workedExampleMd": "**A triangle has a base of 10 cm, a slanted side of 7 cm and a perpendicular height of 6 cm. Find its area.**\n\n```visual\n{\"type\": \"triangle\", \"angles\": [59.0, 43.2, 77.8], \"vertices\": [\"\", \"\", \"\"], \"sides\": [\"\", \"7 cm\", \"10 cm\"], \"height\": 2, \"heightLabel\": \"6 cm\"}\n```\n\n1. Find the height that meets the base at a right angle: 6 cm. Ignore the 7 cm side.\n2. $A = \\frac{1}{2}bh = \\frac{1}{2} \\times 10 \\times 6$.\n3. $= 30$ cm².\n\n**Check:** the parallelogram made from two copies has area $10 \\times 6 = 60$ cm², and the triangle is half of it.",
   "misconceptionIds": [
     "mis-slant-height"
   ],
   "checkItems": [
     {
       "id": "sec-meas-01-q1",
-      "stemMd": "A triangle has a base of 8 cm, a slanted side of 6 cm and a perpendicular height of 5 cm. What is its area in cm²?",
+      "stemMd": "A triangle has a base of 8 cm, a slanted side of 6 cm and a perpendicular height of 5 cm. What is its area in cm²?\n\n```visual\n{\"type\": \"triangle\", \"angles\": [56.4, 46.9, 76.7], \"vertices\": [\"\", \"\", \"\"], \"sides\": [\"\", \"6 cm\", \"8 cm\"], \"height\": 2, \"heightLabel\": \"5 cm\", \"rotate\": -20}\n```",
       "type": "numeric",
       "answer": "20",
       "feedbackCorrect": "Yes. $\\frac{1}{2} \\times 8 \\times 5 = 20$ cm². The 6 cm side isn't needed.",

@@ -41,9 +41,30 @@
   "coreIdeaMd": "- The **mean** shares the total out equally. Every value pulls on it, including an unusual one (an **outlier**).\n- The **median** is the middle value **once the data is in order**. An outlier barely moves it.\n- The **mode** is the most common value, useful for categories such as shoe sizes.\n\nThe question to teach is not just \"calculate\" but \"which one describes this data best, and why?\"",
   "workedExampleMd": "**Five students' weekly screen time, in hours: 12, 15, 9, 14, 80.**\n\n1. Mean: total $12 + 15 + 9 + 14 + 80 = 130$, and $130 \\div 5 = 26$ hours.\n2. Median: order the data, 9, 12, 14, 15, 80. The middle value is 14 hours.\n3. Four of the five students are between 9 and 15 hours. The median (14) describes them well; the mean (26) is pulled up by the one value of 80.",
   "misconceptionIds": [
+    "mis-mean-always-best",
     "mis-median-unsorted"
   ],
   "checkItems": [
+    {
+      "id": "sec-stat-01-q0",
+      "stemMd": "Six friends get this much pocket money each week: \\$10, \\$12, \\$8, \\$15, \\$11 and \\$90. Which average better describes what a typical friend gets?",
+      "type": "mcq",
+      "options": [
+        "The mean",
+        "The median",
+        "Both describe it equally well"
+      ],
+      "answer": "The median",
+      "feedbackCorrect": "Yes. The median is \\$11.50, close to five of the six values. The mean (about \\$24) is pulled up by the \\$90.",
+      "feedbackIncorrect": "Find both. In order: 8, 10, 11, 12, 15, 90, so the median is \\$11.50. The mean is $146 \\div 6 \\approx 24.33$. Five friends get between \\$8 and \\$15, so the median describes them better.",
+      "wrongAnswers": [
+        {
+          "answer": "The mean",
+          "misconceptionId": "mis-mean-always-best",
+          "feedback": "The mean (about \\$24) is more than five of the six friends get, because the \\$90 pulls it up. The median, \\$11.50, sits among the typical values, so it describes this data better."
+        }
+      ]
+    },
     {
       "id": "sec-stat-01-q1",
       "stemMd": "Find the median of 3, 8, 5, 6, 23.",

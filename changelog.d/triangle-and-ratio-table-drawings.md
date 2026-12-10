@@ -1,0 +1,2 @@
+- Triangles can be turned (`rotate`), so the base isn't always flat, get a right-angle mark at a 90° angle, and can show a dashed perpendicular height (`height`, `heightLabel`), extended past the side when it falls outside (content rules R2 and R3).
+- New `ratio_table` diagram: two rows with the moves between columns (÷3, ×5) drawn as arrows above and below (content rule R5). The AI diagram instructions describe both and say to show every number line move as a jump (R4).

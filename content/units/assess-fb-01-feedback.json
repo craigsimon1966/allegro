@@ -36,14 +36,14 @@
       "options": [
         "Great effort!",
         "Check your answers.",
-        "Your rule works for x = 1 but not x = 3. Test it again and fix it."
+        "Your rule works for $x = 1$ but not $x = 3$. Test it again and fix it."
       ],
-      "answer": "Your rule works for x = 1 but not x = 3. Test it again and fix it.",
+      "answer": "Your rule works for $x = 1$ but not $x = 3$. Test it again and fix it.",
       "feedbackCorrect": "Yes. It is specific and asks for action.",
       "feedbackIncorrect": "The best feedback is specific and gives the student a clear next step."
     }
   ],
   "tryTomorrow": "Look at five students' work tonight and note the most common error. Start tomorrow with five minutes on it.",
-  "reflectPrompt": "What feedback do your students actually act on?",
+  "reflectPrompt": "Think of the last feedback you gave. Did it name one thing, and did students do something with it in the lesson?",
   "reviewedBy": null
 }

@@ -26,7 +26,7 @@
   },
   "aitslStandards": [],
   "hook": "Mini whiteboards can turn a quiet class into one where every student answers every question. They can also turn into a drawing session. The routine makes the difference.",
-  "coreIdeaMd": "A simple routine:\n\n1. **Ask** the question. Give a short thinking time (count to five in your head).\n2. **\"Show me\"**: every board goes up at the same time, facing you.\n3. **Scan** for patterns, not individuals. Say what you see: \"Most of you have 3x, a few have x + 3.\"\n4. **Boards down, wipe.** Then respond to what you saw.\n\nKeep questions short. Mini whiteboards are for quick answers, not full working.",
+  "coreIdeaMd": "A simple routine:\n\n1. **Ask** the question. Give a short thinking time (count to five in your head).\n2. **\"Show me\"**: every board goes up at the same time, facing you.\n3. **Scan** for patterns, not individuals. Say what you see: \"Most of you have $3x$, a few have $x + 3$.\"\n4. **Boards down, wipe.** Then respond to what you saw.\n\nKeep questions short. Mini whiteboards are for quick answers, not full working.",
   "misconceptionIds": [],
   "checkItems": [
     {

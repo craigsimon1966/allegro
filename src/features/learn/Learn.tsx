@@ -327,14 +327,14 @@ function buildPages(
           {mis.map((m) => (
             <div key={m!.id} className="mb-5">
               <p className="font-margin text-[24px] text-plum-500">
-                &ldquo;{m!.studentSays}&rdquo;
+                &ldquo;<MathText inline>{m!.studentSays}</MathText>&rdquo;
               </p>
               <h3 className="mt-3 font-bold">Why it happens</h3>
-              <p>{m!.whyItHappens}</p>
+              <MathText>{m!.whyItHappens}</MathText>
               <h3 className="mt-3 font-bold">How to respond</h3>
-              <p>{m!.howToRespond}</p>
+              <MathText>{m!.howToRespond}</MathText>
               <h3 className="mt-3 font-bold">A question to find it</h3>
-              <p>{m!.diagnosticQuestion}</p>
+              <MathText>{m!.diagnosticQuestion}</MathText>
             </div>
           ))}
         </div>

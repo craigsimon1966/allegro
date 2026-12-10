@@ -81,6 +81,39 @@ describe('maths visuals', () => {
     expect(parseVisual('{"type":"triangle","angles":[90,60,60]}').ok).toBe(false);
   });
 
+  it('turns a triangle, marks a right angle and draws a dashed perpendicular height', () => {
+    const r = parseVisual(
+      '{"type":"triangle","angles":[35,115,30],"sides":["","","12 cm"],"height":2,"heightLabel":"h","rotate":25}',
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const { svg } = visualSvg(r.spec);
+    expect(svg).toContain('stroke-dasharray');
+    expect(svg).toContain('>h<');
+    expect(describeVisual(r.spec)).toContain('dashed perpendicular height from C (h)');
+    const right = parseVisual('{"type":"triangle","angles":[90,50,40]}');
+    expect(right.ok && visualSvg(right.spec).svg).toContain('<path');
+    expect(parseVisual('{"type":"triangle","angles":[60,60,60],"rotate":400}').ok).toBe(false);
+  });
+
+  it('draws a ratio table with the moves above and below', () => {
+    const r = parseVisual(
+      '{"type":"ratio_table","rows":[{"label":"kg","values":["3","1","5"]},{"label":"Cost ($)","values":["7.50","2.50","12.50"]}],"arrows":[{"from":0,"to":1,"label":"÷3"},{"from":1,"to":2,"label":"×5"}]}',
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const { svg } = visualSvg(r.spec);
+    expect(svg.match(/>÷3</g)).toHaveLength(2);
+    expect(describeVisual(r.spec)).toBe(
+      'Ratio table: kg 3, 1, 5; Cost ($) 7.50, 2.50, 12.50, ÷3 from column 1 to column 2 in both rows, ×5 from column 2 to column 3 in both rows.',
+    );
+    expect(
+      parseVisual(
+        '{"type":"ratio_table","rows":[{"label":"a","values":["1","2"]},{"label":"b","values":["3"]}]}',
+      ).ok,
+    ).toBe(false);
+  });
+
   it('draws fraction labels stacked, with a horizontal bar', () => {
     const r = parseVisual(
       '{"type":"bar_model","bars":[{"label":"3/4","parts":[{"size":3,"label":"1/4","shaded":true},{"size":3,"label":"1/4"}]}]}',

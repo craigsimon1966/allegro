@@ -1,0 +1,1 @@
+- The review screen for a unit or misconception has a "Content rules checklist": what the automatic checks found for that item, then the by-eye questions for the other rules, so every reviewer applies the same tests.
