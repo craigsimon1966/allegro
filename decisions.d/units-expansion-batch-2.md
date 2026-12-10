@@ -1,0 +1,5 @@
+## 10 Dec 2026: 20-unit expansion, batch 2 (Years 4 to 7)
+
+- **Where the new misconceptions come from (R10).** Adding the same number to the numerator and denominator (Hart's CSMS study of additive strategies), leaving out the remainder (the NAEP "army bus" item, Carpenter and colleagues), equiprobability, "it's either red or blue, so 50-50" (Lecoutre), BODMAS read as a strict list (Linchevski and Livneh) and "multiplying makes bigger" (Bell, Swan and Taylor; Fischbein). Denise can reject any of them.
+- **Codes.** `pri-div-01` is Year 5 only, because AC v9 names interpreting remainders in Year 5 (AC9M5N07). `pri-ops-01` covers Years 6 and 7 but has only the Year 6 AC v9 code (AC9M6A02): no Year 7 descriptor names the order of operations, though WA Year 7 does. `pri-frac-03` has only the Year 4 WA entry, because the WA Year 5 text does not mention equivalent fractions.
+- **`pri-ops-01` and `pri-frac-04` sit in the Years 3 to 6 module** with a Year 7 overlap, because their main year is Year 6.

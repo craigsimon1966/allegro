@@ -1,0 +1,67 @@
+{
+  "id": "pri-div-01",
+  "moduleId": "mod-primary-number",
+  "title": "Remainders: go back to the question",
+  "domain": "CK",
+  "tags": ["number.multiplicative"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["5"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 2,
+  "curriculumRefs": {
+    "ac9": ["AC9M5N07"],
+    "nsw": ["MA3-MR-01"],
+    "vic": ["VC2M5N07"],
+    "wa": ["Year 5 Calculating with number"]
+  },
+  "aitslStandards": [],
+  "hook": "30 students, 4 to a car: how many cars? Many Year 5 students work out $30 \\div 4$ as 7 remainder 2 and answer 7 cars, leaving 2 students behind. The division is right, but the answer isn't. What to do with a remainder depends on the question.",
+  "coreIdeaMd": "Dividing 30 by 4 gives 7 groups of 4 with 2 left over: $30 \\div 4 = 7$ remainder 2. The **remainder** is the amount left over after making as many equal groups as possible.\n\nAn **array** shows the groups. An array is objects arranged in equal rows, so the number in each row and the number of rows are easy to see. Here each row is one car of 4 students, so 28 students have a seat and 2 are left over:\n\n```visual\n{\"type\": \"array\", \"rows\": 7, \"cols\": 4, \"caption\": \"7 cars of 4\"}\n```\n\nThe answer to the problem depends on what the remainder means:\n\n- **Round up** when everyone or everything needs a place. 30 students need 8 cars.\n- **Leave it out** when only full groups count. 30 muffins fill 7 boxes of 4.\n- **Share it** when the leftover can be split. 30 litres shared among 4 tanks is $7\\frac{1}{2}$ litres each.\n\nSo every division problem ends by going back to the question.",
+  "workedExampleMd": "**The same division, two different answers.**\n\n**(a) 45 people are coming to a dinner. Each table seats 6. How many tables are needed?**\n\n1. $45 \\div 6 = 7$ remainder 3.\n2. Go back to the question: 7 tables seat 42 people, and 3 people still need a seat.\n3. Round up: **8 tables**.\n\n**(b) A farmer has 45 eggs. A carton holds 6. How many full cartons can she fill?**\n\n1. $45 \\div 6 = 7$ remainder 3.\n2. Go back to the question: only full cartons count, and 3 eggs can't fill one.\n3. Leave out the remainder: **7 full cartons**.\n\n**In class:** before students divide, have them predict whether the answer will be rounded up, left as it is, or shared. Afterwards ask them to write the answer as a sentence about the situation.",
+  "misconceptionIds": ["mis-remainder-ignored"],
+  "checkItems": [
+    {
+      "id": "pri-div-01-q1",
+      "stemMd": "A minibus holds 9 students. 58 students are going on an excursion. How many minibuses are needed?",
+      "type": "mcq",
+      "options": ["7", "6", "6 remainder 4"],
+      "answer": "7",
+      "feedbackCorrect": "Yes. $58 \\div 9 = 6$ remainder 4. Six minibuses carry 54 students, and the other 4 need a seat too, so 7 minibuses.",
+      "feedbackIncorrect": "$58 \\div 9 = 6$ remainder 4. Go back to the question: every student needs a seat, so the 4 left over need another minibus. 7 minibuses.",
+      "wrongAnswers": [
+        {
+          "answer": "6",
+          "misconceptionId": "mis-remainder-ignored",
+          "feedback": "$58 \\div 9 = 6$ remainder 4 is right, but 6 minibuses carry only 54 students. Go back to the question: the 4 students left over need a seat, so round up to 7."
+        },
+        {
+          "answer": "6 remainder 4",
+          "feedback": "That is the answer to $58 \\div 9$, not to the question. You can't have part of a minibus: the 4 students left over need a seat, so 7 minibuses."
+        }
+      ]
+    },
+    {
+      "id": "pri-div-01-q2",
+      "stemMd": "A ribbon is 50 cm long. Each bow needs 8 cm of ribbon. How many bows can be made?",
+      "type": "mcq",
+      "options": ["6", "7", "6.2"],
+      "answer": "6",
+      "feedbackCorrect": "Yes. $50 \\div 8 = 6$ remainder 2. Six bows use 48 cm, and the 2 cm left over is not enough for another bow.",
+      "feedbackIncorrect": "$50 \\div 8 = 6$ remainder 2. Go back to the question: only whole bows count, and 2 cm can't make a bow. So 6 bows.",
+      "wrongAnswers": [
+        {
+          "answer": "7",
+          "feedback": "Rounding up works when everyone needs a place, but here the 2 cm left over can't make a bow. Only full bows count, so 6."
+        },
+        {
+          "answer": "6.2",
+          "feedback": "The remainder is 2 cm, not 0.2 of a bow, and a remainder is not the digits after a decimal point. Go back to the question: only whole bows count, so 6."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give groups four problems that all use $38 \\div 5$: cars for 38 people, full packets of 5 stickers from 38, 38 litres shared among 5 buckets, and how many \\$5 tickets \\$38 buys. Have them solve each, then sort them into round up, leave it out and share it. Ask each group to explain one answer as a sentence about the situation.",
+  "reflectPrompt": "After your students divide, do they go back to the question to decide what the remainder means? Which of the three cases (round up, leave it out, share it) do they find hardest?",
+  "reviewedBy": null
+}

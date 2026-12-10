@@ -319,6 +319,46 @@
       "whyItHappens": "Students learn single-digit subtraction as \"take the smaller from the larger\" and carry that into columns. They treat each column as a separate small subtraction instead of as parts of one number, so swapping the digits seems allowed.",
       "howToRespond": "Build 52 with base-ten material: 5 tens and 2 ones. Ask whether 7 ones can be taken from 2 ones. Trade 1 ten for 10 ones to make 4 tens and 12 ones, then subtract. Check by adding back: $25 + 27 = 52$, but $35 + 27 = 62$.",
       "diagnosticQuestion": "Work out $63 - 38$. Then check your answer by adding 38 to it."
+    },
+    {
+      "id": "mis-equivalent-add-same",
+      "topicTag": "number.fractions",
+      "studentSays": "$\\frac{2}{3} = \\frac{4}{5}$, because I added 2 to the top and 2 to the bottom.",
+      "whyItHappens": "Students use additive thinking where the relationship is multiplicative. Adding the same number to both parts feels fair, because it is how they keep things balanced with whole numbers. They don't check whether the amount shaded is still the same.",
+      "howToRespond": "Draw the two fractions as bars the same length and compare the shaded parts: $\\frac{4}{5}$ is longer than $\\frac{2}{3}$. Then split each third of a bar into 2 equal parts to show $\\frac{2}{3} = \\frac{4}{6}$: the number of parts and the number shaded both double, so the amount stays the same.",
+      "diagnosticQuestion": "Is $\\frac{3}{4}$ equivalent to $\\frac{5}{6}$? Draw two bars the same length to show why or why not."
+    },
+    {
+      "id": "mis-remainder-ignored",
+      "topicTag": "number.multiplicative",
+      "studentSays": "30 students, 4 in each car. $30 \\div 4$ is 7 remainder 2, so we need 7 cars.",
+      "whyItHappens": "Students finish the calculation and report the quotient without going back to the question. Most practice division comes out evenly, so they have rarely had to decide what a remainder means in a real situation.",
+      "howToRespond": "Ask \"Does everyone get a seat?\" Draw 7 cars of 4 and the 2 students left standing. Then sort problems by what the remainder means: round up (everyone needs a place), leave it out (only full groups count) or share it (as a fraction or decimal).",
+      "diagnosticQuestion": "A minibus holds 8 students. 42 students are going on an excursion. How many minibuses are needed? Explain what you did with the remainder."
+    },
+    {
+      "id": "mis-equiprobability",
+      "topicTag": "statistics.data-chance",
+      "studentSays": "The bag has red counters and blue counters, so it's either red or blue. The chance of red is 50-50.",
+      "whyItHappens": "Students count the kinds of outcome (red or blue) instead of the equally likely outcomes (each counter). Everyday talk such as \"it either happens or it doesn't\" makes any two outcomes sound equally likely.",
+      "howToRespond": "Number the counters and ask how many different counters could come out. Each counter is equally likely, so count the counters, not the colours. Run the experiment 40 times and compare the results with the prediction.",
+      "diagnosticQuestion": "A bag has 1 red counter and 3 blue counters. Is the chance of red $\\frac{1}{2}$? Explain."
+    },
+    {
+      "id": "mis-bodmas-letter-order",
+      "topicTag": "number.multiplicative",
+      "studentSays": "$20 - 6 + 4 = 10$, because in BODMAS addition comes before subtraction.",
+      "whyItHappens": "Students learn BODMAS (or a similar memory aid) as a strict list, one operation after another in the order of the letters. The aid does not show that division and multiplication are partners at the same level, and so are addition and subtraction, worked from left to right.",
+      "howToRespond": "Write the order as levels, not letters: brackets, then multiplication and division from left to right, then addition and subtraction from left to right. Use a context to test it: \"I had \\$20, spent \\$6, then was given \\$4. How much do I have?\" The answer is \\$18, not \\$10.",
+      "diagnosticQuestion": "Work out $30 - 10 + 5$ and $24 \\div 6 \\times 2$. Say which operation you did first in each, and why."
+    },
+    {
+      "id": "mis-multiply-makes-bigger",
+      "topicTag": "number.fractions",
+      "studentSays": "Multiplying always makes a number bigger and dividing always makes it smaller, so $12 \\times 0.5$ must be more than 12.",
+      "whyItHappens": "Students' first experience of multiplication is with whole numbers, where it is repeated addition and the answer grows. They generalise that to all numbers, and expect division to shrink in the same way.",
+      "howToRespond": "Read $\\times 0.5$ as \"half of\" and draw it with a bar model. Then compare a set of calculations with multipliers above 1, equal to 1 and between 0 and 1, and have students predict before they calculate whether each answer is larger or smaller than the starting number.",
+      "diagnosticQuestion": "Without working them out, put these in order from smallest to largest: $40 \\times 0.9$, $40 \\times 1.1$, $40 \\div 0.5$."
     }
   ]
 }

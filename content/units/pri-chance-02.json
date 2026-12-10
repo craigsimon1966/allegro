@@ -1,0 +1,68 @@
+{
+  "id": "pri-chance-02",
+  "moduleId": "mod-primary-number",
+  "title": "Chance: count the outcomes, not the colours",
+  "domain": "CK",
+  "tags": ["statistics.data-chance"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["5", "6"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 2,
+  "curriculumRefs": {
+    "ac9": ["AC9M5P01", "AC9M6P01"],
+    "nsw": ["MA3-CHAN-01"],
+    "vic": ["VC2M5P01", "VC2M6P01"],
+    "wa": ["Year 5 Probability", "Year 6 Probability"]
+  },
+  "aitslStandards": [],
+  "hook": "A bag holds 3 red counters and 1 blue counter. \"It's either red or blue, so it's 50-50.\" Many Year 5 and 6 students reason this way: they count the kinds of outcome instead of the equally likely outcomes. Listing each counter shows the real chance.",
+  "coreIdeaMd": "An **outcome** is one possible result of a chance experiment. Outcomes are **equally likely** when each has the same chance of happening, like each counter in a well-mixed bag.\n\nWhen all the outcomes are equally likely, the **probability** of an event is\n\n$$\\frac{\\text{number of outcomes in the event}}{\\text{total number of outcomes}}$$\n\nThe key is what we count. In a bag of 3 red counters and 1 blue counter there are 4 equally likely outcomes (one for each counter), not 2 (one for each colour).\n\nA **bar model** can stand for the bag: one equal part for each counter. Here the 3 red counters are shaded:\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"parts\": [{\"size\": 1, \"label\": \"red\", \"shaded\": true}, {\"size\": 1, \"label\": \"red\", \"shaded\": true}, {\"size\": 1, \"label\": \"red\", \"shaded\": true}, {\"size\": 1, \"label\": \"blue\"}]}], \"total\": \"4 counters\"}\n```\n\n3 of the 4 equally likely outcomes are red, so the probability of red is $\\frac{3}{4}$, not $\\frac{1}{2}$.",
+  "workedExampleMd": "**A bag has 2 green counters and 3 yellow counters. One is taken without looking. What is the probability it is green?**\n\n1. List the equally likely outcomes: one for each counter. Green, green, yellow, yellow, yellow. That is 5 outcomes.\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"parts\": [{\"size\": 1, \"label\": \"green\", \"shaded\": true}, {\"size\": 1, \"label\": \"green\", \"shaded\": true}, {\"size\": 1, \"label\": \"yellow\"}, {\"size\": 1, \"label\": \"yellow\"}, {\"size\": 1, \"label\": \"yellow\"}]}], \"total\": \"5 counters\"}\n```\n\n2. Count the outcomes that are green: 2.\n3. The probability of green is $\\frac{2}{5}$.\n4. **Check:** the probability of yellow is $\\frac{3}{5}$, and $\\frac{2}{5} + \\frac{3}{5} = 1$, so every outcome is counted once.\n\n**In class:** ask \"What are we counting, colours or counters?\" before any probability is written.",
+  "misconceptionIds": ["mis-equiprobability"],
+  "checkItems": [
+    {
+      "id": "pri-chance-02-q1",
+      "stemMd": "A bag has 1 red counter and 4 blue counters. Ana takes one without looking. What is the probability it is red?",
+      "type": "mcq",
+      "options": ["$\\frac{1}{5}$", "$\\frac{1}{2}$", "$\\frac{1}{4}$"],
+      "answer": "$\\frac{1}{5}$",
+      "feedbackCorrect": "Yes. There are 5 equally likely outcomes, one for each counter, and 1 of them is red. The probability is $\\frac{1}{5}$.",
+      "feedbackIncorrect": "Count the counters, not the colours: 5 equally likely outcomes, 1 of them red. The probability of red is $\\frac{1}{5}$.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\frac{1}{2}$",
+          "misconceptionId": "mis-equiprobability",
+          "feedback": "There are 2 colours, but the colours are not equally likely: 4 of the 5 counters are blue. Count each counter as an outcome: 1 red out of 5, so $\\frac{1}{5}$."
+        },
+        {
+          "answer": "$\\frac{1}{4}$",
+          "feedback": "1 red counter has been compared with the 4 blue counters. The probability compares the red counter with all 5 counters: $\\frac{1}{5}$."
+        }
+      ]
+    },
+    {
+      "id": "pri-chance-02-q2",
+      "stemMd": "A spinner has 6 equal sections: 3 green, 2 orange and 1 purple. Which colour is the spinner most likely to land on?",
+      "type": "mcq",
+      "options": ["Green", "Orange", "All three colours are equally likely"],
+      "answer": "Green",
+      "feedbackCorrect": "Yes. Each of the 6 equal sections is equally likely, and green has 3 of them. The probability of green is $\\frac{3}{6}$, which is larger than $\\frac{2}{6}$ for orange and $\\frac{1}{6}$ for purple.",
+      "feedbackIncorrect": "Count the equal sections for each colour: green 3, orange 2, purple 1. Green has the most equally likely outcomes, so it is the most likely colour.",
+      "wrongAnswers": [
+        {
+          "answer": "All three colours are equally likely",
+          "misconceptionId": "mis-equiprobability",
+          "feedback": "There are 3 colours, but the colours have different numbers of sections. Each section is equally likely, so count them: green has 3 of the 6, orange 2 and purple 1. Green is the most likely."
+        },
+        {
+          "answer": "Orange",
+          "feedback": "Orange has 2 of the 6 equal sections, but green has 3. Green is the most likely colour."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Put 3 red counters and 1 blue counter in a bag. Ask students to predict how many reds they will get in 40 draws, putting the counter back each time. Record the class results on the board. When reds come out about 30 times, ask: \"Was it 50-50? What should we have counted?\" Then have them list the 4 counters as the outcomes.",
+  "reflectPrompt": "When your students find a probability, do they count the kinds of outcome or the equally likely outcomes? How would 40 draws from a bag of 3 red and 1 blue change a student who says \"it's 50-50\"?",
+  "reviewedBy": null
+}

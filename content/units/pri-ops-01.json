@@ -1,0 +1,72 @@
+{
+  "id": "pri-ops-01",
+  "moduleId": "mod-primary-number",
+  "title": "Order of operations: levels, not letters",
+  "domain": "CK",
+  "tags": ["number.multiplicative"],
+  "audience": ["primary", "secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["6", "7"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 2,
+  "curriculumRefs": {
+    "ac9": ["AC9M6A02"],
+    "nsw": ["MA3-MR-02"],
+    "vic": ["VC2M6A02"],
+    "wa": [
+      "Year 6 Understanding equalities and inequalities",
+      "Year 6 Calculating with number",
+      "Year 7 Understanding number"
+    ]
+  },
+  "aitslStandards": [],
+  "hook": "$20 - 6 + 4$: many Year 6 and 7 students answer 10, because \"A comes before S in BODMAS\". The memory aid lists the operations one at a time, but addition and subtraction are partners at the same level, and so are multiplication and division. Teaching the order as levels fixes it.",
+  "coreIdeaMd": "The **order of operations** is an agreement about which part of a calculation to do first, so that everyone gets the same answer.\n\nIt has three **levels**:\n\n1. **Brackets** first.\n2. Then **multiplication and division**, which are partners at the same level. Work from left to right.\n3. Then **addition and subtraction**, which are also partners. Work from left to right.\n\nMemory aids such as BODMAS are useful, but they list D before M and A before S. Read them as levels, not as a strict list. For example:\n\n- $20 - 6 + 4$: addition and subtraction are partners, so work from left to right. $20 - 6 = 14$, then $14 + 4 = 18$.\n- A context checks it. \"I had \\$20, spent \\$6, then was given \\$4\" leaves \\$18, not \\$10.",
+  "workedExampleMd": "**(a) Work out $18 - 5 + 3$.**\n\n1. Only addition and subtraction, which are partners. Work from left to right.\n2. $18 - 5 = 13$.\n3. $13 + 3 = 16$.\n\nAdding first gives $18 - 8 = 10$, which is wrong.\n\n**(b) Work out $24 \\div 4 \\times 2$.**\n\n1. Only multiplication and division, which are partners. Work from left to right.\n2. $24 \\div 4 = 6$.\n3. $6 \\times 2 = 12$.\n\nMultiplying first gives $24 \\div 8 = 3$, which is wrong.\n\n**(c) Work out $7 + 3 \\times 5$.**\n\n1. Multiplication is at a higher level than addition, so do it first: $3 \\times 5 = 15$.\n2. $7 + 15 = 22$.\n\n**In class:** have students underline the operation they will do first and say which level it belongs to.",
+  "misconceptionIds": ["mis-bodmas-letter-order"],
+  "checkItems": [
+    {
+      "id": "pri-ops-01-q1",
+      "stemMd": "Work out $15 - 7 + 2$.",
+      "type": "mcq",
+      "options": ["10", "6", "8"],
+      "answer": "10",
+      "feedbackCorrect": "Yes. Subtraction and addition are partners, so work from left to right: $15 - 7 = 8$, then $8 + 2 = 10$.",
+      "feedbackIncorrect": "Addition and subtraction are at the same level, so work from left to right: $15 - 7 = 8$, then $8 + 2 = 10$.",
+      "wrongAnswers": [
+        {
+          "answer": "6",
+          "misconceptionId": "mis-bodmas-letter-order",
+          "feedback": "The addition has been done first: $7 + 2 = 9$, then $15 - 9 = 6$. Addition and subtraction are partners, so work from left to right: $15 - 7 = 8$, then $8 + 2 = 10$."
+        },
+        {
+          "answer": "8",
+          "feedback": "That is only the first step, $15 - 7 = 8$. Add the 2 as well: $8 + 2 = 10$."
+        }
+      ]
+    },
+    {
+      "id": "pri-ops-01-q2",
+      "stemMd": "Work out $36 \\div 4 \\times 3$.",
+      "type": "mcq",
+      "options": ["27", "3", "9"],
+      "answer": "27",
+      "feedbackCorrect": "Yes. Division and multiplication are partners, so work from left to right: $36 \\div 4 = 9$, then $9 \\times 3 = 27$.",
+      "feedbackIncorrect": "Multiplication and division are at the same level, so work from left to right: $36 \\div 4 = 9$, then $9 \\times 3 = 27$.",
+      "wrongAnswers": [
+        {
+          "answer": "3",
+          "misconceptionId": "mis-bodmas-letter-order",
+          "feedback": "The multiplication has been done first: $4 \\times 3 = 12$, then $36 \\div 12 = 3$. Multiplication and division are partners, so work from left to right: $36 \\div 4 = 9$, then $9 \\times 3 = 27$."
+        },
+        {
+          "answer": "9",
+          "feedback": "That is only the first step, $36 \\div 4 = 9$. Multiply by 3 as well: $9 \\times 3 = 27$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Draw the three levels as a staircase on the board: brackets at the top, then multiplication and division, then addition and subtraction. Give pairs four calculations, including $30 - 10 + 5$ and $24 \\div 6 \\times 2$, and have them mark which step is on which level before they work it out. Ask one pair to write a money story that checks their answer to $30 - 10 + 5$.",
+  "reflectPrompt": "When your students use BODMAS, do they treat it as a strict list or as levels? What would a money story show a student who says $20 - 6 + 4 = 10$?",
+  "reviewedBy": null
+}

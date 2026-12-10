@@ -111,7 +111,12 @@
         "pri-meas-01",
         "pri-chance-01",
         "pri-meas-02",
-        "pri-sub-01"
+        "pri-sub-01",
+        "pri-frac-03",
+        "pri-div-01",
+        "pri-chance-02",
+        "pri-ops-01",
+        "pri-frac-04"
       ]
     },
     {
