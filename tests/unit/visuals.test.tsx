@@ -96,6 +96,26 @@ describe('maths visuals', () => {
     expect(parseVisual('{"type":"triangle","angles":[60,60,60],"rotate":400}').ok).toBe(false);
   });
 
+  it('draws similar triangles at their true relative size, whatever the rotation', () => {
+    const longest = (json: string) => {
+      const r = parseVisual(json);
+      if (!r.ok) throw new Error('bad spec');
+      const pts = /points="([^"]+)"/
+        .exec(visualSvg(r.spec).svg)![1]!
+        .split(' ')
+        .map((q) => q.split(',').map(Number));
+      return Math.max(
+        ...pts.map((q, i) =>
+          Math.hypot(q[0]! - pts[(i + 1) % 3]![0]!, q[1]! - pts[(i + 1) % 3]![1]!),
+        ),
+      );
+    };
+    const small = longest('{"type":"triangle","angles":[34.77,58.81,86.42],"scale":0.4}');
+    const big = longest('{"type":"triangle","angles":[34.77,58.81,86.42],"scale":1,"rotate":35}');
+    expect(small / big).toBeCloseTo(0.4, 2);
+    expect(parseVisual('{"type":"triangle","angles":[60,60,60],"scale":0.1}').ok).toBe(false);
+  });
+
   it('draws a ratio table with the moves above and below', () => {
     const r = parseVisual(
       '{"type":"ratio_table","rows":[{"label":"kg","values":["3","1","5"]},{"label":"Cost ($)","values":["7.50","2.50","12.50"]}],"arrows":[{"from":0,"to":1,"label":"÷3"},{"from":1,"to":2,"label":"×5"}]}',
