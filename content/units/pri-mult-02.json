@@ -1,0 +1,68 @@
+{
+  "id": "pri-mult-02",
+  "moduleId": "mod-primary-number",
+  "title": "Multiplying decimals by 10: the digits move",
+  "domain": "CK",
+  "tags": ["number.multiplicative"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["6"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M6N06"],
+    "nsw": ["MA3-MR-01"],
+    "vic": ["VC2M6N06"],
+    "wa": ["Year 6 Calculating with number"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask a Year 6 class for $3.4 \\times 10$ and someone will say 3.40. \"Add a zero\" worked for whole numbers for years, so students trust it. With decimals it changes nothing, because 3.40 equals 3.4. The idea that holds is that each digit becomes ten times bigger and moves one place left.",
+  "coreIdeaMd": "Multiplying by 10 makes **every digit ten times bigger**, so each digit moves **one place to the left**. Multiplying by 100 moves each digit two places left.\n\n| | Tens | Ones | . | Tenths | Hundredths |\n|---|---|---|---|---|---|\n| $3.4$ | | 3 | . | 4 | |\n| $3.4 \\times 10$ | 3 | 4 | . | | |\n\nSo $3.4 \\times 10 = 34$. The 3 ones became 3 tens and the 4 tenths became 4 ones.\n\n\"Add a zero\" only seems to work for whole numbers ($34 \\times 10 = 340$). There, the zero fills the empty ones place after the digits move. With a decimal, a zero on the end changes nothing: $3.40 = 3.4$.\n\n**Check the size.** 3.4 is about 3, so ten lots of it must be about 30.",
+  "workedExampleMd": "**Work out $0.56 \\times 100$.**\n\n1. Estimate: 0.56 is about a half, and a half of 100 is 50.\n2. Multiplying by 100 moves each digit two places left.\n\n| | Tens | Ones | . | Tenths | Hundredths |\n|---|---|---|---|---|---|\n| $0.56$ | | 0 | . | 5 | 6 |\n| $0.56 \\times 100$ | 5 | 6 | . | | |\n\n3. The 5 tenths become 5 tens, and the 6 hundredths become 6 ones.\n4. So $0.56 \\times 100 = 56$. **Check:** 56 is close to the estimate of 50. ✓\n\n**In class:** have students slide digit cards along a place value chart instead of moving the point, so they see the digits change value.",
+  "misconceptionIds": ["mis-times-ten-add-zero"],
+  "checkItems": [
+    {
+      "id": "pri-mult-02-q1",
+      "stemMd": "Work out $2.7 \\times 10$.",
+      "type": "mcq",
+      "options": ["27", "2.70", "20.7"],
+      "answer": "27",
+      "feedbackCorrect": "Yes. Each digit moves one place left: 2 ones become 2 tens and 7 tenths become 7 ones, so 27.",
+      "feedbackIncorrect": "Multiplying by 10 makes each digit ten times bigger. 2.7 is about 3, so the answer is about 30: $2.7 \\times 10 = 27$.",
+      "wrongAnswers": [
+        {
+          "answer": "2.70",
+          "misconceptionId": "mis-times-ten-add-zero",
+          "feedback": "A zero on the end of a decimal does not change it: 2.70 is the same as 2.7. Move each digit one place left instead: 27. Ten lots of about 3 is about 30."
+        },
+        {
+          "answer": "20.7",
+          "feedback": "Only the 2 was multiplied by 10. The 7 tenths also become ten times bigger, which is 7 ones. So $2.7 \\times 10 = 27$."
+        }
+      ]
+    },
+    {
+      "id": "pri-mult-02-q2",
+      "stemMd": "A pack holds 100 bolts, each with a mass of 4.25 g. What is the mass of the bolts in the pack?",
+      "type": "mcq",
+      "options": ["425 g", "4.2500 g", "42.5 g"],
+      "answer": "425 g",
+      "feedbackCorrect": "Yes. Multiplying by 100 moves each digit two places left: $4.25 \\times 100 = 425$.",
+      "feedbackIncorrect": "Multiplying by 100 moves each digit two places left, so $4.25 \\times 100 = 425$. About 4 g each for 100 bolts is about 400 g.",
+      "wrongAnswers": [
+        {
+          "answer": "4.2500 g",
+          "misconceptionId": "mis-times-ten-add-zero",
+          "feedback": "Adding zeros to the end of a decimal does not change its value. 100 bolts of about 4 g each must be about 400 g. Move each digit two places left: 425 g."
+        },
+        {
+          "answer": "42.5 g",
+          "feedback": "That multiplies by 10, not 100. Each digit moves two places left: 425 g."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Make a large place value chart on the floor with columns for hundreds down to hundredths. Students hold digit cards and step left one place for each \"times 10\" called. The decimal point stays where it is. Ask a student to explain why 3.40 is not ten times 3.4.",
+  "reflectPrompt": "How often do you or your students say \"add a zero\"? What could you say instead that still works when decimals arrive?",
+  "reviewedBy": null
+}

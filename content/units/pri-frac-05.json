@@ -1,0 +1,68 @@
+{
+  "id": "pri-frac-05",
+  "moduleId": "mod-primary-number",
+  "title": "Adding fractions: the pieces stay the same size",
+  "domain": "CK",
+  "tags": ["number.fractions"],
+  "audience": ["primary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["5"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M5N05"],
+    "nsw": [],
+    "vic": ["VC2M5N05"],
+    "wa": ["Year 5 Calculating with number"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask a Year 5 class to add $\\frac{2}{5}$ and $\\frac{1}{5}$, and some will write $\\frac{3}{10}$. They add the numerators and the denominators as if they were whole numbers. The denominator names the size of the pieces, and putting fifths together still gives fifths.",
+  "coreIdeaMd": "In a fraction the **denominator** (the bottom number) names the size of the pieces: fifths, eighths, tenths. The **numerator** (the top number) counts how many pieces there are.\n\nWhen fractions have the same denominator, the pieces are the same size. Adding them is counting pieces: 2 fifths and 1 fifth is 3 fifths, just as 2 apples and 1 apple is 3 apples. The pieces are still fifths.\n\n$$\\frac{2}{5} + \\frac{1}{5} = \\frac{3}{5}$$\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"parts\": [{\"size\": 1, \"label\": \"1/5\", \"shaded\": true}, {\"size\": 1, \"label\": \"1/5\", \"shaded\": true}, {\"size\": 1, \"label\": \"1/5\", \"shaded\": true}, {\"size\": 1, \"label\": \"1/5\", \"shaded\": false}, {\"size\": 1, \"label\": \"1/5\", \"shaded\": false}]}], \"total\": \"1 whole\"}\n```\n\nAdding the denominators as well gives $\\frac{3}{10}$, which is **less** than $\\frac{2}{5}$ on its own. Adding cannot make an amount smaller, which is a quick check.",
+  "workedExampleMd": "**Ava ran $\\frac{3}{8}$ of a track, rested, then ran another $\\frac{4}{8}$. How much of the track did she run?**\n\n1. Both fractions are eighths, so the pieces are the same size.\n2. Count the pieces: 3 eighths and 4 eighths is 7 eighths.\n\n```visual\n{\"type\": \"bar_model\", \"bars\": [{\"parts\": [{\"size\": 1, \"label\": \"1/8\", \"shaded\": true}, {\"size\": 1, \"label\": \"1/8\", \"shaded\": true}, {\"size\": 1, \"label\": \"1/8\", \"shaded\": true}, {\"size\": 1, \"label\": \"1/8\", \"shaded\": true}, {\"size\": 1, \"label\": \"1/8\", \"shaded\": true}, {\"size\": 1, \"label\": \"1/8\", \"shaded\": true}, {\"size\": 1, \"label\": \"1/8\", \"shaded\": true}, {\"size\": 1, \"label\": \"1/8\", \"shaded\": false}]}], \"total\": \"the whole track\"}\n```\n\n3. So $\\frac{3}{8} + \\frac{4}{8} = \\frac{7}{8}$ of the track.\n4. **Check:** $\\frac{7}{8}$ is more than each part and less than the whole track, which makes sense.\n\n**In class:** have students say the sum in words (\"3 eighths and 4 eighths is 7 eighths\") before writing it.",
+  "misconceptionIds": ["mis-add-denominators"],
+  "checkItems": [
+    {
+      "id": "pri-frac-05-q1",
+      "stemMd": "Work out $\\frac{3}{7} + \\frac{2}{7}$.",
+      "type": "mcq",
+      "options": ["$\\frac{5}{7}$", "$\\frac{5}{14}$", "$\\frac{6}{7}$"],
+      "answer": "$\\frac{5}{7}$",
+      "feedbackCorrect": "Yes. 3 sevenths and 2 sevenths is 5 sevenths.",
+      "feedbackIncorrect": "The pieces are all sevenths, so count them: 3 sevenths and 2 sevenths is 5 sevenths, $\\frac{5}{7}$.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\frac{5}{14}$",
+          "misconceptionId": "mis-add-denominators",
+          "feedback": "Adding the denominators changes the size of the pieces, but sevenths put together are still sevenths. 3 sevenths and 2 sevenths is $\\frac{5}{7}$. Also, $\\frac{5}{14}$ is less than $\\frac{3}{7}$, so it cannot be the sum."
+        },
+        {
+          "answer": "$\\frac{6}{7}$",
+          "feedback": "That multiplies the numerators. Adding counts the pieces: 3 sevenths and 2 sevenths is $\\frac{5}{7}$."
+        }
+      ]
+    },
+    {
+      "id": "pri-frac-05-q2",
+      "stemMd": "Mia ate $\\frac{2}{6}$ of a pizza and Tom ate $\\frac{3}{6}$. What fraction of the pizza did they eat altogether?",
+      "type": "mcq",
+      "options": ["$\\frac{5}{6}$", "$\\frac{5}{12}$", "$\\frac{1}{6}$"],
+      "answer": "$\\frac{5}{6}$",
+      "feedbackCorrect": "Yes. 2 sixths and 3 sixths is 5 sixths of the pizza.",
+      "feedbackIncorrect": "The pizza is cut into sixths. Mia ate 2 pieces and Tom ate 3, so they ate 5 of the 6 pieces: $\\frac{5}{6}$.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\frac{5}{12}$",
+          "misconceptionId": "mis-add-denominators",
+          "feedback": "The pizza is still cut into 6 pieces, not 12. They ate 2 and 3 of those pieces, which is $\\frac{5}{6}$."
+        },
+        {
+          "answer": "$\\frac{1}{6}$",
+          "feedback": "That is the difference between what they ate. Altogether means add: 2 sixths and 3 sixths is $\\frac{5}{6}$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give pairs fraction strips in fifths, sixths and eighths. One student lays down two fractions with the same denominator end to end and the partner names the total in words before writing it. Ask: did the size of the pieces change?",
+  "reflectPrompt": "When your students add fractions, do they say the denominator as a name (\"fifths\") or as a number? How could the language help them see why the denominator stays the same?",
+  "reviewedBy": null
+}
