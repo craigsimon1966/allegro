@@ -1,0 +1,68 @@
+{
+  "id": "sec-quad-01",
+  "moduleId": "mod-years-9-10",
+  "title": "Solving $x^2 = k$: two answers, not one",
+  "domain": "CK",
+  "tags": ["algebra.non-linear"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9A04"],
+    "nsw": ["MA5-EQU-P-01"],
+    "vic": ["VC2M9A05"],
+    "wa": ["Year 9 Linear and non-linear equations and inequalities"]
+  },
+  "aitslStandards": [],
+  "hook": "Ask a Year 9 class to solve $x^2 = 25$ and most write $x = 5$. The square root key gives 5, and the answer feels finished. But $(-5)^2$ is also 25, so there is a second solution. Testing the negative is a five-second habit worth building.",
+  "coreIdeaMd": "A **solution** to an equation is any value that makes it true. For $x^2 = 25$, both $x = 5$ and $x = -5$ work:\n\n$$5^2 = 25 \\qquad (-5)^2 = 25$$\n\nSo $x^2 = 25$ has **two solutions**: $x = 5$ or $x = -5$, often written $x = \\pm 5$.\n\nThe square root symbol $\\sqrt{25}$ means only the **positive** square root, 5. That is why the calculator gives one answer. Solving the equation needs both.\n\nOn a graph, the parabola $y = x^2$ meets the horizontal line $y = 25$ at two points, $x = -5$ and $x = 5$. An equation $x^2 = k$ has two solutions when $k > 0$, one when $k = 0$, and none (in real numbers) when $k < 0$.",
+  "workedExampleMd": "**Solve $2x^2 = 72$.**\n\n1. Divide both sides by 2: $x^2 = 36$.\n2. Take square roots, keeping both signs: $x = 6$ or $x = -6$.\n3. **Check** both: $2 \\times 6^2 = 2 \\times 36 = 72$ ✓ and $2 \\times (-6)^2 = 72$ ✓.\n4. So $x = \\pm 6$.\n\nIn context, one solution can be rejected. If $x$ were a length, only $x = 6$ would make sense. But say so; don't drop the negative without a reason.\n\n**In class:** after any square root step, ask \"what about the negative?\"",
+  "misconceptionIds": ["mis-square-root-one-answer"],
+  "checkItems": [
+    {
+      "id": "sec-quad-01-q1",
+      "stemMd": "Solve $x^2 = 49$.",
+      "type": "mcq",
+      "options": ["$x = 7$ or $x = -7$", "$x = 7$", "$x = 24.5$"],
+      "answer": "$x = 7$ or $x = -7$",
+      "feedbackCorrect": "Yes. $7^2 = 49$ and $(-7)^2 = 49$, so both are solutions.",
+      "feedbackIncorrect": "Any number whose square is 49 is a solution: $x = 7$ or $x = -7$.",
+      "wrongAnswers": [
+        {
+          "answer": "$x = 7$",
+          "misconceptionId": "mis-square-root-one-answer",
+          "feedback": "$x = 7$ works, but so does $x = -7$, because $(-7)^2 = 49$. The equation has two solutions."
+        },
+        {
+          "answer": "$x = 24.5$",
+          "feedback": "That halves 49. Squaring means multiplying a number by itself, so $x = 7$ or $x = -7$."
+        }
+      ]
+    },
+    {
+      "id": "sec-quad-01-q2",
+      "stemMd": "Solve $3x^2 = 48$.",
+      "type": "mcq",
+      "options": ["$x = 4$ or $x = -4$", "$x = 4$", "$x = 16$"],
+      "answer": "$x = 4$ or $x = -4$",
+      "feedbackCorrect": "Yes. $x^2 = 16$, so $x = 4$ or $x = -4$.",
+      "feedbackIncorrect": "Divide by 3: $x^2 = 16$. Then $x = 4$ or $x = -4$, since both square to 16.",
+      "wrongAnswers": [
+        {
+          "answer": "$x = 4$",
+          "misconceptionId": "mis-square-root-one-answer",
+          "feedback": "$x = 4$ is one solution. $(-4)^2 = 16$ too, so $x = -4$ is the other."
+        },
+        {
+          "answer": "$x = 16$",
+          "feedback": "16 is $x^2$, not $x$. Take the square root, keeping both signs: $x = 4$ or $x = -4$."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Write five equations of the form $x^2 = k$ on the board, including $k = 0$ and a negative $k$. Students solve each and say how many solutions it has. Then sketch $y = x^2$ and the horizontal lines to confirm.",
+  "reflectPrompt": "When your students take a square root to solve an equation, do they think of the negative? Where in later topics (Pythagoras, quadratics) does this habit matter?",
+  "reviewedBy": null
+}

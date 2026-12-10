@@ -1,0 +1,75 @@
+{
+  "id": "sec-trig-02",
+  "moduleId": "mod-years-9-10",
+  "title": "Finding an angle: sin⁻¹ means \"the angle whose sine is\"",
+  "domain": "CK",
+  "tags": ["measurement.trigonometry"],
+  "audience": ["out_of_field", "early_career", "secondary", "casual"],
+  "yearLevels": ["9", "10"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": ["AC9M9M03", "AC9M10M03"],
+    "nsw": ["MA5-TRG-C-01"],
+    "vic": ["VC2M9M03", "VC2M10M03"],
+    "wa": [
+      "Year 9 Two-dimensional space and structures",
+      "Year 10 Two-dimensional space and structures"
+    ]
+  },
+  "aitslStandards": [],
+  "hook": "A student finding an angle writes $\\sin^{-1}(0.6) = \\frac{1}{\\sin(0.6)}$. The $-1$ looks like an index, and an index of $-1$ means a reciprocal. Here it means something else: the angle whose sine is 0.6. Saying it that way out loud fixes most of the errors.",
+  "coreIdeaMd": "To find a **side**, we use $\\sin$, $\\cos$ or $\\tan$ of a known angle. To find an **angle**, we go backwards with the **inverse** functions $\\sin^{-1}$, $\\cos^{-1}$ and $\\tan^{-1}$.\n\n$\\sin^{-1}(0.6)$ is read as \"**the angle whose sine is 0.6**\". It is about $36.9°$, because $\\sin(36.9°) \\approx 0.6$.\n\nThe $-1$ here is **not an index**. $\\frac{1}{\\sin \\theta}$ is a different thing altogether. The notation is a historical clash that students need to be told about directly.\n\nA quick check: an inverse trig function gives an **angle** (in degrees), and taking sin, cos or tan of that angle gets back the ratio you started with.",
+  "workedExampleMd": "**In this right-angled triangle, the side opposite $\\theta$ is 6 cm and the hypotenuse is 10 cm. Find $\\theta$.**\n\n```visual\n{\"type\": \"triangle\", \"angles\": [90, 36.87, 53.13], \"vertices\": [\"A\", \"B\", \"C\"], \"sides\": [\"10 cm\", \"6 cm\", \"\"], \"angleLabels\": [\"\", \"θ\", \"\"], \"rotate\": 0}\n```\n\n1. Name the sides from $\\theta$: 6 cm is opposite, 10 cm is the hypotenuse. That is SOH: $\\sin \\theta = \\frac{\\text{opposite}}{\\text{hypotenuse}}$.\n2. $\\sin \\theta = \\frac{6}{10} = 0.6$.\n3. So $\\theta$ is the angle whose sine is 0.6: $\\theta = \\sin^{-1}(0.6) \\approx 36.9°$.\n4. **Check:** $\\sin(36.9°) \\approx 0.600$. ✓ The angle is less than 45°, which fits because the opposite side is shorter than the other short side (8 cm).\n\n**In class:** have students say step 3 aloud as a sentence before touching the calculator.",
+  "misconceptionIds": ["mis-inverse-trig-reciprocal"],
+  "checkItems": [
+    {
+      "id": "sec-trig-02-q1",
+      "stemMd": "In this right-angled triangle, the side next to $\\theta$ is 5 cm and the hypotenuse is 13 cm. Which calculation finds $\\theta$?\n\n```visual\n{\"type\": \"triangle\", \"angles\": [90, 67.38, 22.62], \"vertices\": [\"A\", \"B\", \"C\"], \"sides\": [\"13 cm\", \"\", \"5 cm\"], \"angleLabels\": [\"\", \"θ\", \"\"], \"rotate\": 25}\n```",
+      "type": "mcq",
+      "options": [
+        "$\\theta = \\cos^{-1}(5 \\div 13) \\approx 67.4°$",
+        "$\\theta = 1 \\div \\cos(5 \\div 13)$",
+        "$\\theta = \\cos(5 \\div 13)$"
+      ],
+      "answer": "$\\theta = \\cos^{-1}(5 \\div 13) \\approx 67.4°$",
+      "feedbackCorrect": "Yes. $\\cos \\theta = \\frac{5}{13}$, so $\\theta$ is the angle whose cosine is $\\frac{5}{13}$, about $67.4°$.",
+      "feedbackIncorrect": "Adjacent and hypotenuse means cosine: $\\cos \\theta = \\frac{5}{13}$. To find the angle, use the inverse: $\\theta = \\cos^{-1}(5 \\div 13) \\approx 67.4°$.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\theta = 1 \\div \\cos(5 \\div 13)$",
+          "misconceptionId": "mis-inverse-trig-reciprocal",
+          "feedback": "The $-1$ in $\\cos^{-1}$ is not a reciprocal. $\\cos^{-1}$ means \"the angle whose cosine is\", so $\\theta = \\cos^{-1}(5 \\div 13) \\approx 67.4°$."
+        },
+        {
+          "answer": "$\\theta = \\cos(5 \\div 13)$",
+          "feedback": "That treats $\\frac{5}{13}$ as an angle. $\\frac{5}{13}$ is the cosine of $\\theta$, so go backwards: $\\theta = \\cos^{-1}(5 \\div 13) \\approx 67.4°$."
+        }
+      ]
+    },
+    {
+      "id": "sec-trig-02-q2",
+      "stemMd": "What does $\\tan^{-1}(0.75)$ mean?",
+      "type": "mcq",
+      "options": ["The angle whose tangent is 0.75", "$\\frac{1}{\\tan(0.75)}$", "$-\\tan(0.75)$"],
+      "answer": "The angle whose tangent is 0.75",
+      "feedbackCorrect": "Yes. $\\tan^{-1}(0.75)$ is the angle whose tangent is 0.75, about $36.9°$.",
+      "feedbackIncorrect": "Inverse trig functions give angles. $\\tan^{-1}(0.75)$ is the angle whose tangent is 0.75.",
+      "wrongAnswers": [
+        {
+          "answer": "$\\frac{1}{\\tan(0.75)}$",
+          "misconceptionId": "mis-inverse-trig-reciprocal",
+          "feedback": "The $-1$ looks like an index but here it names the inverse function. $\\tan^{-1}(0.75)$ is the angle whose tangent is 0.75, about $36.9°$."
+        },
+        {
+          "answer": "$-\\tan(0.75)$",
+          "feedback": "The $-1$ does not make anything negative. $\\tan^{-1}(0.75)$ is the angle whose tangent is 0.75."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give pairs a set of right-angled triangles with two sides marked. One student says the ratio and the sentence (\"$\\theta$ is the angle whose sine is ...\"), and the other finds it on the calculator and checks by taking the sine of the answer.",
+  "reflectPrompt": "How do your students say $\\sin^{-1}$ aloud? Have you shown them why the notation clashes with indices?",
+  "reviewedBy": null
+}

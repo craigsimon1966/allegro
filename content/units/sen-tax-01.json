@@ -1,0 +1,70 @@
+{
+  "id": "sen-tax-01",
+  "moduleId": "mod-senior-general",
+  "title": "Tax brackets: each rate applies only to its slice",
+  "domain": "CK",
+  "tags": ["senior.financial"],
+  "audience": ["secondary", "out_of_field", "early_career", "casual"],
+  "yearLevels": ["11"],
+  "durationMinutes": 5,
+  "format": ["text", "worked_example"],
+  "difficulty": 1,
+  "curriculumRefs": {
+    "ac9": [],
+    "nsw": ["MST-11-03"]
+  },
+  "aitslStandards": [],
+  "hook": "A Year 11 student with a casual job says they will turn down extra shifts because \"going into the next tax bracket means all my pay gets taxed more\". Australian income tax is marginal: each rate applies only to the slice of income in its bracket. A pay rise never means less take-home pay.",
+  "coreIdeaMd": "Australian income tax uses **marginal rates**. Income is cut into slices at the bracket thresholds, and each slice is taxed at its own rate. Moving into a higher bracket only changes the rate on the **income above the threshold**.\n\nHere is a simplified tax table (made-up rates, so the arithmetic is easy; current ATO rates are different):\n\n| Taxable income | Tax on this income (simplified rates) |\n|---|---|\n| \\$0 to \\$20 000 | Nil |\n| \\$20 001 to \\$50 000 | 20 cents for each \\$1 over \\$20 000 |\n| Over \\$50 000 | \\$6000 plus 30 cents for each \\$1 over \\$50 000 |\n\nFor an income of \\$60 000:\n\n- The first \\$20 000 is tax-free.\n- The next \\$30 000 (from \\$20 001 to \\$50 000) is taxed at 20%: \\$6000.\n- The last \\$10 000 (over \\$50 000) is taxed at 30%: \\$3000.\n- Total tax: $6000 + 3000 = 9000$ dollars.\n\nTaxing the whole \\$60 000 at 30% would give \\$18 000, double the real figure.",
+  "workedExampleMd": "**Using the simplified table, find the tax on a taxable income of \\$42 000.**\n\n| Taxable income | Tax on this income (simplified rates) |\n|---|---|\n| \\$0 to \\$20 000 | Nil |\n| \\$20 001 to \\$50 000 | 20 cents for each \\$1 over \\$20 000 |\n| Over \\$50 000 | \\$6000 plus 30 cents for each \\$1 over \\$50 000 |\n\n1. \\$42 000 is in the second bracket, so tax is 20 cents for each \\$1 over \\$20 000.\n2. Amount over \\$20 000: $42\\,000 - 20\\,000 = 22\\,000$.\n3. Tax: $22\\,000 \\times 0.20 = 4400$ dollars.\n4. **Check:** the average rate is $4400 \\div 42\\,000 \\approx 10.5\\%$, well under the 20% bracket rate, because the first \\$20 000 is tax-free.\n\n**In class:** draw the income as a bar cut at \\$20 000 and \\$50 000, and write each slice's tax under it.",
+  "misconceptionIds": ["mis-tax-whole-income-top-rate"],
+  "checkItems": [
+    {
+      "id": "sen-tax-01-q1",
+      "stemMd": "Using the simplified table, find the tax on a taxable income of \\$60 000.\n\n| Taxable income | Tax on this income (simplified rates) |\n|---|---|\n| \\$0 to \\$20 000 | Nil |\n| \\$20 001 to \\$50 000 | 20 cents for each \\$1 over \\$20 000 |\n| Over \\$50 000 | \\$6000 plus 30 cents for each \\$1 over \\$50 000 |",
+      "type": "mcq",
+      "options": ["\\$9000", "\\$18 000", "\\$3000"],
+      "answer": "\\$9000",
+      "feedbackCorrect": "Yes. \\$6000 on the income up to \\$50 000, plus 30% of the \\$10 000 above it (\\$3000), gives \\$9000.",
+      "feedbackIncorrect": "Tax each slice at its own rate: nil on the first \\$20 000, \\$6000 on the next \\$30 000, and 30% of the last \\$10 000 (\\$3000). Total \\$9000.",
+      "wrongAnswers": [
+        {
+          "answer": "\\$18 000",
+          "misconceptionId": "mis-tax-whole-income-top-rate",
+          "feedback": "That taxes all \\$60 000 at 30%. The 30% rate applies only to the \\$10 000 above \\$50 000. The tax is $6000 + 3000 = 9000$ dollars."
+        },
+        {
+          "answer": "\\$3000",
+          "feedback": "\\$3000 is the tax on the top slice only. Add the \\$6000 on the income up to \\$50 000: \\$9000."
+        }
+      ]
+    },
+    {
+      "id": "sen-tax-01-q2",
+      "stemMd": "Ali's taxable income is \\$49 000. A pay rise of \\$2000 takes it to \\$51 000, into the 30% bracket of the simplified table. What happens to his pay after tax?",
+      "type": "mcq",
+      "options": [
+        "It goes up by \\$1500",
+        "It goes down, because all his income is now taxed at 30%",
+        "It goes up by the full \\$2000"
+      ],
+      "answer": "It goes up by \\$1500",
+      "feedbackCorrect": "Yes. \\$1000 of the rise is taxed at 20% (\\$200) and \\$1000 at 30% (\\$300). He pays \\$500 more tax and keeps \\$1500.",
+      "feedbackIncorrect": "Only the slices change. The first \\$1000 of the rise is taxed at 20% and the second \\$1000 at 30%, so he pays \\$500 more and keeps \\$1500 of the rise.",
+      "wrongAnswers": [
+        {
+          "answer": "It goes down, because all his income is now taxed at 30%",
+          "misconceptionId": "mis-tax-whole-income-top-rate",
+          "feedback": "Only the \\$1000 above \\$50 000 is taxed at 30%. His tax rises by \\$500 and his pay after tax rises by \\$1500."
+        },
+        {
+          "answer": "It goes up by the full \\$2000",
+          "feedback": "The rise is taxable too: \\$200 on the first \\$1000 and \\$300 on the second. He keeps \\$1500."
+        }
+      ]
+    }
+  ],
+  "tryTomorrow": "Give students the current ATO resident tax rates from the ATO website, and have them build a spreadsheet that calculates tax for any income. Then ask them to find whether there is any pay rise that reduces take-home pay.",
+  "reflectPrompt": "Have your students heard the \"next bracket\" myth from family or work? How could you use their own casual job pay to show how marginal tax works?",
+  "reviewedBy": null
+}
